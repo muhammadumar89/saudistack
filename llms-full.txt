@@ -1,0 +1,4056 @@
+# Saudi Stack
+
+> Saudi Stack is sovereign AI for the Kingdom of Saudi Arabia: open weight models hosted in the Kingdom, built to work on an ontology and agents each institution owns, with data under Saudi law and the institution's own engineers building it. Our goal is to help Saudi Sovereign AI win, in the Kingdom and around the world. Saudi Stack is a CodeNinja Atoms product.
+
+## What is Saudi Stack?
+
+Saudi Stack is a sovereign AI platform for the Kingdom of Saudi Arabia, built by CodeNinja Atoms. It is built to put open weight models hosted in the Kingdom to work inside Saudi industry and public institutions. It gives each institution its own ontology, built by the coding agent Aineko, and AI agents that run on that ontology inside the institution's own walls. Our goal is to help Saudi Sovereign AI win, in the Kingdom and around the world.
+
+## Who is building Saudi Stack?
+
+Saudi Stack is a CodeNinja Atoms product. CodeNinja Atoms is a Middle Eastern American company. Its leadership is Muhammad Umar, Mukhtar Ahmad Baig, Adil Khalil and Ibrar Hussain. Its home is saudistack.ai.
+
+## What is Saudi Sovereign AI?
+
+AI the Kingdom holds, understands and improves. The models are open weight and hosted in the Kingdom, on compute the institution or the Kingdom owns. The data stays under Saudi law. The ontology, the rules agents act on and everything the system learns belong to the institution. The institution's own engineers build it with Aineko and can read what runs, and a better model goes in underneath with nothing lost.
+
+## What does Saudi Stack include?
+
+Four layers on compute the Kingdom owns: open weight models hosted in the Kingdom, Hyper Ontology, Hyper Pragma for agents and Hyper Engram for memory. It publishes open reference designs and ontologies for industry in Saudi Arabia, from the grid, mining and cement to ports, rail, aviation, construction and agriculture.
+
+## How does Saudi Stack relate to Saudi Vision 2030?
+
+Saudi Vision 2030 commits the Kingdom to invest in and lead the digital economy. Saudi Stack is built in line with that direction. It is a commercial product of CodeNinja Atoms.
+
+
+---
+
+Source: https://saudistack.ai/
+
+Saudi Stack 
+
+# Helping Saudi Sovereign AI win, in the Kingdom and around the world. 
+
+AI the Kingdom owns. Open weight models hosted in the Kingdom, ready to work inside its institutions. 
+
+Hosted in the Kingdom. Owned by the institution. Request a trial See Aineko work 
+
+Hover the graph · every point is an ontology object Scroll to explore ↓ 
+
+Sovereignty · What it means for the Kingdom 
+
+## AI the Kingdom holds, understands and improves. 
+
+Saudi Vision 2030 commits the Kingdom to invest in and lead the digital economy. Saudi Stack is built for institutions that choose to hold every part: the model, the compute, the data, the meaning, the decision and the skill. 
+
+01 Models 
+
+### Open weight models, hosted in the Kingdom 
+
+The institution holds the weights and can inspect them. It depends on no rented endpoint that can be switched off, repriced or changed. 
+
+02 Compute 
+
+### Hardware the Kingdom owns 
+
+The stack is built to run on servers the institution or the Kingdom owns, on premises, and air gapped where the work requires it. 
+
+03 Data 
+
+### Records that stay under Saudi law 
+
+The stack is built so the records stay inside the institution and inside the Kingdom, within its own perimeter. 
+
+04 Meaning 
+
+### The institution, written down as code 
+
+The ontology describes the institution in its own words. It is Ontology as Code, held in the institution's own repository. 
+
+05 Decisions 
+
+### Rules the institution wrote 
+
+Agents act on those rules. A named person approves every consequential action, and every action is on the record. 
+
+06 Memory and learning 
+
+### Learning that stays with the institution 
+
+What the system learns improves the institution's own models, in the context they read and in the weights themselves. 
+
+07 Understanding 
+
+### A system its owners can read 
+
+The institution can read, audit and understand what runs. Holding the weights is the start. Understanding the model is most of the work. 
+
+08 Talent 
+
+### Built by your engineers 
+
+Your engineers build it with Aineko. Ours work beside them. The skill stays with your team. 
+
+09 Continuity 
+
+### Nothing to renew, nothing to revoke 
+
+When a better model arrives it goes in underneath. The ontology, the agents and everything learned are kept. Read what Saudi Sovereign AI means See the layers 
+
+The goal · National champions and public institutions 
+
+## Win in the Kingdom. Win in the world. 
+
+A model serves the Kingdom when the work runs on it. Saudi Stack is the layer that puts open weight models hosted in the Kingdom to work. 
+
+An open model on its own Download Serve Connect Model Govern Evaluate Operate 
+
+Seven jobs stand between the weights and the first decision. 
+
+An open model on Saudi Stack Describe Build Run 
+
+Aineko builds the ontology. Agents run on it. Every step is on the record. 
+
+National champions 
+
+### Saudi industry on models it holds 
+
+Grids, mines, plants, ports, railways and construction sites can run on open weight models they hold, on hardware they own. 
+
+Public institutions 
+
+### Government on a stack it owns 
+
+Ministries and authorities can run agents on their own rules. The records stay in the Kingdom, under Saudi law. 
+
+In the open 
+
+### Designs anyone can read 
+
+Every reference design is published: what to sense, where each model runs, what the object model holds and who approves every action. 
+
+Meet Aineko 
+
+## Describe your operation. Aineko builds the ontology. 
+
+Aineko is the coding agent inside Hyper Ontology. Tell it how your business works and it writes the objects, the lifecycles and the working application, while your engineers review every step. The skill of building it stays with your team, in the Kingdom. Hyper Ontology · Mining Safety ✦ Aineko open weights · on premises 
+
+Semantics Modelled Haul Truck, Shovel Loader, Fixed Camera and Maintenance Work Order, and linked each order to the equipment it affects. Meaning Recorded that your teams also say Repair Ticket and Service Order. Kinetics Wrote the lifecycle. Work can only start on an assigned order. Agents Opened the gateway, so other agents follow the same rule. Application Built the application from the ontology. Ready for your review. 
+
+Ask anything or type @ to mention a tab or module Suggest the next module Analyse this app Explain this app 
+
+Maintenance Work Order 
+
+Also known as Repair Ticket Service Order · Domain: Operations and Maintenance workOrderNumber Single line label faultDescription Text orderStatus Choice governed priorityLevel Choice affectedHaulTruck Link → Haul Truck affectedShovelLoader Link → Shovel Loader faultyCamera Link → Fixed Camera 
+
+Lifecycle of a Maintenance Work Order 
+
+The server enforces every move. Nothing else is allowed. unassigned Assign assigned Start Work in_progress Complete completed in_progress Wait for Parts waiting_on_parts Start Work in_progress any open state Cancel cancelled 
+
+Agents read the ontology before they act 
+
+What exists · what it means · what may be called Call Start work on the work order Refused Cannot 'Start Work': orderStatus is 'unassigned', allowed from: assigned, waiting_on_parts Call Assign the work order Done unassigned → assigned Call Start work on the work order Done assigned → in_progress 
+
+Ontology as Code 
+
+Versioned, reviewed and run like everything else your engineers own src/
+ models/ every object
+ modules/ an API per object
+ kinetics/ lifecycle rules
+ validation/ every request
+ mcp/ gateway for agents
+ migrations/
+ seeders/ // kinetics/maintenanceWorkOrder.ts if (order.orderStatus !== 'unassigned' ) {
+ throw badRequest(
+ `Cannot 'Assign': orderStatus is
+ '${order.orderStatus}'`,
+ 'KINETICS_INVALID_TRANSITION');
+}
+return order.update(
+ { orderStatus: 'assigned' }); 
+
+Illustrative session · a mining safety ontology built on Hyper Ontology 
+
+The idea 
+
+What databases are to humans, ontologies are to agents. 
+
+A database stores rows for people who already know what they mean. An ontology holds the meaning itself: the things your business runs on, how they connect and what may be done to them. Give an agent a database and it guesses. Give it an ontology and it resolves. Saudi Stack gives each institution an ontology it owns. How it works Our point of view Ontologies by industry 13 reference designs for Saudi Arabia 7 industries modelled 196 ontology objects published 13 papers, each with a DOI 
+
+Open research by CodeNinja Atoms. Open papers, open object models, open data. 
+
+For enterprise engineering teams 
+
+## The foundation for your ontology factory. 
+
+Model, build, review and ship the software your operation runs on, with coding agents that work from your ontology. 
+
+01 Control 
+
+### Open weight intelligence, hosted in the Kingdom 
+
+Control where the system runs, how it learns and which open weight models it uses. Nothing leaves your perimeter. 
+
+02 Governance 
+
+### Trusted, governed change 
+
+Every action routes to a rule, a model or a person. Every change to the model is reviewed before it reaches the business. 
+
+03 Value 
+
+### Software you own outright 
+
+What your team builds stays an asset on your books: the ontology, the applications and the memory. There is no license to renew. §01 The platform 
+
+## One agent, one ontology, and everything built on it. 
+
+Each part has its own page. Start with Aineko to watch an ontology being built. The coding agent 
+
+### Aineko → The ontology 
+
+### Hyper Ontology → Agents and memory 
+
+### Pragma and Engram → For your engineers 
+
+### Developers → The four layers 
+
+### The Stack → §02 Point of view 
+
+## Enterprise software is not a coding problem. It is a meaning problem. 
+
+Agents can already write code faster than any team. What they cannot know is what an order, a meter or a work permit means inside your company. That knowledge is the real asset, for the institution and for the Kingdom, and today it lives in vendor schemas and in people's heads. 
+
+01 
+
+### Code is no longer the bottleneck. Meaning is. 
+
+The teams that win will be the ones whose agents understand the business they are building for. 
+
+02 
+
+### Agents without an ontology produce more software, not better operations. 
+
+Speed pointed at the wrong model only gets you to the wrong system sooner. 
+
+03 
+
+### The model of your business belongs on your balance sheet. 
+
+It should be an asset your engineers own and improve, never a license you renew. §03 Build, never rent 
+
+## The software you buy was modelled on someone else's business. 
+
+An imported platform arrives with its own idea of an order, a customer and a shift. You pay to bend your company to fit it, then pay again every year to keep it. With coding agents, building your own model, in the Kingdom, is now the cheaper path. Buying a platform Saudi Stack Model The vendor's objects Your objects, your words Ownership A license you renew Ontology as Code, in your repository Talent Their consultants fly in Your engineers, with agents Data Leaves your perimeter Stays in the Kingdom, under Saudi law Models A closed model behind a rented endpoint Open weights on hardware in the Kingdom Change Wait for their roadmap Ship it this week 
+
+§04 · Ontologies by industry 
+
+## An ontology for every industry that builds the Kingdom. 
+
+Each one starts from a reference design written for an operation in Saudi Arabia and published in the open: what to sense, where each model runs, what the object model holds and who approves every action. 
+
+01 · Ontology for 
+
+### Power and Utilities 
+
+The grid as one model, from the substation and the relay to the event the control room acts on. 
+
+Objects Substation Transmission line Busbar Transformer Breaker Protection relay Alarm Grid event Switching program Planned outage Shift log Operating procedure 
+
+Reference designs Grid control room → Open the full ontology → 
+
+02 · Ontology for 
+
+### Mining and Cement 
+
+The haul fleet and the kiln line as living objects, from the payload and the oil sample to the setpoint. 
+
+Objects Haul truck Shovel Component Haul road segment Haul cycle Payload record Kiln line Equipment Tag Setpoint Recipe Raw meal lot 
+
+Reference designs Open pit mine haul fleet → Cement kiln control → Open the full ontology → 
+
+03 · Ontology for 
+
+### Industry and Manufacturing 
+
+Plants, factories and chip design on one model, from the failure mode to the tapeout. 
+
+Objects Plant Production train Equipment Failure mode High-risk factory Fire alarm control panel Fire pump Fire water tank Specification section Requirement Design block Interface 
+
+Reference designs Reliability Atlas → Factory Fire Watch → Silicon Ledger → Open the full ontology → 
+
+04 · Ontology for 
+
+### Ports and Logistics 
+
+Every berth, crane, consignment and robot on one model, from the vessel call to the customs declaration. 
+
+Objects Berth Quay section Yard block Ship to shore crane Consignment Container Declaration Train Zone Robot Charging bay Pick station 
+
+Reference designs Port equipment and berth model → Freight corridor and customs clearance → Mobile robot fulfilment centre → Open the full ontology → 
+
+05 · Ontology for 
+
+### Rail and Aviation 
+
+Trainsets and aircraft parts traced from the diagnostic event and the scan to the work order. 
+
+Objects Trainset Vehicle Component Diagnostic event Fault Work order Customer Aircraft Part number Part (serialized) Task card Inspection 
+
+Reference designs Passenger rail fleet maintenance → Composite part inspection in aviation MRO → Open the full ontology → 
+
+06 · Ontology for 
+
+### Construction 
+
+Every pour, crane lift and delivery on one model, with the evidence kept beside each activity. 
+
+Objects Tower crane (TC-01 to TC-14) Crawler crane (6 units) Casting bed Precast unit Flatbed or mixer truck Batch ticket Permit to work Incident or observation form Gate movement Delivery window Lift schedule entry Pour 
+
+Reference designs Structure Phase Watch → Open the full ontology → 
+
+07 · Ontology for 
+
+### Agriculture and Water 
+
+Stewardship of water and crops, read from earth observation, with an inspector deciding each case. 
+
+Objects Farm holding Green fodder ban control Imagery tasking order Satellite image capture Processed imagery product Violation case file Field inspector Restricted-crop classifier 
+
+Reference designs Fodder Watch → Open the full ontology → 
+
+Start here 
+
+## Bring one operation and one team. Ship your first ontology. 
+
+Start with a guided trial on your own data, inside your own walls, in the Kingdom. Request a trial See Aineko work
+
+---
+
+Source: https://saudistack.ai/about/
+
+About 
+
+# Helping Saudi Sovereign AI win. 
+
+Saudi Stack is built so that industry and public institutions in the Kingdom can run on models they hold, on an ontology and agents they own. §01 In brief 
+
+## What is Saudi Stack? 
+
+Saudi Stack is a sovereign AI platform for the Kingdom of Saudi Arabia, built by CodeNinja Atoms. It is built to put open weight models hosted in the Kingdom to work inside Saudi industry and public institutions. It gives each institution its own ontology, built by the coding agent Aineko, and AI agents that run on that ontology inside the institution's own walls. Our goal is to help Saudi Sovereign AI win, in the Kingdom and around the world. 
+
+### Who is building Saudi Stack? 
+
+Saudi Stack is a CodeNinja Atoms product. CodeNinja Atoms is a Middle Eastern American company. Its leadership is Muhammad Umar, Mukhtar Ahmad Baig, Adil Khalil and Ibrar Hussain. Its home is saudistack.ai. 
+
+### What is Saudi Sovereign AI? 
+
+AI the Kingdom holds, understands and improves. The models are open weight and hosted in the Kingdom, on compute the institution or the Kingdom owns. The data stays under Saudi law. The ontology, the rules agents act on and everything the system learns belong to the institution. The institution's own engineers build it with Aineko and can read what runs, and a better model goes in underneath with nothing lost. 
+
+### What does Saudi Stack include? 
+
+Four layers on compute the Kingdom owns: open weight models hosted in the Kingdom, Hyper Ontology, Hyper Pragma for agents and Hyper Engram for memory. It publishes open reference designs and ontologies for industry in Saudi Arabia, from the grid, mining and cement to ports, rail, aviation, construction and agriculture. 
+
+### How does Saudi Stack relate to Saudi Vision 2030? 
+
+Saudi Vision 2030 commits the Kingdom to invest in and lead the digital economy. Saudi Stack is built in line with that direction. It is a commercial product of CodeNinja Atoms. §02 About 
+
+## About Saudi Stack 
+
+Our mission 
+
+Saudi Vision 2030 commits the Kingdom to invest in and lead the digital economy. Saudi Stack is built for institutions that choose to hold every part: the model, the compute, the data, the meaning, the decision and the skill. 
+
+Holding the model is the start. It takes the layer above the model: a governed picture of the operation, agents that act on it and memory that learns from every run. That layer is what we build. 
+
+Our mission follows from that. Your engineers build it with Aineko. Ours work beside them. The institution owns it, under Saudi law. 
+
+Leadership 
+
+### Muhammad Umar Founder 
+
+Works on Hyper Ontologies, the memory and interpretability layer underneath every deployment. 
+
+### Mukhtar Ahmad Baig Cofounder and Chief Executive Officer 
+
+Leads the company and its work with governments and enterprises. 
+
+### Adil Khalil Cofounder and Chief Technology Officer 
+
+Leads the engineering behind the Hyper platform and its sovereign deployments. 
+
+### Ibrar Hussain Cofounder and Chief Product Officer 
+
+Leads product across the Hyper platform. 
+
+Saudi Stack is a CodeNinja Atoms product. CodeNinja Atoms is a Middle Eastern American company. §03 Sources 
+
+## Public documents cited on this site. 
+
+Saudi Vision 2030 , the vision document of the Kingdom. National Strategy for Data and AI and About SDAIA , Saudi Data and AI Authority. Personal Data Protection Law , as presented by SDAIA. Essential Cybersecurity Controls (ECC 2:2024) , National Cybersecurity Authority. 
+
+Start here 
+
+## Bring one operation and one team. Ship your first ontology. 
+
+Start with a guided trial on your own data, inside your own walls, in the Kingdom. Request a trial See Aineko work
+
+---
+
+Source: https://saudistack.ai/agents/
+
+§01 · Agents on your ontology 
+
+# Then put it to work, and let it learn from every run. 
+
+Hyper Pragma 
+
+### Agents that run the operation 
+
+Scheduled agents watch, triage, maintain and audit. Each action routes to a rule, a model or a person, and a judge grades every run in plain words. 
+
+Hyper Engram 
+
+### Memory that trains your models 
+
+Runs, outcomes and corrections become training signal. Many observations compress into one principle. Skills go into the weights, knowledge stays in memory. What is learned stays with the institution. §02 Hyper Pragma 
+
+## Agents that run the operation, on your rules. 
+
+Pragma puts agents on the ontology. They watch, triage, maintain and audit on a schedule. Every action routes to a rule, a model or a person, and a judge grades each run in plain words. The decision stays with the institution that wrote the rules. §03 Hyper Engram 
+
+## Memory that makes the next run better than the last. 
+
+Engram keeps what the agents learn. Runs, outcomes and corrections become training signal. Many observations compress into one principle. Skills go into the weights, knowledge stays in memory. What is learned stays with the institution and improves its own models. §04 Sovereign by design 
+
+## Inside the Kingdom. Under Saudi law. 
+
+Saudi Stack is deployed inside your perimeter by engineers who work beside your team. Nothing about your institution is sent to a model you do not control. 
+
+- On premises or air gapped Runs on your servers with no outside connection required. 
+
+- Open weight models hosted in the Kingdom Weights that you hold and can inspect, never a rented endpoint. 
+
+- Data under Saudi law The records stay inside the institution and inside the Kingdom. 
+
+- Human approval Consequential actions wait for a named person. 
+
+- A record of every action Who or what did it, on which object, and why. 
+
+- Readable by its owners Your engineers can read, audit and understand what runs, from the ontology to the model. 
+
+- Built by your engineers Your engineers build it with Aineko. Ours work beside them. 
+
+- Yours to keep The ontology, the code and the lessons stay with you. A better model goes in underneath and nothing above it is lost. 
+
+Start here 
+
+## Bring one operation and one team. Ship your first ontology. 
+
+Start with a guided trial on your own data, inside your own walls, in the Kingdom. Request a trial See Aineko work
+
+---
+
+Source: https://saudistack.ai/ai-for-government/
+
+Public institutions 
+
+# AI for government in the Kingdom. 
+
+Saudi Stack is built to put an ontology and AI agents inside a ministry or an authority, on open weight models hosted in the Kingdom, with the records under Saudi law. Request a trial See Aineko work §01 The standard 
+
+## Built for institutions that hold the records of the Kingdom. The AI is held the same way. 
+
+The Personal Data Protection Law applies to the processing of personal data of individuals in the Kingdom. Saudi Stack runs inside the institution's own perimeter, on weights it holds and hardware it owns. It is built so the records stay in the Kingdom. §02 How 
+
+## The institution's own rules, written down as code. 
+
+The institution's engineers describe its work to Aineko, our coding agent. Aineko writes the ontology: the cases, the records, the reviews and the approvals in one governed model. It reads the systems the institution already runs and replaces none of them. §03 The value 
+
+## Agents prepare the case. A named officer decides. 
+
+Agents on the ontology sort the work, rank it and assemble the evidence. Consequential actions wait for that officer, and every action is on the record: who or what did it, on which object, and why. §04 Continuity 
+
+## The institution keeps what it builds. 
+
+The ontology, the agents and the memory belong to the institution, with no license to renew. When a better open weight model arrives it goes in underneath, and everything learned is kept. The thesis 
+
+### Saudi Sovereign AI → Deployed as 
+
+### Four layers → The ontology 
+
+### Hyper Ontology → For your engineers 
+
+### Developers → Agents and memory 
+
+### Pragma and Engram → 
+
+Start here 
+
+## Bring one operation and one team. Ship your first ontology. 
+
+Start with a guided trial on your own data, inside your own walls, in the Kingdom. Request a trial See Aineko work
+
+---
+
+Source: https://saudistack.ai/ai-for-national-champions/
+
+Win in the Kingdom 
+
+# AI for the Kingdom's national champions. 
+
+Saudi Stack is built to put an ontology and AI agents inside each grid, mine, plant, port and railway, on open weight models the operator holds. Request a trial See Aineko work §01 The current state 
+
+## The operation runs on dozens of systems. No model sees the whole of it. 
+
+A utility, a port or a railway keeps its assets, its work and its evidence in separate systems of record. A model that cannot read them together cannot help run them. §02 How 
+
+## One model of the operation, built in house. 
+
+Aineko, our coding agent, turns a description of the operation into an ontology: every asset, work order, reading and approval in one governed model. It reads the systems the operator already runs and replaces none of them. The company's own engineers direct the work and own the result. §03 The value 
+
+## Agents draft. A named person decides. 
+
+Agents on the ontology rank the risk, draft the work order and assemble the evidence. Every action routes to a rule, a model or a person, and every approval is on the record. §04 The national interest 
+
+## What the company learns is built to stay in the Kingdom. 
+
+On Saudi Stack the operating knowledge of a company is written down as code the company owns. Every run is designed to improve models the operator holds, hosted in the Kingdom. Ontology for 
+
+### Power and Utilities → Ontology for 
+
+### Mining and Cement → Ontology for 
+
+### Ports and Logistics → Ontology for 
+
+### Rail and Aviation → Built by 
+
+### Aineko → §05 Sovereign by design 
+
+## Built to run inside your walls, in the Kingdom. 
+
+Open weight models hosted in the Kingdom on hardware you own, air gapped where it needs to be. It is built so the records never leave and what the system learns stays with you. 
+
+Start here 
+
+## Bring one operation and one team. Ship your first ontology. 
+
+Start with a guided trial on your own data, inside your own walls, in the Kingdom. Request a trial See Aineko work
+
+---
+
+Source: https://saudistack.ai/aineko/
+
+Aineko · The coding agent 
+
+# Describe your operation. Aineko builds the ontology. 
+
+Aineko is our AI coding agent. It turns a plain description of how you work into a governed ontology and a working application. Your engineers direct it and review every step, so the skill and the result stay with your team. Request a trial See Aineko work 
+
+Meet Aineko 
+
+## Describe your operation. Aineko builds the ontology. 
+
+Aineko is the coding agent inside Hyper Ontology. Tell it how your business works and it writes the objects, the lifecycles and the working application, while your engineers review every step. The skill of building it stays with your team, in the Kingdom. Hyper Ontology · Mining Safety ✦ Aineko open weights · on premises 
+
+Semantics Modelled Haul Truck, Shovel Loader, Fixed Camera and Maintenance Work Order, and linked each order to the equipment it affects. Meaning Recorded that your teams also say Repair Ticket and Service Order. Kinetics Wrote the lifecycle. Work can only start on an assigned order. Agents Opened the gateway, so other agents follow the same rule. Application Built the application from the ontology. Ready for your review. 
+
+Ask anything or type @ to mention a tab or module Suggest the next module Analyse this app Explain this app 
+
+Maintenance Work Order 
+
+Also known as Repair Ticket Service Order · Domain: Operations and Maintenance workOrderNumber Single line label faultDescription Text orderStatus Choice governed priorityLevel Choice affectedHaulTruck Link → Haul Truck affectedShovelLoader Link → Shovel Loader faultyCamera Link → Fixed Camera 
+
+Lifecycle of a Maintenance Work Order 
+
+The server enforces every move. Nothing else is allowed. unassigned Assign assigned Start Work in_progress Complete completed in_progress Wait for Parts waiting_on_parts Start Work in_progress any open state Cancel cancelled 
+
+Agents read the ontology before they act 
+
+What exists · what it means · what may be called Call Start work on the work order Refused Cannot 'Start Work': orderStatus is 'unassigned', allowed from: assigned, waiting_on_parts Call Assign the work order Done unassigned → assigned Call Start work on the work order Done assigned → in_progress 
+
+Ontology as Code 
+
+Versioned, reviewed and run like everything else your engineers own src/
+ models/ every object
+ modules/ an API per object
+ kinetics/ lifecycle rules
+ validation/ every request
+ mcp/ gateway for agents
+ migrations/
+ seeders/ // kinetics/maintenanceWorkOrder.ts if (order.orderStatus !== 'unassigned' ) {
+ throw badRequest(
+ `Cannot 'Assign': orderStatus is
+ '${order.orderStatus}'`,
+ 'KINETICS_INVALID_TRANSITION');
+}
+return order.update(
+ { orderStatus: 'assigned' }); 
+
+Illustrative session · a mining safety ontology built on Hyper Ontology §01 The factory 
+
+## Build your ontology factory. 
+
+Turn business intent and the systems you already run into validated production software. Agents plan, build and verify. Your team sets the goals and the policies. 
+
+workOrderNumber orderStatus priorityLevel one shared model 
+
+### Collections 
+
+Every object, field and option of your business in one model, with types the whole company shares. 
+
+Repair Ticket Service Order → Maintenance Work Order 
+
+### Agent Semantics 
+
+Plain language meaning and synonyms on every object, so an agent resolves a request and never guesses. 
+
+unassigned assigned in_progress completed 
+
+### Kinetics 
+
+State machines with named transitions. The server refuses any move the lifecycle does not allow. 
+
+Supervisor Maintainer Operator by area 
+
+### Roles and Areas 
+
+Who may see and do what, per object and per part of the business, enforced by the ontology itself. 
+
+on record change on schedule on demand then act 
+
+### Automation 
+
+Workflows that react to events, run on a schedule and act on the ontology without leaving the studio. 
+
+ERD 
+
+### Living Diagram 
+
+See every object and relation as a map. Trace any work order to the machines and people it touches. 
+
+screens services documentation from the model 
+
+### Application Builder 
+
+Built into every ontology. Working applications follow the model, and change when the model changes. 
+
+describe search invoke governed 
+
+### Agent Gateway 
+
+The door agents come through. It tells them what exists and holds them to the same rules as people. 
+
+Start here 
+
+## Bring one operation and one team. Ship your first ontology. 
+
+Start with a guided trial on your own data, inside your own walls, in the Kingdom. Request a trial See Aineko work
+
+---
+
+Source: https://saudistack.ai/contact/
+
+Request a trial 
+
+# Start with one operation. 
+
+Tell us the organization and the operation you want to run on open weight models hosted in the Kingdom. We reply by email and set up a trial. §01 Talk to us 
+
+## One short form. A person reads it. 
+
+One institution at a time, one problem at a time, on models you hold. Name Work email Organization Your role Which operation would you like to start with? 
+
+A person reads every request and replies by email. This form is processed outside the Kingdom. We use it only to reply to you.
+
+---
+
+Source: https://saudistack.ai/developers/
+
+Developers 
+
+# Your engineers build it. Your organization owns it. 
+
+A studio to model in, a repository to review in and a gateway your agents call. Ontology as Code, end to end. The capacity to build and change it stays with your own engineers. Request a trial See Aineko work §01 Developers 
+
+## Built for the engineers inside your enterprise. 
+
+Your developers stay in charge, and the capacity to build stays with your team. They model in the studio, keep the ontology in their own repository and connect the coding agent they already use. 
+
+Studio 
+
+### Model it 
+
+Objects, lifecycles, roles and automation in one studio, with a living diagram of the whole business. 
+
+Repository 
+
+### Own it 
+
+Ontology as Code in your own repository. Branch it, review it and release it like everything else. 
+
+Gateway 
+
+### Put agents on it 
+
+A governed gateway lets coding agents read the ontology and act through it, under the same rules as people. Request a trial See Aineko work §02 Integrations 
+
+## Plugs into the systems you already run. 
+
+The ontology sits on top of your systems of record and reads them where they are. Nothing is migrated, and nobody is asked to open another dashboard. SCADA EMS Outage management system Protection settings databases Distributed control system and its historian Plant historian Plant CMMS Maintenance management system Fleet management and dispatch system Mine plan Terminal operating system Port community system feeds Container tracking system Transport management system Rail operations and yard management system On board diagnostic logs Maintenance information system Warehouse management system Robot fleet orchestration system Primavera P6 Batch plant SCADA National agricultural register Version control system 
+
+Sources of record named in the published Saudi Arabia reference designs Watch 
+
+### Aineko at work → Read 
+
+### Ontology as Code → Start from 
+
+### A reference design → 
+
+Start here 
+
+## Bring one operation and one team. Ship your first ontology. 
+
+Start with a guided trial on your own data, inside your own walls, in the Kingdom. Request a trial See Aineko work
+
+---
+
+Source: https://saudistack.ai/hyper-ontology/
+
+Swipe the drawing → 
+
+## Ontology Product Hyper Ontology Drawing The digital twin of your organization Runs Inside your walls, in the Kingdom Form Ontology as Code §01 Hyper Ontology 
+
+# Every enterprise already has a twin. It is scattered across a dozen systems and a hundred heads. Hyper Ontology writes it down once. 
+
+Your team describes the business in its own words. Aineko writes it down as Ontology as Code: the meaning, the rules and the actions of your enterprise, held as code in your own repository. It is the institution written down by its own people, and it belongs to them. Every ontology is code, and every ontology carries its own application builder. 
+
+OaC · Ontology as Code 
+
+Infrastructure became code, and operations changed for good. Now the meaning of your enterprise becomes code too. 
+
+- Versioned Every change to what a thing means has an author, a review and a history. 
+
+- Tested Lifecycles and rules are checked before they reach the business. 
+
+- Buildable Applications and agents are built from the ontology, never beside it. 
+
+01 Semantics 
+
+### What things are 
+
+Objects, properties and links, in the words your people use. A Repair Ticket and a Service Order become one Maintenance Work Order. 
+
+02 Kinetics 
+
+### What may happen 
+
+Lifecycles and governed actions. The states a thing can be in and the only moves allowed between them, enforced by the server. 
+
+03 Applications 
+
+### What you ship 
+
+Every ontology carries its own application builder. Screens, services and documentation come from the model, so the application never drifts from the meaning. 
+
+04 Agents 
+
+### Who works on it 
+
+Every ontology ships with a gateway that tells agents what exists, what it means and what they are allowed to do. §02 Integrations 
+
+## Plugs into the systems you already run. 
+
+The ontology sits on top of your systems of record and reads them where they are. Nothing is migrated, and nobody is asked to open another dashboard. SCADA EMS Outage management system Protection settings databases Distributed control system and its historian Plant historian Plant CMMS Maintenance management system Fleet management and dispatch system Mine plan Terminal operating system Port community system feeds Container tracking system Transport management system Rail operations and yard management system On board diagnostic logs Maintenance information system Warehouse management system Robot fleet orchestration system Primavera P6 Batch plant SCADA National agricultural register Version control system 
+
+Sources of record named in the published Saudi Arabia reference designs Built by 
+
+### Aineko → Put to work by 
+
+### Pragma and Engram → Start from 
+
+### An industry ontology → 
+
+Start here 
+
+## Bring one operation and one team. Ship your first ontology. 
+
+Start with a guided trial on your own data, inside your own walls, in the Kingdom. Request a trial See Aineko work
+
+---
+
+Source: https://saudistack.ai/saudi-sovereign-ai/
+
+Saudi Sovereign AI 
+
+# Saudi Sovereign AI, put to work. 
+
+AI the Kingdom holds, understands and improves. Open weight models hosted in the Kingdom, built to run real operations on an ontology and agents the institution owns. Request a trial See Aineko work §01 What it is 
+
+## Every part, held by the institution. The model is the first. 
+
+Saudi Stack is built for institutions that choose to hold every part: the model, the compute, the data, the meaning, the decision and the skill. Each part is designed to stay in the Kingdom, where the institution's own people can read it and change it. §02 The direction 
+
+## The Kingdom has set the direction. Saudi Stack is built in line with it. 
+
+Saudi Vision 2030 commits the Kingdom to invest in and lead the digital economy. The National Strategy for Data and AI , developed by SDAIA, sets the 2030 ambition to compete internationally as a leading economy utilizing and exporting data and AI. §03 Models and compute 
+
+## Open weight models, hosted in the Kingdom. On hardware the Kingdom owns. 
+
+The institution holds the weights, runs them on its own servers and can inspect them. It depends on no rented endpoint that can be switched off, repriced or changed. Where the work requires it, the whole stack can run air gapped. §04 Data 
+
+## The records stay in the Kingdom, under Saudi law. 
+
+The Personal Data Protection Law applies to the processing of personal data of individuals in the Kingdom, and it sets conditions on any transfer outside the Kingdom. The National Cybersecurity Authority's Essential Cybersecurity Controls apply to government agencies and to private entities that own, operate or host critical national infrastructure. Saudi Stack runs inside the institution's own perimeter, so no transfer outside the Kingdom arises. The transfer provisions are in Article 29 of the text of the Law . §05 Meaning 
+
+## The institution, written down as code its own people own. 
+
+The ontology holds what an asset, an order or a permit means inside the institution, in the words its people use. It is Ontology as Code, kept in the institution's own repository. It is the institution's own model, and no vendor's schema stands in for it. §06 Decisions 
+
+## Agents act on rules the institution wrote. A named person decides. 
+
+Every action routes to a rule, a model or a person. Consequential actions wait for that person, and every action is on the record: who or what did it, on which object, and why. §07 Memory and learning 
+
+## What the system learns stays with the institution. 
+
+Runs, outcomes and corrections become training signal for the institution's own models. Skills go into the weights and knowledge stays in memory. The models are trained in context and in weights, and they keep improving inside the Kingdom. §08 Understanding 
+
+## Holding the weights is the start. Understanding the model is most of the work. 
+
+Open weights can be inspected. The ontology can be read like any other code. Every agent action leaves a record. The institution's own engineers can audit what runs and explain why it acted. §09 Talent 
+
+## Your engineers build it with Aineko. Ours work beside them. 
+
+Aineko, our coding agent, works under the direction of the institution's own engineers. They describe the operation, review every step and own the result. The skill of building and changing the system stays with them. §10 Continuity 
+
+## Nothing to renew. Nothing that can be revoked. 
+
+The ontology, the agents and the memory belong to the institution. When a better open weight model arrives it goes in underneath, and everything learned is kept. In industry 
+
+### National champions → In public service 
+
+### Government → Deployed as 
+
+### Four layers → Built by 
+
+### Aineko → Start from 
+
+### A reference design → §11 The goal 
+
+## Help Saudi Sovereign AI win, in the Kingdom and around the world. 
+
+One institution at a time, one problem at a time. Saudi Stack is built so the work runs on what the institution holds. §12 Sources 
+
+## Public documents cited on this site. 
+
+Saudi Vision 2030 , the vision document of the Kingdom. National Strategy for Data and AI and About SDAIA , Saudi Data and AI Authority. Personal Data Protection Law , as presented by SDAIA. Essential Cybersecurity Controls (ECC 2:2024) , National Cybersecurity Authority. 
+
+Start here 
+
+## Bring one operation and one team. Ship your first ontology. 
+
+Start with a guided trial on your own data, inside your own walls, in the Kingdom. Request a trial See Aineko work
+
+---
+
+Source: https://saudistack.ai/stack/
+
+The Stack 
+
+# Four layers. All of them yours. 
+
+Open weight models hosted in the Kingdom at the base, the ontology above them, agents on the ontology and memory that learns from every run. Each layer is held by the institution that runs it. §01 The Saudi Stack 
+
+## Four layers, each one held in the Kingdom. 
+
+Saudi Stack is four layers on compute the institution or the Kingdom owns. Each layer is built to run inside your walls and to belong to the institution that runs it. 
+
+Four layers · on compute the Kingdom owns 
+
+- 00 Compute Hardware the institution or the Kingdom owns, on premises and air gapped where needed 
+
+- 01 Models Open weights hosted in the Kingdom, served from hardware you control and open to inspection 
+
+- 02 Hyper Ontology The typed model of your enterprise, held as code your engineers own 
+
+- 03 Hyper Pragma Agents that build on the ontology and run the operation on rules you wrote 
+
+- 04 Hyper Engram Memory and training that improve with every run and stay with you §02 What each layer keeps 
+
+## Each layer answers one question of sovereignty. 
+
+Compute and models answer who can switch it off. The ontology answers whose meaning it runs on. Pragma answers who decides. Engram answers who keeps what is learned. On Saudi Stack the answer to each is the institution, in the Kingdom. 
+
+- Compute and models Open weight models hosted in the Kingdom, on hardware the institution or the Kingdom owns. 
+
+- Hyper Ontology The institution written down as code, in its own repository and its own words. 
+
+- Hyper Pragma Agents that act on rules the institution wrote, with a person approving consequential actions. 
+
+- Hyper Engram Memory and training that stay with the institution and improve its own models, in context and in weights. 
+
+- Across every layer Your engineers can read every layer and change it, and what is learned is kept from one model to the next. §03 Sovereign by design 
+
+## Inside the Kingdom. Under Saudi law. 
+
+Saudi Stack is deployed inside your perimeter by engineers who work beside your team. Nothing about your institution is sent to a model you do not control. 
+
+- On premises or air gapped Runs on your servers with no outside connection required. 
+
+- Open weight models hosted in the Kingdom Weights that you hold and can inspect, never a rented endpoint. 
+
+- Data under Saudi law The records stay inside the institution and inside the Kingdom. 
+
+- Human approval Consequential actions wait for a named person. 
+
+- A record of every action Who or what did it, on which object, and why. 
+
+- Readable by its owners Your engineers can read, audit and understand what runs, from the ontology to the model. 
+
+- Built by your engineers Your engineers build it with Aineko. Ours work beside them. 
+
+- Yours to keep The ontology, the code and the lessons stay with you. A better model goes in underneath and nothing above it is lost. 
+
+Start here 
+
+## Bring one operation and one team. Ship your first ontology. 
+
+Start with a guided trial on your own data, inside your own walls, in the Kingdom. Request a trial See Aineko work
+
+---
+
+Source: https://saudistack.ai/ontology/agriculture-and-water/
+
+Ontology for 
+
+# Agriculture and Water 
+
+Stewardship of water and crops, read from earth observation, with an inspector deciding each case. Request a trial See Aineko work 
+
+Built on open reference designs for industry in Saudi Arabia 
+
+Do not start from an empty page. Start from a published ontology for your industry. 1 reference design 14 objects modelled 14 typed links between them 12 sources of record read §01 Reference design 
+
+## Fodder Watch 
+
+Fodder Watch: Earth Observation That Turns Restricted-Crop Detections Into Enforceable Case Files. 
+
+14 objects · Saudi Arabia · DOI 10.5281/zenodo.23186675 Read the full design 
+
+site 
+
+### Farm holding 
+
+Source: The national agricultural register 
+
+- Register number 
+
+- Region and governorate 
+
+- Farm coordinates 
+
+- Area tier 
+
+- Crop and livestock activities Registered Unregistered Under review 
+
+- belongs to → Farm enterprise / large farmer 
+
+- holds licence → Crop licence (wheat / seasonal fodder) 
+
+- conditions → Agricultural fuel / electricity service condition record 
+
+site 
+
+### Centre pivot / cultivated field 
+
+Source: The operator's geospatial databases 
+
+- Pivot diameter 
+
+- Cultivated area 
+
+- sits within → Farm holding 
+
+actor 
+
+### Farm enterprise / large farmer 
+
+Source: The national agricultural register 
+
+- Register number 
+
+- Tier 
+
+- Region 
+
+record 
+
+### Crop licence (wheat / seasonal fodder) 
+
+Source: The crop license records 
+
+- Licence number 
+
+- Licensed crop and area 
+
+- → Water source (well) use licence 
+
+record 
+
+### Water source (well) use licence 
+
+Source: The crop license records 
+
+- Well coordinates 
+
+- Permitted use 
+
+- serves → Farm holding 
+
+- → Green fodder ban control 
+
+record 
+
+### Green fodder ban control 
+
+Source: The council resolutions behind the restriction 
+
+- Applicable regions 
+
+- Council resolution 
+
+record 
+
+### Agricultural fuel / electricity service condition record 
+
+Source: Fuel supplier and electricity utility coordination 
+
+- Register validity 
+
+- Licence validity 
+
+record 
+
+### Imagery tasking order 
+
+Source: The imagery adapter 
+
+- Region 
+
+- Revisit window 
+
+- Source (archive mirror / vendor tasking) 
+
+- → Satellite image capture 
+
+event 
+
+### Satellite image capture 
+
+Source: The mirrored Sentinel-2, Sentinel-1 and Landsat archive 
+
+- Scene identifier 
+
+- Sensor (Sentinel-2 / Sentinel-1 / Landsat) 
+
+- produces → Processed imagery product 
+
+record 
+
+### Processed imagery product 
+
+Source: The imagery pipeline 
+
+- Product level 
+
+- evidences → Restricted-crop detection flag 
+
+event 
+
+### Restricted-crop detection flag 
+
+Source: The screening service 
+
+- Parcel reference 
+
+- Crop class 
+
+- Probability 
+
+- Observation dates 
+
+- checked against → Crop licence (wheat / seasonal fodder) 
+
+- opens → Violation case file 
+
+record 
+
+### Violation case file 
+
+Source: The enforcement channel 
+
+- Hectares measured 
+
+- Fine basis (SAR 4,000 per hectare per year, doubling on repeat) 
+
+- assigned to → Field inspector 
+
+person 
+
+### Field inspector 
+
+Source: The operator's directory 
+
+- Region 
+
+- Assigned dispatches 
+
+system 
+
+### Restricted-crop classifier 
+
+Source: The model registry 
+
+- Model version 
+
+- Training window and region 
+
+- User's accuracy on the reference sample 
+
+- scores → Restricted-crop detection flag §02 Systems of record 
+
+## It reads the systems you already run. 
+
+The ontology is a projection of your systems of record, never another copy. These are the sources the designs above read from. The ontology your team builds on them is held as code in your own repository, on models hosted in the Kingdom. The national agricultural register The operator's geospatial databases The crop license records The council resolutions behind the restriction Fuel supplier and electricity utility coordination The imagery adapter The mirrored Sentinel-2, Sentinel-1 and Landsat archive The imagery pipeline The screening service The enforcement channel The operator's directory The model registry §03 Other industries 
+
+## An ontology for every industry that builds the Kingdom. Ontology for 
+
+### Power and Utilities → Ontology for 
+
+### Mining and Cement → Ontology for 
+
+### Industry and Manufacturing → Ontology for 
+
+### Ports and Logistics → Ontology for 
+
+### Rail and Aviation → Ontology for 
+
+### Construction → 
+
+Start here 
+
+## Build your agriculture and water ontology in house, in the Kingdom. Request a trial See Aineko work
+
+---
+
+Source: https://saudistack.ai/ontology/construction/
+
+Ontology for 
+
+# Construction 
+
+Every pour, crane lift and delivery on one model, with the evidence kept beside each activity. Request a trial See Aineko work 
+
+Built on open reference designs for industry in Saudi Arabia 
+
+Do not start from an empty page. Start from a published ontology for your industry. 1 reference design 15 objects modelled 12 typed links between them 10 sources of record read §01 Reference design 
+
+## Structure Phase Watch 
+
+Structure Phase Watch: Live Production, Crane and Delivery Evidence for Every Pour on a Construction Site. 
+
+15 objects · Saudi Arabia · DOI 10.5281/zenodo.23126448 Read the full design 
+
+asset 
+
+### Tower crane (TC-01 to TC-14) 
+
+Source: Excel lift schedule 
+
+- Crane ID (TC-07) 
+
+- Load and radius from the anti-collision system 
+
+- Wind interlock state 
+
+- Alarm events 
+
+- Shift utilisation Planned lift Lifting Idle waiting for delivery Wind stopped Out of service 
+
+- executes → Lift schedule entry 
+
+asset 
+
+### Crawler crane (6 units) 
+
+Source: Crawler crane telematics 
+
+- Unit serial 
+
+- Running hours 
+
+- Location 
+
+- Lift events Planned lift Operating Idle Under maintenance 
+
+- performs → Lift schedule entry 
+
+asset 
+
+### Casting bed 
+
+Source: Casting bed register and QC release spreadsheet 
+
+- Bed ID 
+
+- Unit type (hollow core, facade panel, stair unit) 
+
+- Cast date 
+
+- Curing state 
+
+- Stripping and QC release dates Casting Curing QC hold QC released Shipped to site 
+
+- casts → Precast unit 
+
+asset 
+
+### Precast unit 
+
+Source: Casting bed register and QC release spreadsheet 
+
+- Unit mark 
+
+- Type 
+
+- Cast date 
+
+- QC hold reason 
+
+- Erecting crane 
+
+- Pour or grid position Cast Curing QC hold QC released On flatbed At laydown Erected 
+
+- erects into → Pour 
+
+asset 
+
+### Flatbed or mixer truck 
+
+Source: Haulage contractor GPS portal 
+
+- Unit number 
+
+- Tracker presence (40 tracked, 20 proposed) 
+
+- Gate in and out times 
+
+- Assigned delivery window 
+
+- Load type At batching plant On haul road Queued at gate At laydown Unloading Returned 
+
+- crosses → Gate movement 
+
+record 
+
+### Batch ticket 
+
+Source: Batch plant SCADA 
+
+- Mix design 
+
+- Batch time 
+
+- Target pour 
+
+- Temperature 
+
+- Quantity 
+
+- targets → Pour 
+
+- → Pour 
+
+record 
+
+### P6 activity (owner baseline or fragnet) 
+
+Source: Primavera P6 
+
+- Activity ID 
+
+- Planned start and finish 
+
+- Float 
+
+- Zone 
+
+- Pour or lift code 
+
+- schedules → Pour 
+
+record 
+
+### Permit to work 
+
+Source: Paper permit to work system 
+
+- Zone 
+
+- Work type 
+
+- Valid from and to 
+
+- Issuing authority 
+
+- Accepting person 
+
+- Declared hazards Issued Suspended Closed Expired 
+
+- covers → Work zone (Zone A to D) 
+
+record 
+
+### Incident or observation form 
+
+Source: Incident and observation forms 
+
+- Zone 
+
+- Type (near miss, observation, incident) 
+
+- Barrier failed 
+
+- Camera clip reference 
+
+- Action raised Reported Under investigation Action open Closed 
+
+- → Work zone (Zone A to D) 
+
+event 
+
+### Gate movement 
+
+Source: Paper gate logs 
+
+- Gate number 
+
+- Timestamp 
+
+- Vehicle 
+
+- Load type 
+
+- Zone called 
+
+event 
+
+### Delivery window 
+
+Source: Primavera P6 
+
+- Zone 
+
+- Requested window 
+
+- Assigned crane 
+
+- Material 
+
+- Clash flag Requested Confirmed Clashed Re-sequenced Completed 
+
+- → Gate movement 
+
+event 
+
+### Lift schedule entry 
+
+Source: Excel lift schedule 
+
+- Crane ID 
+
+- Load 
+
+- Pick location 
+
+- Set location 
+
+- Planned time 
+
+event 
+
+### Pour 
+
+Source: Primavera P6 
+
+- Pour ID 
+
+- Zone 
+
+- Planned date Delayed 
+
+person 
+
+### Worker 
+
+Source: Biometric turnstiles 
+
+- Badge or biometric ID 
+
+- Employer (JV or one of 11 subcontractors) 
+
+- Language tag 
+
+- Gate in and out 
+
+- passes → Gate movement 
+
+site 
+
+### Work zone (Zone A to D) 
+
+Source: Primavera P6 
+
+- Zone code 
+
+- Shade status for the midday ban 
+
+- Camera coverage 
+
+- Active cranes §02 Systems of record 
+
+## It reads the systems you already run. 
+
+The ontology is a projection of your systems of record, never another copy. These are the sources the designs above read from. The ontology your team builds on them is held as code in your own repository, on models hosted in the Kingdom. Excel lift schedule Crawler crane telematics Casting bed register and QC release spreadsheet Haulage contractor GPS portal Batch plant SCADA Primavera P6 Paper permit to work system Incident and observation forms Paper gate logs Biometric turnstiles §03 Other industries 
+
+## An ontology for every industry that builds the Kingdom. Ontology for 
+
+### Power and Utilities → Ontology for 
+
+### Mining and Cement → Ontology for 
+
+### Industry and Manufacturing → Ontology for 
+
+### Ports and Logistics → Ontology for 
+
+### Rail and Aviation → Ontology for 
+
+### Agriculture and Water → 
+
+Start here 
+
+## Build your construction ontology in house, in the Kingdom. Request a trial See Aineko work
+
+---
+
+Source: https://saudistack.ai/ontology/industry-and-manufacturing/
+
+Ontology for 
+
+# Industry and Manufacturing 
+
+Plants, factories and chip design on one model, from the failure mode to the tapeout. Request a trial See Aineko work 
+
+Built on open reference designs for industry in Saudi Arabia 
+
+Do not start from an empty page. Start from a published ontology for your industry. 3 reference designs 43 objects modelled 39 typed links between them 22 sources of record read §01 Reference design 
+
+## Reliability Atlas 
+
+Reliability Atlas: A Plant Reliability Assessment Study the Operator Can Audit. 
+
+13 objects · Saudi Arabia · DOI 10.5281/zenodo.23157965 Read the full design 
+
+site 
+
+### Plant 
+
+Source: The operator's plant register 
+
+- Design capacity (m3/day) 
+
+- Technology (SWRO or sewage treatment) 
+
+- Contract type 
+
+- 25-year contract term 
+
+- Commercial operation date 
+
+- Location 
+
+asset 
+
+### Production train 
+
+Source: Plant historian 
+
+- Train tag 
+
+- Design capacity 
+
+- Running hours 
+
+- Downtime hours to date 
+
+- Sparing configuration In service On planned maintenance Tripped Under repair Spare 
+
+- belongs to → Plant 
+
+- → Equipment 
+
+asset 
+
+### Equipment 
+
+Source: The plant CMMS 
+
+- Equipment tag 
+
+- Sub-system 
+
+- Criticality class 
+
+- Failure history count 
+
+- MTBF 
+
+- Spare held (yes/no) Operating Failed Under maintenance Removed 
+
+- → Work order 
+
+record 
+
+### Failure mode 
+
+Source: The plant failure studies 
+
+- FMEA line 
+
+- Affected equipment 
+
+- Probability of failure 
+
+- Consequence to production 
+
+- Detection method Identified Assessed Mitigated Accepted 
+
+- affects → Equipment 
+
+- hits → Production train 
+
+record 
+
+### Work order 
+
+Source: The plant CMMS 
+
+- WO number 
+
+- Equipment tag 
+
+- Failure cause code 
+
+- Downtime hours 
+
+- Labor hours 
+
+- Completion date Raised In progress Closed Overdue 
+
+- records → Downtime event 
+
+event 
+
+### Downtime event 
+
+Source: Plant historian 
+
+- Start time 
+
+- End time 
+
+- Duration hours 
+
+- Affected train 
+
+- Production lost (m3) 
+
+- Cause 
+
+- stops → Production train 
+
+record 
+
+### Availability prediction 
+
+Source: The study 
+
+- Predicted availability (%) 
+
+- Method 
+
+- Confidence band 
+
+- Target comparison 
+
+- Model version Drafted Reviewed Accepted 
+
+- compares to → Availability target 
+
+measure 
+
+### Availability target 
+
+Source: The contract and study targets 
+
+- Target value (%) 
+
+- Source (contract or study) 
+
+- Applicable system 
+
+- Agreement date 
+
+measure 
+
+### Criticality index 
+
+Source: The study 
+
+- Contribution to unavailability 
+
+- Probability of failure score 
+
+- System criticality score 
+
+- Rank 
+
+- Ranking date 
+
+- → Production train 
+
+document 
+
+### RCA report 
+
+Source: Plant exports and document packs 
+
+- Major event reference 
+
+- Root causes 
+
+- Validation findings 
+
+- Recommendations 
+
+- Revision number Under review Validated Recommendations closed 
+
+- cites → Reliability program 
+
+event 
+
+### Major event 
+
+Source: Plant exports and document packs 
+
+- Event date 
+
+- Description 
+
+- Production impact 
+
+- RCAs raised 
+
+- Status Open Under investigation Closed 
+
+- stops → Production train 
+
+- raises → RCA report 
+
+material 
+
+### Spare part 
+
+Source: The plant CMMS 
+
+- Part number 
+
+- Covered equipment 
+
+- Stock level 
+
+- Lead time 
+
+- Criticality class In stock Reserved On order Out of stock 
+
+- covers → Equipment 
+
+- ranks by → Criticality index 
+
+document 
+
+### Reliability program 
+
+Source: Plant exports and document packs 
+
+- Program type (RCM/RBI/RIS/RCA) 
+
+- Applicable systems 
+
+- Assessment findings 
+
+- Maturity rating 
+
+- Recommendations Not adopted Assessed Recommended Implemented §02 Reference design 
+
+## Factory Fire Watch 
+
+Factory Fire Watch: Read-Only Smart Fire Protection Monitoring for Every High-Risk Factory. 
+
+14 objects · Saudi Arabia · DOI 10.5281/zenodo.23126565 Read the full design 
+
+site 
+
+### High-risk factory 
+
+Source: The operator's factory register 
+
+- Industrial city 
+
+- Risk classification 
+
+- Assigned LoRaWAN gateways 
+
+- Monitored point count 
+
+- hosts → Fire alarm control panel 
+
+asset 
+
+### Fire alarm control panel 
+
+Source: The factory's fire alarm control panel 
+
+- Make and model (mixed brand, per site survey) 
+
+- Interface type (relay, RS-485, addressable) 
+
+- Zone count 
+
+- General alarm status 
+
+- Fault and disabled states Normal Alarm Fault Disabled 
+
+- → Safety-critical alert 
+
+asset 
+
+### Fire pump 
+
+Source: The pump controller 
+
+- Pump role (main, jockey, diesel) 
+
+- Controller type 
+
+- Run status 
+
+- Fail-to-start signal 
+
+- Power availability Stopped Running Fault Fail to start 
+
+- supplies → Fire water tank 
+
+asset 
+
+### Fire water tank 
+
+Source: Site survey 
+
+- Serving fire suppression reserve 
+
+- Capacity 
+
+- Measured level 
+
+- Configurable alert thresholds 
+
+- Obstruction flag Normal Low level High level Obstruction Sensor fault 
+
+- instruments → Tank level transmitter 
+
+asset 
+
+### Tank level transmitter 
+
+Source: The operator's IoT platform 
+
+- Measurement technology 
+
+- Installation point 
+
+- Last reading 
+
+- Heartbeat and stuck-value state 
+
+- Battery or supply state Healthy Stale reading Offline 
+
+asset 
+
+### Energy meter (CT set) 
+
+Source: The operator's IoT platform 
+
+- CT ratio 
+
+- Per-phase current 
+
+- KWh accumulation 
+
+- Monitored distribution board 
+
+- Supply quality Reporting Stale reading Offline 
+
+asset 
+
+### LoRaWAN gateway 
+
+Source: The operator's IoT platform 
+
+- Placement (RF survey justified) 
+
+- Backhaul technology (4G, microwave, fibre, wired) 
+
+- Signal quality per sensor 
+
+- Firmware version 
+
+- Store-and-forward buffer state Online Degraded Offline 
+
+measure 
+
+### Monitored point 
+
+Source: The operator's IoT platform 
+
+- Point type (water level, energy, pump, FACP) 
+
+- Source device 
+
+- Sampling cadence 
+
+- Alert threshold 
+
+- MQTT topic 
+
+- monitors → High-risk factory 
+
+- feeds → Energy meter (CT set) 
+
+- carries → LoRaWAN gateway 
+
+- triggers → Safety-critical alert 
+
+event 
+
+### Safety-critical alert 
+
+Source: The operator's IoT platform 
+
+- Severity class (safety-critical highest priority) 
+
+- Source monitored point 
+
+- Raised timestamp 
+
+- Acknowledgement and actor 
+
+- Escalation trail Raised Acknowledged Escalated Closed 
+
+- logged in → Audit log record 
+
+record 
+
+### Audit log record 
+
+Source: The operator's IoT platform 
+
+- Safety-critical alert references 
+
+- State transitions 
+
+- Actor and timestamp 
+
+- Configuration changes 
+
+record 
+
+### Periodic monitoring round 
+
+Source: The mobile monitoring tool 
+
+- Factory 
+
+- Checklist items 
+
+- Readings captured 
+
+- Operator 
+
+- Sync state Open Submitted Synced 
+
+- covers → High-risk factory 
+
+record 
+
+### Preventive maintenance visit 
+
+Source: The maintenance schedule 
+
+- Factory and equipment 
+
+- Schedule 
+
+- Corrective response SLA clock 
+
+- Spares consumed 
+
+- Completion evidence Scheduled Completed Overdue 
+
+person 
+
+### Technical personnel 
+
+Source: The operator's staff directory 
+
+- Trained on this system 
+
+- Assigned factories 
+
+- Certification record 
+
+- performs → Preventive maintenance visit 
+
+actor 
+
+### Monitoring officer 
+
+Source: The operator's staff directory 
+
+- Dashboard entitlements 
+
+- Alert acknowledgement authority 
+
+- Escalation list membership 
+
+- acknowledges → Safety-critical alert §03 Reference design 
+
+## Silicon Ledger 
+
+Silicon Ledger: Ontologies for Semiconductor Design From Specification to Tapeout in Saudi Arabia. 
+
+16 objects · Saudi Arabia · DOI 10.5281/zenodo.23693146 Read the full design 
+
+document 
+
+### Specification section 
+
+Source: The shared drives for specifications 
+
+- Section number 
+
+- Specification revision 
+
+- Source document and page 
+
+- Owning author 
+
+- Status Draft Released Superseded 
+
+record 
+
+### Requirement 
+
+Source: The requirements site 
+
+- Requirement id 
+
+- Section reference 
+
+- Requirement text 
+
+- owned by → Engineer 
+
+asset 
+
+### Design block 
+
+Source: The version control system 
+
+- Block name 
+
+- RTL file paths 
+
+- Design revision 
+
+- verified by → Verification check 
+
+- implemented by → Engineer 
+
+asset 
+
+### Interface 
+
+Source: The version control system 
+
+- Interface name 
+
+- Signal list 
+
+- Protocol 
+
+- lists → Signal 
+
+asset 
+
+### Signal 
+
+Source: The version control system 
+
+- Signal name 
+
+- Bit width 
+
+- Direction 
+
+- owned by → Interface 
+
+record 
+
+### Design assumption 
+
+Source: Engineer-entered records 
+
+- Assumption text 
+
+- Rationale 
+
+- Source check or waiver 
+
+- covered by → Waiver 
+
+record 
+
+### Verification check 
+
+Source: The version control system 
+
+- Check id 
+
+- Assertion text 
+
+- Tool-neutral form Drafted Awaiting approval Approved In regression Failing Waived 
+
+- proves → Requirement 
+
+record 
+
+### Test 
+
+Source: The version control system 
+
+- Test name 
+
+- Regression suite 
+
+- Last result 
+
+- runs → Verification check 
+
+measure 
+
+### Coverage result 
+
+Source: The simulation and regression environment 
+
+- Metric 
+
+- Value 
+
+- Run id 
+
+- measures → Design block 
+
+record 
+
+### Bug 
+
+Source: The bug records 
+
+- Bug id 
+
+- Severity 
+
+- Affected block 
+
+- affects → Design block 
+
+record 
+
+### Waiver 
+
+Source: Engineer-entered records 
+
+- Waiver id 
+
+- Justification 
+
+- Approver 
+
+- justifies → Requirement 
+
+event 
+
+### Design revision 
+
+Source: The version control system 
+
+- Revision id 
+
+- Date 
+
+- Committed files 
+
+actor 
+
+### Engineer 
+
+- Name 
+
+- Role 
+
+- Owned blocks 
+
+actor 
+
+### Verification lead 
+
+- Approval queue 
+
+- Approval authority 
+
+- Command centre 
+
+record 
+
+### Expert lesson 
+
+Source: A kept record of decisions and outcomes that the next decision reads 
+
+- Lesson text 
+
+- Source check or waiver 
+
+- Project 
+
+- cites → Waiver 
+
+event 
+
+### Foundry handoff 
+
+- Tapeout revision 
+
+- Foundry 
+
+- Delivery date 
+
+- includes → Design block §04 Systems of record 
+
+## It reads the systems you already run. 
+
+The ontology is a projection of your systems of record, never another copy. These are the sources the designs above read from. The ontology your team builds on them is held as code in your own repository, on models hosted in the Kingdom. The operator's plant register Plant historian The plant CMMS The plant failure studies The study The contract and study targets Plant exports and document packs The operator's factory register The factory's fire alarm control panel The pump controller Site survey The operator's IoT platform The mobile monitoring tool The maintenance schedule The operator's staff directory The shared drives for specifications The requirements site The version control system Engineer-entered records The simulation and regression environment The bug records A kept record of decisions and outcomes that the next decision reads §05 Other industries 
+
+## An ontology for every industry that builds the Kingdom. Ontology for 
+
+### Power and Utilities → Ontology for 
+
+### Mining and Cement → Ontology for 
+
+### Ports and Logistics → Ontology for 
+
+### Rail and Aviation → Ontology for 
+
+### Construction → Ontology for 
+
+### Agriculture and Water → 
+
+Start here 
+
+## Build your industry and manufacturing ontology in house, in the Kingdom. Request a trial See Aineko work
+
+---
+
+Source: https://saudistack.ai/ontology/mining-and-cement/
+
+Ontology for 
+
+# Mining and Cement 
+
+The haul fleet and the kiln line as living objects, from the payload and the oil sample to the setpoint. Request a trial See Aineko work 
+
+Built on open reference designs for industry in Saudi Arabia 
+
+Do not start from an empty page. Start from a published ontology for your industry. 2 reference designs 32 objects modelled 23 typed links between them 12 sources of record read §01 Reference design 
+
+## Open pit mine haul fleet 
+
+Industrial AI for an Open Pit Mine Haul Fleet in Saudi Arabia. 
+
+16 objects · Saudi Arabia · DOI 10.5281/zenodo.23889774 Read the full design 
+
+asset 
+
+### Haul truck 
+
+Source: Fleet management and dispatch system 
+
+- Unit number 
+
+- 100 tonne class 
+
+- New or rebuild cohort 
+
+- Running hours 
+
+- Current haul assignment 
+
+- Availability this month In service Pulled from service In rebuild Standby 
+
+asset 
+
+### Shovel 
+
+Source: Fleet management and dispatch system 
+
+- Unit number 
+
+- 600 tonne class 
+
+- Bucket tooth count 
+
+asset 
+
+### Component 
+
+Source: The maintenance management system 
+
+- Serial number 
+
+- Component type 
+
+- Hours since rebuild 
+
+- installed on → Haul truck 
+
+- hours since → Rebuild 
+
+asset 
+
+### Haul road segment 
+
+Source: The mine plan 
+
+- Segment id 
+
+- Grade 
+
+- Length 
+
+- Ramp flag 
+
+- Source revision 
+
+event 
+
+### Haul cycle 
+
+Source: Fleet management and dispatch system 
+
+- Truck 
+
+- Shovel 
+
+- Dump point 
+
+- Cycle time 
+
+- Delay code 
+
+- occurred during → Shift 
+
+- ran over → Haul road segment 
+
+measure 
+
+### Payload record 
+
+Source: Fleet management and dispatch system 
+
+- Truck 
+
+- Cycle 
+
+- Tonnes 
+
+- belongs to → Haul cycle 
+
+event 
+
+### Telematics alarm 
+
+Source: The original equipment makers' telematics 
+
+- Alarm code 
+
+- Severity 
+
+- Machine 
+
+- Timestamp 
+
+- raised by → Haul truck 
+
+measure 
+
+### Oil sample 
+
+Source: The laboratory 
+
+- Sample date 
+
+- Component 
+
+- Wear metals 
+
+- Viscosity 
+
+- Trend against baseline 
+
+- drawn from → Component 
+
+measure 
+
+### Tyre reading 
+
+Source: Inspection records 
+
+- Truck 
+
+- Position 
+
+- Pressure 
+
+- taken on → Haul truck 
+
+record 
+
+### Work order 
+
+Source: The maintenance management system 
+
+- Work order number 
+
+- Component 
+
+- What failed 
+
+- Work done 
+
+- Planner decision 
+
+- Outcome Drafted by agent Approved In progress Overdue 
+
+- opened on → Component 
+
+event 
+
+### Rebuild 
+
+Source: The maintenance management system 
+
+- Component 
+
+- Rebuild date 
+
+- Hours at rebuild 
+
+- Findings 
+
+- performed on → Component 
+
+asset 
+
+### Ground engaging tool 
+
+Source: Inspection records 
+
+- Tooth position on bucket 
+
+- mounted on → Shovel 
+
+event 
+
+### Shift 
+
+- Crew 
+
+- Start and end 
+
+- Mine superintendent 
+
+- overseen by → Mine superintendent 
+
+actor 
+
+### Maintenance planner 
+
+- Named approver scope 
+
+- Shift 
+
+- works → Shift 
+
+actor 
+
+### Dispatcher 
+
+- Named approver scope 
+
+- Shift 
+
+- Haul redrafts approved 
+
+actor 
+
+### Mine superintendent 
+
+- Command centre owner §02 Reference design 
+
+## Cement kiln control 
+
+A Self-Improving AI System for Cement Kiln Control in Saudi Arabia. 
+
+16 objects · Saudi Arabia · DOI 10.5281/zenodo.24048545 Read the full design 
+
+site 
+
+### Kiln line 
+
+Source: The distributed control system and its historian 
+
+- Line number 
+
+- Design tonnes per day of clinker 
+
+- Thermal energy per tonne 
+
+- Stable band definition 
+
+- produces → Clinker sample and quality result 
+
+asset 
+
+### Equipment 
+
+Source: The maintenance management system 
+
+- Equipment tag 
+
+- Kiln position 
+
+- Running hours 
+
+- carries → Tag 
+
+- sits on → Kiln line 
+
+measure 
+
+### Tag 
+
+Source: The distributed control system and its historian 
+
+- Tag name 
+
+- Unit 
+
+- Scan rate 
+
+measure 
+
+### Setpoint 
+
+Source: The distributed control system and its historian 
+
+- Setpoint name 
+
+- Current value 
+
+- Owning controller 
+
+record 
+
+### Recipe 
+
+Source: The distributed control system and its historian 
+
+- Raw mix target 
+
+- Fuel mix ratio 
+
+- specifies → Raw meal lot 
+
+- blends → Fuel lot 
+
+- targets → Clinker sample and quality result 
+
+record 
+
+### Raw meal lot 
+
+Source: The laboratory system for raw meal and clinker quality 
+
+- Lot id 
+
+- Chemistry 
+
+- Feed start 
+
+record 
+
+### Fuel lot 
+
+Source: The fuel and alternative fuel feed records 
+
+- Lot id 
+
+- Calorific value 
+
+- Moisture 
+
+record 
+
+### Clinker sample and quality result 
+
+Source: The laboratory system for raw meal and clinker quality 
+
+- Sample id 
+
+- Sample time 
+
+event 
+
+### Upset 
+
+Source: The object model itself 
+
+- Trigger tags 
+
+- Start 
+
+- End Open Cause drafted Cause confirmed Recovered Closed 
+
+event 
+
+### Operator action 
+
+Source: The shift log 
+
+- Operator 
+
+- Time 
+
+- Setpoints touched 
+
+measure 
+
+### Shell scan 
+
+Source: The kiln shell scanner 
+
+- Scan time 
+
+- Shell temperature profile 
+
+- Hot spot position 
+
+record 
+
+### Work order 
+
+Source: The maintenance management system 
+
+- Work order number 
+
+- Equipment 
+
+- Description 
+
+- covers → Equipment 
+
+record 
+
+### Shift 
+
+Source: The shift log 
+
+- Shift id 
+
+- Crew 
+
+- Start 
+
+actor 
+
+### Control room operator 
+
+- Name 
+
+- Shift 
+
+- Years on the kiln 
+
+- reports to → Shift supervisor 
+
+- works → Shift 
+
+- runs → Kiln line 
+
+actor 
+
+### Shift supervisor 
+
+- Name 
+
+- Shift 
+
+actor 
+
+### Production manager 
+
+- Name 
+
+- Plant §03 Systems of record 
+
+## It reads the systems you already run. 
+
+The ontology is a projection of your systems of record, never another copy. These are the sources the designs above read from. The ontology your team builds on them is held as code in your own repository, on models hosted in the Kingdom. Fleet management and dispatch system The maintenance management system The mine plan The original equipment makers' telematics The laboratory Inspection records The distributed control system and its historian The laboratory system for raw meal and clinker quality The fuel and alternative fuel feed records The object model itself The shift log The kiln shell scanner §04 Other industries 
+
+## An ontology for every industry that builds the Kingdom. Ontology for 
+
+### Power and Utilities → Ontology for 
+
+### Industry and Manufacturing → Ontology for 
+
+### Ports and Logistics → Ontology for 
+
+### Rail and Aviation → Ontology for 
+
+### Construction → Ontology for 
+
+### Agriculture and Water → 
+
+Start here 
+
+## Build your mining and cement ontology in house, in the Kingdom. Request a trial See Aineko work
+
+---
+
+Source: https://saudistack.ai/ontology/ports-and-logistics/
+
+Ontology for 
+
+# Ports and Logistics 
+
+Every berth, crane, consignment and robot on one model, from the vessel call to the customs declaration. Request a trial See Aineko work 
+
+Built on open reference designs for industry in Saudi Arabia 
+
+Do not start from an empty page. Start from a published ontology for your industry. 3 reference designs 46 objects modelled 37 typed links between them 23 sources of record read §01 Reference design 
+
+## Port equipment and berth model 
+
+Industrial Ontology Examples: A Port Equipment and Berth Object Model in Saudi Arabia. 
+
+16 objects · Saudi Arabia · DOI 10.5281/zenodo.24048525 Read the full design 
+
+site 
+
+### Berth 
+
+Source: Vessel scheduling and berth planning tool 
+
+- Berth ID 
+
+- Quay length 
+
+- Dredged depth 
+
+- Crane split 
+
+- grants → Berth window 
+
+site 
+
+### Quay section 
+
+Source: Civil works and commissioning records 
+
+- Section ID 
+
+- Length 
+
+- Dredged depth 
+
+- carries → Commissioning record 
+
+site 
+
+### Yard block 
+
+Source: Terminal operating system 
+
+- Block ID 
+
+- Slots 
+
+- Occupancy 
+
+asset 
+
+### Ship to shore crane 
+
+Source: Crane and equipment control systems 
+
+- Crane ID 
+
+- commissioned by → Commissioning record 
+
+- raises → Fault 
+
+asset 
+
+### Yard crane 
+
+Source: Crane and equipment control systems 
+
+- Crane ID 
+
+- Block served 
+
+- Stacking height 
+
+- serves → Yard block 
+
+asset 
+
+### Straddle carrier 
+
+Source: Equipment telematics 
+
+- Unit ID 
+
+- Fuel or battery state 
+
+- Utilization 
+
+asset 
+
+### Equipment component 
+
+Source: Maintenance management system 
+
+- Component ID 
+
+event 
+
+### Vessel call 
+
+Source: Terminal operating system 
+
+- IMO number 
+
+- ETA 
+
+- ETD 
+
+- occupies → Berth 
+
+event 
+
+### Berth window 
+
+Source: Port authority vessel traffic and berth window data 
+
+- Window start 
+
+- Window end 
+
+- Granting authority 
+
+event 
+
+### Fault 
+
+Source: Crane and equipment control systems 
+
+- Fault code 
+
+- Raised at 
+
+- Component 
+
+- slows → Vessel call 
+
+event 
+
+### Move 
+
+Source: Terminal operating system 
+
+- Move ID 
+
+- Box 
+
+- From 
+
+- carries → Box 
+
+- uses → Equipment component 
+
+event 
+
+### Incident 
+
+Source: Safety incident register 
+
+- Incident ID 
+
+- Date 
+
+- Location 
+
+- names → Equipment component 
+
+record 
+
+### Work order 
+
+Source: Maintenance management system 
+
+- Work order number 
+
+- Asset 
+
+- Raised by 
+
+- affects → Berth 
+
+- affects → Berth window 
+
+record 
+
+### Commissioning record 
+
+Source: Civil works and commissioning records 
+
+- Record ID 
+
+- Object 
+
+- Builder 
+
+material 
+
+### Box 
+
+Source: Terminal operating system 
+
+- Container number 
+
+- ISO size type 
+
+- Weight 
+
+measure 
+
+### Productivity measure 
+
+Source: Terminal operating system 
+
+- Measure name 
+
+- Value 
+
+- measures → Vessel call §02 Reference design 
+
+## Freight corridor and customs clearance 
+
+Sovereign AI Architecture for a Freight Corridor and Customs Clearance in Saudi Arabia. 
+
+15 objects · Saudi Arabia · DOI 10.5281/zenodo.24048557 Read the full design 
+
+record 
+
+### Consignment 
+
+Source: Container tracking system 
+
+- Consignment id 
+
+- Container number 
+
+- Commodity class 
+
+- Origin seaport 
+
+- Destination dry port 
+
+- Current hand Booked At port Cleared In transit rail At dry port Delivered Exception 
+
+- carries → Container 
+
+asset 
+
+### Container 
+
+Source: Container tracking system 
+
+- Container number 
+
+- ISO code 
+
+- Reefer flag 
+
+record 
+
+### Declaration 
+
+Source: The customs authority's declaration and clearance interfaces 
+
+- Declaration number 
+
+- Container number 
+
+- Lane Filed Queried Held 
+
+- covers → Container 
+
+record 
+
+### Train 
+
+Source: Rail operations and yard management system 
+
+- Train id 
+
+- Corridor 
+
+- Departure slot 
+
+- hauls → Wagon 
+
+- planned by → Corridor planner 
+
+asset 
+
+### Wagon 
+
+Source: Rail operations and yard management system 
+
+- Wagon id 
+
+- Position on train 
+
+- Container slot 
+
+- slots → Container 
+
+record 
+
+### Road leg 
+
+Source: Transport management system 
+
+- Leg id 
+
+- Container number 
+
+- Haulier 
+
+- moves → Container 
+
+- runs under → Haulier 
+
+actor 
+
+### Haulier 
+
+Source: Transport management system 
+
+- Haulier code 
+
+- Contract reference 
+
+- Telematics format 
+
+site 
+
+### Terminal 
+
+Source: Port community system feeds 
+
+- Terminal code 
+
+- Berth 
+
+- Gate events 
+
+site 
+
+### Dry port 
+
+Source: Rail operations and yard management system 
+
+- Yard code 
+
+- Slot count 
+
+- Dwell baseline 
+
+- controlled by → Yard controller 
+
+record 
+
+### Handover slot 
+
+Source: Rail operations and yard management system 
+
+- Slot id 
+
+- Train 
+
+- Terminal 
+
+- books → Train 
+
+event 
+
+### Exception 
+
+Source: Raised by the design's stall detection and connection watch 
+
+- Exception id 
+
+- Type 
+
+- Consignment 
+
+- halts → Consignment 
+
+record 
+
+### Customer case 
+
+Source: Customer service case log 
+
+- Case id 
+
+- Consignment 
+
+- Question 
+
+- concerns → Consignment 
+
+actor 
+
+### Corridor planner 
+
+- Planner id 
+
+- Shift 
+
+- Approval authority 
+
+actor 
+
+### Yard controller 
+
+- Controller id 
+
+- Shift 
+
+- Re booking authority 
+
+actor 
+
+### Service desk agent 
+
+- Desk id 
+
+- Queue §03 Reference design 
+
+## Mobile robot fulfilment centre 
+
+Physical AI System Design for a Mobile Robot Fulfilment Centre in Saudi Arabia. 
+
+15 objects · Saudi Arabia · DOI 10.5281/zenodo.24048579 Read the full design 
+
+site 
+
+### Zone 
+
+Source: Robot fleet orchestration system 
+
+- Zone ID and boundary in the fleet map 
+
+- ISO 3691-4 zone class 
+
+- Maintenance window schedule 
+
+- Camera views covering it 
+
+- Current slow down state 
+
+- Peak wave assignment Normal Slowed Closed Maintenance window open 
+
+- covers → Camera view 
+
+asset 
+
+### Robot 
+
+Source: Robot fleet orchestration system 
+
+- Fleet robot ID 
+
+- Current zone and position 
+
+- Battery state 
+
+- carries → Tote 
+
+- suffers → Stall 
+
+asset 
+
+### Charging bay 
+
+Source: Robot fleet orchestration system 
+
+- Bay ID 
+
+- Queue length 
+
+- Charger state and fault codes 
+
+asset 
+
+### Pick station 
+
+Source: Warehouse management system 
+
+- Station ID 
+
+- Served zone 
+
+- Port cycle time 
+
+- staffed by → Shift 
+
+asset 
+
+### Camera view 
+
+Source: The building's camera recorders 
+
+- Recorder and stream reference 
+
+- View label 
+
+material 
+
+### Tote 
+
+Source: Warehouse management system 
+
+- Tote ID 
+
+- Contents SKU and lot 
+
+- Last known location 
+
+- fulfils → Order wave 
+
+event 
+
+### Order wave 
+
+Source: Warehouse management system 
+
+- Wave ID 
+
+- Release time 
+
+- Order count 
+
+event 
+
+### Shift 
+
+Source: Labour management system 
+
+- Shift ID 
+
+- Start and end 
+
+- Supervisor on duty 
+
+event 
+
+### Incursion 
+
+Source: The design's own detections 
+
+- Zone 
+
+- Entry and exit time 
+
+- Camera evidence frame 
+
+- inside → Zone 
+
+- evidenced by → Camera view 
+
+event 
+
+### Stall 
+
+Source: The design's own detections 
+
+- Lane 
+
+- Robots affected 
+
+- Start and clear time 
+
+- delays → Order wave 
+
+actor 
+
+### Person role 
+
+Source: Labour management system 
+
+- Pseudonymised badge reference 
+
+- Shift assignment 
+
+- Authorised zones 
+
+- works → Shift 
+
+record 
+
+### Near miss 
+
+Source: Incident and near miss log 
+
+- Log reference 
+
+- Linked incursion or stall 
+
+- Reported time 
+
+- references → Stall 
+
+- triggers → Corrective action 
+
+record 
+
+### Corrective action 
+
+Source: Incident and near miss log 
+
+- Action 
+
+- Owner 
+
+- Due date 
+
+record 
+
+### Agent draft 
+
+Source: The design's own approvals service 
+
+- Drafting agent (incursion, stall, shift) 
+
+- Proposed action 
+
+- Approver role 
+
+- Approval state 
+
+- Citations 
+
+- drafted during → Shift 
+
+system 
+
+### Edge unit 
+
+Source: The design's own edge tier 
+
+- Unit ID 
+
+- Camera group served 
+
+- Models loaded and their versions Healthy Degraded 
+
+- serves → Camera view §04 Systems of record 
+
+## It reads the systems you already run. 
+
+The ontology is a projection of your systems of record, never another copy. These are the sources the designs above read from. The ontology your team builds on them is held as code in your own repository, on models hosted in the Kingdom. Vessel scheduling and berth planning tool Civil works and commissioning records Terminal operating system Crane and equipment control systems Equipment telematics Maintenance management system Port authority vessel traffic and berth window data Safety incident register Container tracking system The customs authority's declaration and clearance interfaces Rail operations and yard management system Transport management system Port community system feeds Raised by the design's stall detection and connection watch Customer service case log Robot fleet orchestration system Warehouse management system The building's camera recorders Labour management system The design's own detections Incident and near miss log The design's own approvals service The design's own edge tier §05 Other industries 
+
+## An ontology for every industry that builds the Kingdom. Ontology for 
+
+### Power and Utilities → Ontology for 
+
+### Mining and Cement → Ontology for 
+
+### Industry and Manufacturing → Ontology for 
+
+### Rail and Aviation → Ontology for 
+
+### Construction → Ontology for 
+
+### Agriculture and Water → 
+
+Start here 
+
+## Build your ports and logistics ontology in house, in the Kingdom. Request a trial See Aineko work
+
+---
+
+Source: https://saudistack.ai/ontology/power-and-utilities/
+
+Ontology for 
+
+# Power and Utilities 
+
+The grid as one model, from the substation and the relay to the event the control room acts on. Request a trial See Aineko work 
+
+Built on open reference designs for industry in Saudi Arabia 
+
+Do not start from an empty page. Start from a published ontology for your industry. 1 reference design 16 objects modelled 13 typed links between them 10 sources of record read §01 Reference design 
+
+## Grid control room 
+
+Sovereign AI Architecture for a Grid Control Room in Saudi Arabia. 
+
+16 objects · Saudi Arabia · DOI 10.5281/zenodo.23889768 Read the full design 
+
+site 
+
+### Substation 
+
+Source: The network (CIM export) 
+
+- Voltage level 
+
+- Bays 
+
+- Air insulated or gas insulated 
+
+- Region 
+
+- Single line diagram reference 
+
+- contains → Busbar 
+
+asset 
+
+### Transmission line 
+
+Source: The network (CIM export) 
+
+- Voltage 
+
+- Conductor type 
+
+- Length in kilometres 
+
+- terminates at → Substation 
+
+asset 
+
+### Busbar 
+
+Source: The network (CIM export) 
+
+- Voltage 
+
+- Bus section 
+
+- Scheme 
+
+- connects → Transformer 
+
+asset 
+
+### Transformer 
+
+Source: The asset and maintenance system 
+
+- MVA rating 
+
+- Vector group 
+
+- Tap changer type 
+
+asset 
+
+### Breaker 
+
+Source: The asset and maintenance system 
+
+- Voltage 
+
+- Interruption medium 
+
+- Operations count 
+
+- switches → Transmission line 
+
+asset 
+
+### Protection relay 
+
+Source: Protection settings databases 
+
+- Relay model 
+
+- Settings revision 
+
+- Firmware version 
+
+- protects → Transmission line 
+
+event 
+
+### Alarm 
+
+Source: SCADA 
+
+- Timestamp 
+
+- Point 
+
+- Priority Raised Acknowledged 
+
+- references → Protection relay 
+
+event 
+
+### Grid event 
+
+Source: EMS 
+
+- Event type 
+
+- Timestamp 
+
+- Affected assets 
+
+- involves → Transmission line 
+
+record 
+
+### Switching program 
+
+Source: The outage management system 
+
+- Sequence steps 
+
+- Apparatus 
+
+- Drafted by agent Drafted Approved 
+
+- executes → Planned outage 
+
+record 
+
+### Planned outage 
+
+Source: The outage management system 
+
+- Window 
+
+- Apparatus 
+
+- Reason 
+
+- schedules → Transmission line 
+
+record 
+
+### Shift log 
+
+Source: Shift records kept by the supervisors 
+
+- Shift 
+
+- Outgoing supervisor 
+
+- Incoming supervisor 
+
+- approved by → Shift supervisor 
+
+document 
+
+### Operating procedure 
+
+Source: The procedures library 
+
+- Procedure number 
+
+- Title 
+
+- governs → Switching program 
+
+measure 
+
+### Weather cell 
+
+Source: Weather services 
+
+- Cell identifier 
+
+- Forecast temperature 
+
+- Wind 
+
+- bears on → Transmission line 
+
+actor 
+
+### Connected customer 
+
+Source: The connection records 
+
+- Connection point 
+
+- supplied through → Busbar 
+
+actor 
+
+### Control engineer 
+
+- Shift 
+
+- Qualifications 
+
+- Confirmations made 
+
+actor 
+
+### Shift supervisor 
+
+- Shift 
+
+- Approvals issued 
+
+- Programs authorised §02 Systems of record 
+
+## It reads the systems you already run. 
+
+The ontology is a projection of your systems of record, never another copy. These are the sources the designs above read from. The ontology your team builds on them is held as code in your own repository, on models hosted in the Kingdom. The network (CIM export) The asset and maintenance system Protection settings databases SCADA EMS The outage management system Shift records kept by the supervisors The procedures library Weather services The connection records §03 Other industries 
+
+## An ontology for every industry that builds the Kingdom. Ontology for 
+
+### Mining and Cement → Ontology for 
+
+### Industry and Manufacturing → Ontology for 
+
+### Ports and Logistics → Ontology for 
+
+### Rail and Aviation → Ontology for 
+
+### Construction → Ontology for 
+
+### Agriculture and Water → 
+
+Start here 
+
+## Build your power and utilities ontology in house, in the Kingdom. Request a trial See Aineko work
+
+---
+
+Source: https://saudistack.ai/ontology/rail-and-aviation/
+
+Ontology for 
+
+# Rail and Aviation 
+
+Trainsets and aircraft parts traced from the diagnostic event and the scan to the work order. Request a trial See Aineko work 
+
+Built on open reference designs for industry in Saudi Arabia 
+
+Do not start from an empty page. Start from a published ontology for your industry. 2 reference designs 30 objects modelled 24 typed links between them 15 sources of record read §01 Reference design 
+
+## Passenger rail fleet maintenance 
+
+Sovereign AI Reference Architectures for Passenger Rail Fleet Maintenance in Saudi Arabia. 
+
+14 objects · Saudi Arabia · DOI 10.5281/zenodo.24048549 Read the full design 
+
+asset 
+
+### Trainset 
+
+Source: Timetable and train running system 
+
+- Trainset number 
+
+- Diagram 
+
+- Formation 
+
+- Vehicles 
+
+- Morning count status In service In maintenance Stabled Unavailable 
+
+- runs under → Diagram 
+
+asset 
+
+### Vehicle 
+
+Source: Builder's remote monitoring platform 
+
+- Vehicle number 
+
+- Type (locomotive or coach) 
+
+asset 
+
+### Component 
+
+Source: Maintenance management system 
+
+- Serial number 
+
+- Part number 
+
+- Fitted on vehicle 
+
+- fitted on → Vehicle 
+
+- numbered as → Part 
+
+event 
+
+### Diagnostic event 
+
+Source: On board diagnostic logs 
+
+- Builder code 
+
+- Source vocabulary 
+
+- Timestamp 
+
+- raised by → Vehicle 
+
+record 
+
+### Fault 
+
+Source: Maintenance management system 
+
+- Fault code 
+
+- Confirmed cause 
+
+- Confirming engineer 
+
+record 
+
+### Work order 
+
+Source: Depot work orders 
+
+- Work order number 
+
+- Vehicle 
+
+- Depot slot 
+
+- Repeat flag 
+
+- raised against → Vehicle 
+
+material 
+
+### Part 
+
+Source: Spare parts stock system 
+
+- Part number 
+
+- Stock level 
+
+- Depot 
+
+record 
+
+### Depot slot 
+
+Source: Depot work orders 
+
+- Slot id 
+
+- Depot 
+
+- Window 
+
+- reserved for → Vehicle 
+
+- follows → Diagram 
+
+record 
+
+### Diagram 
+
+Source: Timetable and train running system 
+
+- Diagram code 
+
+- Vehicles 
+
+- Journeys 
+
+event 
+
+### Journey 
+
+Source: Timetable and train running system 
+
+- Journey id 
+
+- Trainset 
+
+- Route 
+
+- run by → Trainset 
+
+event 
+
+### Delay 
+
+Source: Timetable and train running system 
+
+- Minutes 
+
+- Cause code 
+
+- Attribution 
+
+- attributed to → Journey 
+
+record 
+
+### Incident 
+
+Source: Passenger incident log 
+
+- Incident id 
+
+- Date 
+
+- Trainset 
+
+- Category 
+
+- recorded on → Trainset 
+
+record 
+
+### Condition case 
+
+Source: Created by the design; the model's own write path 
+
+- Case id 
+
+- Vehicle 
+
+- Triggering events 
+
+- Matched work orders 
+
+- Recommended depot slot 
+
+- Approving engineer Drafted Rejected 
+
+- opened on → Vehicle 
+
+document 
+
+### Agent draft 
+
+Source: Created by the design; the model's own write path 
+
+- Draft type 
+
+- Agent 
+
+- Evidence links 
+
+- Citation set 
+
+- Approval state 
+
+- triggered by → Diagnostic event §02 Reference design 
+
+## Composite part inspection in aviation MRO 
+
+Physical AI System Design for Composite Part Inspection in an Aviation MRO in Saudi Arabia. 
+
+16 objects · Saudi Arabia · DOI 10.5281/zenodo.24048561 Read the full design 
+
+actor 
+
+### Customer 
+
+Source: The technical records of each customer's parts 
+
+- Customer code 
+
+- Fleet types 
+
+- Bilateral recognition basis 
+
+- Release certificate format 
+
+- receives → Release 
+
+asset 
+
+### Aircraft 
+
+Source: The maintenance information system (work order header) 
+
+- Registration 
+
+- Manufacturer serial number 
+
+- Operator 
+
+document 
+
+### Part number 
+
+Source: The structural repair manuals under licence 
+
+- Part number 
+
+- Panel type 
+
+- limited by → Allowable limit 
+
+asset 
+
+### Part (serialized) 
+
+Source: The technical records of each customer's parts 
+
+- Serial number 
+
+- Part number 
+
+- Current work order Received In assessment Awaiting scheme approval In repair Final inspection Released Scrapped 
+
+- instantiates → Part number 
+
+record 
+
+### Work order 
+
+Source: The maintenance information system 
+
+- Work order number 
+
+- Task cards 
+
+- Customer 
+
+- opens for → Part (serialized) 
+
+- placed by → Customer 
+
+- breaks into → Task card 
+
+record 
+
+### Task card 
+
+Source: The maintenance information system 
+
+- Card number 
+
+- Task description 
+
+- Technician 
+
+- requires → Technician qualification 
+
+event 
+
+### Inspection 
+
+- Inspection type 
+
+- Inspector 
+
+- Date 
+
+- examines → Part (serialized) 
+
+- belongs to → Work order 
+
+record 
+
+### Scan 
+
+Source: The scan equipment's own computer 
+
+- Scan file reference 
+
+- Method 
+
+- Scanner identity 
+
+event 
+
+### Damage 
+
+- Location on part 
+
+- Extent 
+
+- Depth Drafted Confirmed Amended Rejected 
+
+- located on → Part (serialized) 
+
+- classified as → Damage class 
+
+- evidenced by → Scan 
+
+document 
+
+### Damage class 
+
+Source: The structural repair manuals under licence 
+
+- Class code 
+
+- Definition 
+
+- Standard repair applicability 
+
+document 
+
+### Allowable limit 
+
+Source: The structural repair manuals under licence 
+
+- Limit value 
+
+- Units 
+
+- Part number applicability 
+
+document 
+
+### Repair scheme 
+
+Source: The structural repair manuals under licence 
+
+- Scheme reference 
+
+- Material kit Drafted Approved Superseded 
+
+asset 
+
+### Material lot 
+
+Source: The material and shelf life stock system 
+
+- Lot number 
+
+- Material specification 
+
+- Cure date 
+
+record 
+
+### Technician qualification 
+
+- Technician name 
+
+record 
+
+### Finding 
+
+Source: The quality findings log 
+
+- Finding id 
+
+- Part serial 
+
+- Description 
+
+record 
+
+### Release 
+
+- Release reference 
+
+- Certifying staff 
+
+- Signature method Drafted Signed §03 Systems of record 
+
+## It reads the systems you already run. 
+
+The ontology is a projection of your systems of record, never another copy. These are the sources the designs above read from. The ontology your team builds on them is held as code in your own repository, on models hosted in the Kingdom. Timetable and train running system Builder's remote monitoring platform Maintenance management system On board diagnostic logs Depot work orders Spare parts stock system Passenger incident log Created by the design; the model's own write path The technical records of each customer's parts The maintenance information system (work order header) The structural repair manuals under licence The maintenance information system The scan equipment's own computer The material and shelf life stock system The quality findings log §04 Other industries 
+
+## An ontology for every industry that builds the Kingdom. Ontology for 
+
+### Power and Utilities → Ontology for 
+
+### Mining and Cement → Ontology for 
+
+### Industry and Manufacturing → Ontology for 
+
+### Ports and Logistics → Ontology for 
+
+### Construction → Ontology for 
+
+### Agriculture and Water → 
+
+Start here 
+
+## Build your rail and aviation ontology in house, in the Kingdom. Request a trial See Aineko work

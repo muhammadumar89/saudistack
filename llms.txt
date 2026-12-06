@@ -1,0 +1,48 @@
+# Saudi Stack
+
+> Saudi Stack is sovereign AI for the Kingdom of Saudi Arabia: open weight models hosted in the Kingdom, built to work on an ontology and agents each institution owns, with data under Saudi law and the institution's own engineers building it. Our goal is to help Saudi Sovereign AI win, in the Kingdom and around the world. Saudi Stack is a CodeNinja Atoms product.
+
+## What is Saudi Stack?
+
+Saudi Stack is a sovereign AI platform for the Kingdom of Saudi Arabia, built by CodeNinja Atoms. It is built to put open weight models hosted in the Kingdom to work inside Saudi industry and public institutions. It gives each institution its own ontology, built by the coding agent Aineko, and AI agents that run on that ontology inside the institution's own walls. Our goal is to help Saudi Sovereign AI win, in the Kingdom and around the world.
+
+## Who is building Saudi Stack?
+
+Saudi Stack is a CodeNinja Atoms product. CodeNinja Atoms is a Middle Eastern American company. Its leadership is Muhammad Umar, Mukhtar Ahmad Baig, Adil Khalil and Ibrar Hussain. Its home is saudistack.ai.
+
+## What is Saudi Sovereign AI?
+
+AI the Kingdom holds, understands and improves. The models are open weight and hosted in the Kingdom, on compute the institution or the Kingdom owns. The data stays under Saudi law. The ontology, the rules agents act on and everything the system learns belong to the institution. The institution's own engineers build it with Aineko and can read what runs, and a better model goes in underneath with nothing lost.
+
+## What does Saudi Stack include?
+
+Four layers on compute the Kingdom owns: open weight models hosted in the Kingdom, Hyper Ontology, Hyper Pragma for agents and Hyper Engram for memory. It publishes open reference designs and ontologies for industry in Saudi Arabia, from the grid, mining and cement to ports, rail, aviation, construction and agriculture.
+
+## How does Saudi Stack relate to Saudi Vision 2030?
+
+Saudi Vision 2030 commits the Kingdom to invest in and lead the digital economy. Saudi Stack is built in line with that direction. It is a commercial product of CodeNinja Atoms.
+
+## Pages
+
+- [Saudi Stack](https://saudistack.ai/index.md): Saudi Stack is sovereign AI for the Kingdom: open weight models hosted in Saudi Arabia, on an ontology and agents each institution owns, under Saudi law.
+- [About Saudi Stack](https://saudistack.ai/about/index.md): About Saudi Stack, built by CodeNinja Atoms to help Saudi Sovereign AI win: AI the Kingdom owns, held by its own institutions under Saudi law.
+- [Agents](https://saudistack.ai/agents/index.md): Hyper Pragma runs AI agents on your ontology with a named person approving each action. Hyper Engram keeps what they learn inside your walls, in the Kingdom.
+- [AI for Government in Saudi Arabia](https://saudistack.ai/ai-for-government/index.md): AI for government in the Kingdom: an ontology and agents inside each ministry and authority, on models hosted in the Kingdom, with records under Saudi law.
+- [AI for National Champions in Saudi Arabia](https://saudistack.ai/ai-for-national-champions/index.md): AI for the Kingdom's national champions: an ontology and agents inside each grid, mine, plant, port and railway, on open weight models hosted in the Kingdom.
+- [Aineko](https://saudistack.ai/aineko/index.md): Aineko is the AI coding agent of Saudi Stack. It turns a description of your operation into a governed ontology and a working application your engineers own.
+- [Request a Trial](https://saudistack.ai/contact/index.md): Request a trial of Saudi Stack for one operation, on open weight models hosted in the Kingdom. One short form, read by a person, answered by email.
+- [Developers](https://saudistack.ai/developers/index.md): The studio, the repository and the gateway your engineers use to build ontologies in house. Ontology as Code on open weight models hosted in the Kingdom.
+- [Enterprise Ontology for Saudi Sovereign AI](https://saudistack.ai/hyper-ontology/index.md): Hyper Ontology is the enterprise ontology of Saudi Stack: semantics, kinetics, applications and agents. Ontology as Code, owned by the institution.
+- [Saudi Sovereign AI](https://saudistack.ai/saudi-sovereign-ai/index.md): Saudi Sovereign AI is AI the Kingdom holds, understands and improves: models, compute, data, meaning, decisions, learning and talent, in the Kingdom.
+- [The Stack](https://saudistack.ai/stack/index.md): Open weight models hosted in the Kingdom, Hyper Ontology, Hyper Pragma and Hyper Engram. Four layers on compute you own, inside your walls, under Saudi law.
+- [Ontology for Agriculture and Water in Saudi Arabia](https://saudistack.ai/ontology/agriculture-and-water/index.md): An ontology for agriculture and water in Saudi Arabia. Stewardship of water and crops, read from earth observation, with an inspector deciding each case.
+- [Ontology for Construction in Saudi Arabia](https://saudistack.ai/ontology/construction/index.md): An ontology for construction in Saudi Arabia. Every pour, crane lift and delivery on one model, with the evidence kept beside each activity.
+- [Ontology for Industry and Manufacturing in Saudi Arabia](https://saudistack.ai/ontology/industry-and-manufacturing/index.md): An ontology for industry and manufacturing in Saudi Arabia. Plants, factories and chip design on one model, from the failure mode to the tapeout.
+- [Ontology for Mining and Cement in Saudi Arabia](https://saudistack.ai/ontology/mining-and-cement/index.md): An ontology for mining and cement in Saudi Arabia. The haul fleet and the kiln line as living objects, from the payload and the oil sample to the setpoint.
+- [Ontology for Ports and Logistics in Saudi Arabia](https://saudistack.ai/ontology/ports-and-logistics/index.md): An ontology for ports and logistics in Saudi Arabia. Every berth, crane, consignment and robot on one model, from the vessel call to the customs declaration.
+- [Ontology for Power and Utilities in Saudi Arabia](https://saudistack.ai/ontology/power-and-utilities/index.md): An ontology for power and utilities in Saudi Arabia. The grid as one model, from the substation and the relay to the event the control room acts on.
+- [Ontology for Rail and Aviation in Saudi Arabia](https://saudistack.ai/ontology/rail-and-aviation/index.md): An ontology for rail and aviation in Saudi Arabia. Trainsets and aircraft parts traced from the diagnostic event and the scan to the work order.
+
+## Contact
+
+- [Talk to us](https://saudistack.ai/contact/)

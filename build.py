@@ -1,0 +1,977 @@
+#!/usr/bin/env python3
+"""Builds saudistack.ai from the published Saudi Arabia reference designs on codeatoms.ai.
+
+Reads each design's ontology/objects.json from the research repository and writes
+ontology/<industry>/index.html. Run again whenever a design is added:  python3 build.py
+"""
+import datetime, html, json, os, re, subprocess, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+RESEARCH = os.environ.get("RESEARCH_DIR", os.path.expanduser("~/codeninja-research"))
+SITE = "https://codeatoms.ai"
+CONTACT_API = "https://lcll5vyvjrrxp36bihshi3bqoy0sccmd.lambda-url.us-east-1.on.aws/"  # the CodeNinja Atoms contact backend; saudistack.ai must be in its allowed origins before the form works
+
+INDUSTRIES = [
+    ("power-and-utilities", "Power and Utilities",
+     "The grid as one model, from the substation and the relay to the event the control room acts on.",
+     [("grid-control-room-saudi-arabia", "Grid control room")]),
+    ("mining-and-cement", "Mining and Cement",
+     "The haul fleet and the kiln line as living objects, from the payload and the oil sample to the setpoint.",
+     [("open-pit-mine-haul-fleet-saudi-arabia", "Open pit mine haul fleet"),
+      ("cement-kiln-control-saudi-arabia", "Cement kiln control")]),
+    ("industry-and-manufacturing", "Industry and Manufacturing",
+     "Plants, factories and chip design on one model, from the failure mode to the tapeout.",
+     [("plant-reliability-assessment-saudi-arabia", "Reliability Atlas"),
+      ("factory-fire-monitoring-saudi-arabia", "Factory Fire Watch"),
+      ("chip-design-ontology-saudi-arabia", "Silicon Ledger")]),
+    ("ports-and-logistics", "Ports and Logistics",
+     "Every berth, crane, consignment and robot on one model, from the vessel call to the customs declaration.",
+     [("port-equipment-berth-ontology-saudi-arabia", "Port equipment and berth model"),
+      ("freight-corridor-customs-saudi-arabia", "Freight corridor and customs clearance"),
+      ("mobile-robot-fulfilment-centre-saudi-arabia", "Mobile robot fulfilment centre")]),
+    ("rail-and-aviation", "Rail and Aviation",
+     "Trainsets and aircraft parts traced from the diagnostic event and the scan to the work order.",
+     [("passenger-rail-fleet-saudi-arabia", "Passenger rail fleet maintenance"),
+      ("composite-part-inspection-mro-saudi-arabia", "Composite part inspection in aviation MRO")]),
+    ("construction", "Construction",
+     "Every pour, crane lift and delivery on one model, with the evidence kept beside each activity.",
+     [("structure-phase-construction-saudi-arabia", "Structure Phase Watch")]),
+    ("agriculture-and-water", "Agriculture and Water",
+     "Stewardship of water and crops, read from earth observation, with an inspector deciding each case.",
+     [("restricted-crop-monitoring-saudi-arabia", "Fodder Watch")]),
+]
+N_DESIGNS = sum(len(d) for _, _, _, d in INDUSTRIES)
+WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen",
+         "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen", "Twenty", "Twenty one", "Twenty two",
+         "Twenty three", "Twenty four", "Twenty five"]
+
+# the mark: three layers of the stack, the upper two in Saudi green. No flag and no emblem is drawn anywhere on this site.
+MARK = ('<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 17.5 12 22l9-4.5" fill="none" stroke="currentColor" stroke-width="1.5"/>'
+        '<path d="M3 12.5 12 17l9-4.5" fill="none" stroke="#3CC489" stroke-width="1.5"/><path d="M12 2 3 6.5 12 11l9-4.5z" fill="#D9B95C"/></svg>')
+# public sources cited in the copy; each was read at the source on 6 Dec 2026
+V2030 = "https://www.vision2030.gov.sa/media/rc0b5oy1/saudi_vision203.pdf"
+NSDAI = "https://sdaia.gov.sa/en/SDAIA/SdaiaStrategies/Pages/NationalStrategyForDataAndAI.aspx"
+SDAIA = "https://sdaia.gov.sa/en/SDAIA/about/Pages/About.aspx"
+PDPL = "https://sdaia.gov.sa/en/Research/Pages/DataProtection.aspx"
+PDPL_TEXT = "https://sdaia.gov.sa/en/SDAIA/about/Documents/Personal%20Data%20English%20V2-23April2023-%20Reviewed-.pdf"
+ECC = "https://cdn.nca.gov.sa/api/files/public/upload/86e09090-44e4-481f-bc28-355673607654_ECC--2024-EN.pdf"
+# systems of record shown on the home page: each must be an anchored_in value in a Saudi design, or the build stops
+SYSTEMS = ["SCADA", "EMS", "Outage management system", "Protection settings databases", "Distributed control system and its historian",
+           "Plant historian", "Plant CMMS", "Maintenance management system", "Fleet management and dispatch system", "Mine plan",
+           "Terminal operating system", "Port community system feeds", "Container tracking system", "Transport management system",
+           "Rail operations and yard management system", "On board diagnostic logs", "Maintenance information system",
+           "Warehouse management system", "Robot fleet orchestration system", "Primavera P6", "Batch plant SCADA",
+           "National agricultural register", "Version control system"]
+
+
+def e(s):
+    return html.escape(str(s), quote=True)
+
+
+def cap(s):
+    s = str(s).strip()
+    return s[:1].upper() + s[1:] if s else s
+
+
+HAS_POSTS = os.path.isdir(os.path.join(HERE, "src", "posts")) and any(n.endswith(".md") for n in os.listdir(os.path.join(HERE, "src", "posts")))
+NAV = [("aineko", "Aineko"), ("hyper-ontology", "Hyper Ontology"), ("agents", "Agents"), None,
+       ("developers", "Developers"), ("stack", "The Stack"), ("blog", "Blog"), ("about", "About")]
+
+
+def nav(active=""):
+    items = "".join(f'<a href="/ontology/{slug}/">{e(name)}</a>' for slug, name, _, _ in INDUSTRIES)
+    links = ""
+    for it in NAV:
+        if it and it[0] == "blog" and not HAS_POSTS:
+            continue
+        if it is None:
+            links += f'''    <div class="drop">
+      <button type="button" aria-expanded="false">Industries <i>▾</i></button>
+      <div class="menu"><p class="mono">Ontology for</p>{items}</div>
+    </div>\n'''
+        else:
+            on = ' class="on" aria-current="page"' if it[0] == active else ""
+            links += f'    <a href="/{it[0]}/"{on}>{it[1]}</a>\n'
+    return f'''<header class="nav" id="nav">
+  <a class="logo" href="/" aria-label="Saudi Stack">{MARK}<span>SAUDI <b>Stack</b></span></a>
+  <nav class="links" id="links">
+{links}    <a class="m-only" href="/contact/">Talk to us</a>
+  </nav>
+  <a class="btn white" href="/contact/">Talk to us</a>
+  <button class="burger" type="button" aria-label="Menu" aria-controls="links"><i></i><i></i></button>
+</header>'''
+
+
+def footer(active=""):
+    inds = "".join(f'<a href="/ontology/{slug}/">{e(name)}</a>' for slug, name, _, _ in INDUSTRIES)
+    return f'''<footer class="foot">
+  <div class="foot-in">
+    <div class="brand">
+      <a class="logo" href="/">{MARK}<span>SAUDI <b>Stack</b></span></a>
+      <p>Sovereign AI for the Kingdom. AI coding agents for enterprise ontologies.</p>
+    </div>
+    <div><p class="mono">Platform</p><a href="/aineko/">Aineko</a><a href="/hyper-ontology/">Hyper Ontology</a><a href="/agents/#pragma">Hyper Pragma</a><a href="/agents/#engram">Hyper Engram</a><a href="/developers/">Developers</a><a href="/stack/#sovereign">Sovereign by design</a></div>
+    <div><p class="mono">Ontology for</p>{inds}</div>
+    <div><p class="mono">The Stack</p><a href="/saudi-sovereign-ai/">Saudi Sovereign AI</a><a href="/ai-for-national-champions/">AI for national champions</a><a href="/ai-for-government/">AI for government</a><a href="/#idea">The idea</a><a href="/#pov">Point of view</a><a href="/stack/">The four layers</a></div>
+    <div><p class="mono">Company</p><a href="/about/">About</a>{'<a href="/blog/">Blog</a>' if HAS_POSTS else ''}<a href="/contact/">Contact</a><a href="{SITE}">CodeNinja Atoms</a></div>
+  </div>
+  <p class="mono legal">Saudi Stack is a CodeNinja Atoms product</p>
+</footer>'''
+
+
+def load(slug):
+    with open(os.path.join(RESEARCH, slug, "ontology", "objects.json")) as f:
+        return json.load(f)
+
+
+def object_card(o, labels):
+    props = "".join(f"<li>{e(cap(p))}</li>" for p in o.get("properties", [])[:6])
+    links = "".join(f'<li><i>{e(l.get("label", "links to"))}</i> → {e(labels.get(l["to"], l["to"]))}</li>'
+                    for l in o.get("links", []))
+    states = "".join(f"<span>{e(s)}</span>" for s in o.get("status_vocabulary", []))
+    src = o.get("anchored_in") or ""
+    out = [f'<article class="obj" data-rise><p class="mono">{e(o.get("kind", "object"))}</p><h3>{e(cap(o["label"]))}</h3>']
+    if src:
+        out.append(f'<p class="src">Source: {e(cap(src))}</p>')
+    if props:
+        out.append(f'<ul class="props">{props}</ul>')
+    if states:
+        out.append(f'<div class="states">{states}</div>')
+    if links:
+        out.append(f'<ul class="lnks">{links}</ul>')
+    out.append("</article>")
+    return "".join(out)
+
+
+def ont_desc(name, line):
+    """Meta description for an industry ontology page: at least 120 characters, never over 160."""
+    d = f"An ontology for {name.lower()} in Saudi Arabia. {line}"
+    for tail in (" Built on open reference designs, on open weight models hosted in the Kingdom.",
+                 " Built on open reference designs and owned by the institution.",
+                 " Owned by the institution."):
+        if len(d) < 125 and len(d + tail) <= 158:
+            return d + tail
+    return d
+
+
+def page(slug, name, line, designs):
+    data = [(s, t, load(s)) for s, t in designs]
+    n_obj = sum(len(d["objects"]) for _, _, d in data)
+    n_link = sum(len(o.get("links", [])) for _, _, d in data for o in d["objects"])
+    systems = []
+    for _, _, d in data:
+        for o in d["objects"]:
+            a = (o.get("anchored_in") or "").strip()
+            if a and cap(a) not in systems:
+                systems.append(cap(a))
+    blocks = []
+    for i, (s, t, d) in enumerate(data, 1):
+        labels = {o["id"]: cap(o["label"]) for o in d["objects"]}
+        cards = "".join(object_card(o, labels) for o in d["objects"])
+        doi = d["paper"].get("doi", "")
+        doi_html = f' · DOI {e(doi)}' if doi else ""
+        blocks.append(f'''<section class="sec">
+  <div class="lab mono"><b>§{i:02d}</b> Reference design <i></i></div>
+  <div class="body">
+    <h2 class="h" data-type>{e(t)}</h2>
+    <p class="lead" data-after>{e(d["paper"]["title"])}.</p>
+    <p class="mono meta" data-after>{len(d["objects"])} objects · Saudi Arabia{doi_html}</p>
+    <div class="cta" data-after><a class="btn dark" href="{SITE}/{s}/">Read the full design</a></div>
+  </div>
+</section>
+<section class="wide"><div class="objs">{cards}</div></section>''')
+    sys_html = "".join(f"<span>{e(x)}</span>" for x in systems)
+    others = "".join(f'<a href="/ontology/{s2}/"><span class="mono">Ontology for</span><h3>{e(n2)}</h3><i>→</i></a>'
+                     for s2, n2, _, _ in INDUSTRIES if s2 != slug)
+    k = len(data) + 1
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ontology for {e(name)} in Saudi Arabia | Saudi Stack</title>
+<meta name="description" content="{e(ont_desc(name, line))}">
+<link rel="canonical" href="https://saudistack.ai/ontology/{slug}/">
+{meta_tags(f"/ontology/{slug}/", f"Ontology for {name} in Saudi Arabia | Saudi Stack", ont_desc(name, line))}<script>document.documentElement.className='js'</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500&family=Geist+Mono:wght@400&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body class="sub">
+{nav()}
+<main>
+<section class="film short indhero graph">
+  <div class="plate" aria-hidden="true"></div>
+  <canvas class="cg" data-focus="{slug}" role="img" aria-label="A graph of the published ontology objects for {e(name)} in Saudi Arabia"></canvas>
+  <div class="inner">
+    <p class="mono">Ontology for</p>
+    <h1 data-type>{e(name)}</h1>
+    <p class="filmlead" data-after>{e(line)}</p>
+    <div class="cta" data-after>
+      <a class="btn white" href="/contact/">Request a trial</a>
+      <a class="btn line" href="/aineko/">See Aineko work</a>
+    </div>
+  </div>
+</section>
+
+<section class="statement tight">
+  <p class="mono">Built on open reference designs for industry in Saudi Arabia</p>
+  <p class="big" data-type>Do not start from an empty page. <span class="soft">Start from a published ontology for your industry.</span></p>
+  <div class="nums" data-after>
+    <div><b data-count="{len(data)}">{len(data)}</b><span class="mono">reference design{"" if len(data) == 1 else "s"}</span></div>
+    <div><b data-count="{n_obj}">{n_obj}</b><span class="mono">objects modelled</span></div>
+    <div><b data-count="{n_link}">{n_link}</b><span class="mono">typed links between them</span></div>
+    <div><b data-count="{len(systems)}">{len(systems)}</b><span class="mono">sources of record read</span></div>
+  </div>
+</section>
+
+{"".join(blocks)}
+
+<section class="sec tint">
+  <div class="lab mono"><b>§{k:02d}</b> Systems of record <i></i></div>
+  <div class="body">
+    <h2 class="h" data-type>It reads the systems <em>you already run.</em></h2>
+    <p class="lead" data-after>The ontology is a projection of your systems of record, never another copy. These are the sources the designs above read from. The ontology your team builds on them is held as code in your own repository, on models hosted in the Kingdom.</p>
+    <div class="syschips" data-after>{sys_html}</div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="lab mono"><b>§{k + 1:02d}</b> Other industries <i></i></div>
+  <div class="body"><h2 class="h" data-type>An ontology for every industry that builds the Kingdom.</h2></div>
+</section>
+<section class="wide"><div class="designs six">{others}</div></section>
+
+<section class="film short end" id="start">
+  <div class="plate" aria-hidden="true"></div>
+  <div class="inner">
+    <p class="mono">Start here</p>
+    <h2 data-type>Build your {e(name.lower())} ontology in house, in the Kingdom.</h2>
+    <div class="cta" data-after>
+      <a class="btn white" href="/contact/">Request a trial</a>
+      <a class="btn line" href="/aineko/">See Aineko work</a>
+    </div>
+  </div>
+</section>
+</main>
+{footer()}
+<script src="/graph-data.js"></script>
+<script src="/graph.js"></script>
+<script src="/site.js"></script>
+</body>
+</html>
+'''
+
+
+def graph_data():
+    """Every published object becomes a node; every typed link becomes an edge."""
+    clusters = []
+    for slug, name, _, designs in INDUSTRIES:
+        nodes, edges = [], []
+        for s, t in designs:
+            d = load(s)
+            base = len(nodes)
+            idx = {o["id"]: base + i for i, o in enumerate(d["objects"])}
+            for o in d["objects"]:
+                nodes.append(cap(o["label"]))
+            for o in d["objects"]:
+                for l in o.get("links", []):
+                    if l["to"] in idx:
+                        edges.append([idx[o["id"]], idx[l["to"]]])
+        clusters.append({"name": name, "slug": slug, "nodes": nodes, "edges": edges})
+    n_published = sum(len(c["nodes"]) for c in clusters)
+    with open(os.path.join(HERE, "graph-data.js"), "w") as f:
+        f.write("window.SS_GRAPH=" + json.dumps({"clusters": clusters}, separators=(",", ":")) + ";\n")
+    return n_published
+
+
+HEAD = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="https://saudistack.ai{path}">
+{extra}<script>document.documentElement.className='js'</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500&family=Geist+Mono:wght@400&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+"""
+
+TITLES = {}  # path -> (title, description), for llms.txt
+OG_IMAGE = "https://saudistack.ai/brand/og.png"
+# Google Analytics 4: saudistack.ai needs its own property. Empty until one exists; never another site's id.
+GA_ID = ""
+GA = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>\n'
+      "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}"
+      f"gtag('js',new Date());gtag('config','{GA_ID}')</script>\n") if GA_ID else ""
+ORG = {"@type": "Organization", "@id": "https://saudistack.ai/#org", "name": "Saudi Stack",
+       "url": "https://saudistack.ai/", "logo": "https://saudistack.ai/brand/logo.png",
+       "description": "Saudi Stack is a sovereign AI platform for the Kingdom of Saudi Arabia, built by CodeNinja Atoms. It is built to run open weight models hosted in the Kingdom on an ontology and agents each institution owns.",
+       "sameAs": ["https://codeatoms.ai"],
+       "parentOrganization": {"@type": "Organization", "name": "CodeNinja Atoms", "url": "https://codeatoms.ai"}}
+
+
+def ld(obj):
+    return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False) + "</script>\n"
+
+
+# Plain answers to the questions people and AI engines ask about the name. State what we are.
+FAQ = [
+    ("What is Saudi Stack?",
+     "Saudi Stack is a sovereign AI platform for the Kingdom of Saudi Arabia, built by CodeNinja Atoms. It is built to put open weight models hosted in the Kingdom to work inside Saudi industry and public institutions. "
+     "It gives each institution its own ontology, built by the coding agent Aineko, and AI agents that run on that ontology inside the institution's own walls. "
+     "Our goal is to help Saudi Sovereign AI win, in the Kingdom and around the world."),
+    ("Who is building Saudi Stack?",
+     "Saudi Stack is a CodeNinja Atoms product. CodeNinja Atoms is a Middle Eastern American company. "
+     "Its leadership is Muhammad Umar, Mukhtar Ahmad Baig, Adil Khalil and Ibrar Hussain. Its home is saudistack.ai."),
+    ("What is Saudi Sovereign AI?",
+     "AI the Kingdom holds, understands and improves. The models are open weight and hosted in the Kingdom, on compute the institution or the Kingdom owns. "
+     "The data stays under Saudi law. The ontology, the rules agents act on and everything the system learns belong to the institution. "
+     "The institution's own engineers build it with Aineko and can read what runs, and a better model goes in underneath with nothing lost."),
+    ("What does Saudi Stack include?",
+     "Four layers on compute the Kingdom owns: open weight models hosted in the Kingdom, Hyper Ontology, Hyper Pragma for agents and Hyper Engram for memory. "
+     "It publishes open reference designs and ontologies for industry in Saudi Arabia, from the grid, mining and cement to ports, rail, aviation, construction and agriculture."),
+    ("How does Saudi Stack relate to Saudi Vision 2030?",
+     "Saudi Vision 2030 commits the Kingdom to invest in and lead the digital economy. Saudi Stack is built in line with that direction. "
+     "It is a commercial product of CodeNinja Atoms."),
+]
+
+
+def faq_section():
+    rest = "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in FAQ[1:])
+    return sec("In brief", "What is <em>Saudi Stack?</em>", e(FAQ[0][1]), extra=f'<div class="faq" data-after>{rest}</div>', sid="what")
+
+
+FAQ_LD = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
+
+
+def meta_tags(path, title, desc, image=OG_IMAGE, kind="website"):
+    """Open Graph and Twitter tags for every page, breadcrumbs for inner pages, the organisation on home and about."""
+    url = "https://saudistack.ai" + path
+    name = title.split(" | ")[0]
+    out = (f'<meta property="og:type" content="{kind}">\n<meta property="og:site_name" content="Saudi Stack">\n'
+           f'<meta property="og:title" content="{e(name)}">\n<meta property="og:description" content="{e(desc)}">\n'
+           f'<meta property="og:url" content="{url}">\n<meta property="og:image" content="{image}">\n'
+           f'<meta name="twitter:card" content="summary_large_image">\n')
+    if path == "/":
+        out += ld({"@context": "https://schema.org", "@graph": [
+            ORG, {"@type": "WebSite", "@id": "https://saudistack.ai/#site", "name": "Saudi Stack",
+                  "url": "https://saudistack.ai/", "publisher": {"@id": "https://saudistack.ai/#org"}}]})
+    else:
+        parts = [x for x in path.strip("/").split("/") if x]
+        crumbs = [{"@type": "ListItem", "position": 1, "name": "Saudi Stack", "item": "https://saudistack.ai/"}]
+        for i, part in enumerate(parts):
+            item = "https://saudistack.ai/" + "/".join(parts[:i + 1]) + "/"
+            label = name if i == len(parts) - 1 else part.replace("-", " ").title()
+            if part == "ontology" and i == 0:
+                item = "https://saudistack.ai/#industries"
+            crumbs.append({"@type": "ListItem", "position": i + 2, "name": label, "item": item})
+        out += ld({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": crumbs})
+        if path == "/about/":
+            out += ld(dict({"@context": "https://schema.org"}, **ORG))
+            out += ld(FAQ_LD)
+    return out + GA
+
+# where each old one page anchor now lives
+ANCHORS = {"top": "/", "aineko": "/aineko/", "hyper": "/hyper-ontology/", "agents": "/agents/",
+           "developers": "/developers/", "vision": "/stack/", "sovereign": "/stack/#sovereign", "about": "/about/",
+           "industries": "/#industries", "idea": "/#idea", "pov": "/#pov", "build": "/#build", "state": "/#state"}
+
+
+def blocks():
+    """The sections are written once, in src/sections.tpl, each under an <!-- NAME --> marker."""
+    import re
+    src = open(os.path.join(HERE, "src", "sections.tpl")).read()
+    body = src[src.index('<main id="top">') + len('<main id="top">'):src.index("</main>")]
+    parts = re.split(r"<!-- ([A-Z ]+) -->", body)
+    out = {parts[i].strip(): parts[i + 1].strip() for i in range(1, len(parts), 2)}
+    state, found = out["PUBLIC SECTOR"].split('<section class="found">')
+    out["PUBLIC SECTOR"], out["FOUNDATION"] = state.strip(), '<section class="found">' + found
+    n_obj = sum(len(load(sl)["objects"]) for _, _, _, ds in INDUSTRIES for sl, _ in ds)
+    fills = {"{{N_DESIGNS}}": str(N_DESIGNS), "{{N_IND}}": str(len(INDUSTRIES)), "{{N_OBJ}}": str(n_obj),
+             "{{INDS}}": inds_cards(), "{{SYSTEMS}}": systems_chips()}
+    for k in out:
+        for a, b in fills.items():
+            out[k] = out[k].replace(a, b)
+        for a, url in ANCHORS.items():
+            out[k] = out[k].replace(f'href="#{a}"', f'href="{url}"')
+    return out
+
+
+def systems_chips():
+    """The home page chips: sources of record named in the Saudi designs, checked against the data."""
+    have = set()
+    for _, _, _, ds in INDUSTRIES:
+        for sl, _ in ds:
+            for o in load(sl)["objects"]:
+                a = re.sub(r"^the ", "", (o.get("anchored_in") or "").strip(), flags=re.I)
+                have.add(cap(a))
+    missing = [x for x in SYSTEMS if x not in have]
+    if missing:
+        sys.exit(f"systems of record not found in any Saudi design: {missing}")
+    return "".join(f"<span>{e(x)}</span>" for x in SYSTEMS)
+
+
+def inds_cards():
+    """One card per industry on the home page: its first objects and its reference designs."""
+    out = []
+    for n, (slug, name, line, designs) in enumerate(INDUSTRIES, 1):
+        labs = []
+        per = max(3, 12 // len(designs))
+        for sl, _ in designs:
+            got = 0
+            for o in load(sl)["objects"]:
+                l = cap(o["label"])
+                if l not in labs and len(l) < 30 and got < per and len(labs) < 12:
+                    labs.append(l)
+                    got += 1
+        chips = "".join(f"<span>{e(x)}</span>" for x in labs)
+        links = "".join(f'<a href="{SITE}/{sl}/">{e(t)}<i>→</i></a>' for sl, t in designs)
+        out.append(f'''<article class="ind" data-rise>
+      <div class="ind-h"><p class="mono">{n:02d} · Ontology for</p><h3><a href="/ontology/{slug}/">{e(name)}</a></h3><p>{e(line)}</p></div>
+      <div class="ind-o"><p class="mono">Objects</p><div class="chips">{chips}</div></div>
+      <div class="ind-d"><p class="mono">Reference designs</p>{links}<a class="open" href="/ontology/{slug}/">Open the full ontology<i>→</i></a></div>
+    </article>''')
+    return "\n".join(out)
+
+
+def renumber(htm):
+    import re
+    n = [0]
+
+    def sub(m):
+        n[0] += 1
+        return f"§{n[0]:02d}"
+    return re.sub(r"§\d\d", sub, htm)
+
+
+def hero(kicker, title, lead, cta=True):
+    btn = (f'<div class="cta" data-after><a class="btn white" href="/contact/">Request a trial</a>'
+           f'<a class="btn line" href="/aineko/">See Aineko work</a></div>') if cta else ""
+    return f"""<section class="film short pagehero">
+  <div class="plate" aria-hidden="true"></div>
+  <div class="inner">
+    <p class="mono">{kicker}</p>
+    <h1 data-type>{title}</h1>
+    <p class="filmlead" data-after>{lead}</p>
+    {btn}
+  </div>
+</section>"""
+
+
+def sec(label, title, lead, extra="", cls="", sid=""):
+    i = f' id="{sid}"' if sid else ""
+    return f"""<section class="sec {cls}"{i}>
+  <div class="lab mono"><b>§00</b> {label} <i></i></div>
+  <div class="body">
+    <h2 class="h" data-type>{title}</h2>
+    <p class="lead" data-after>{lead}</p>
+    {extra}
+  </div>
+</section>"""
+
+
+def cards(items):
+    return '<section class="wide"><div class="designs five">' + "".join(
+        f'<a href="{u}"><span class="mono">{k}</span><h3>{t}</h3><i>→</i></a>' for u, k, t in items) + "</div></section>"
+
+
+GOV = []  # the marquee carries published objects only
+
+
+def marquee(alt=False):
+    """Two rows of published object names drifting past each other, edge to edge."""
+    labs = []
+    for _, _, _, designs in INDUSTRIES:
+        for sl, _ in designs:
+            for o in load(sl)["objects"]:
+                l = cap(o["label"])
+                if l not in labs and len(l) < 34:
+                    labs.append(l)
+    # the work of government and the back office sits beside the physical operation
+    gov = GOV[::-1] if alt else GOV
+    phys = labs[::-1] if alt else labs
+    labs = []
+    for i in range(max(len(gov), 56)):
+        if i < len(gov):
+            labs.append(gov[i])
+        if i < len(phys):
+            labs.append(phys[i])
+    half = len(labs) // 2
+    rows = ""
+    for r, part in enumerate((labs[:half][:28], labs[half:][:28])):
+        spans = "".join(f'<span{" class=g" if (i + r) % 3 == 0 else ""}>{e(x)}</span>' for i, x in enumerate(part))
+        rows += f'<div class="row{" rev" if r else ""}"><div class="track">{spans}{spans}</div></div>'
+    return f'<section class="mq{" tintbg" if alt else ""}" aria-hidden="true">{rows}</section>'
+
+
+def write(path, title, desc, body, active="", cls="sub", graph=False, head=""):
+    out = os.path.join(HERE, path.strip("/"))
+    os.makedirs(out, exist_ok=True)
+    PAGES.append(path)
+    TITLES[path] = (title, desc)
+    if 'property="og:title"' not in head:
+        head = meta_tags(path, title, desc) + head
+    else:
+        head += GA
+    scripts = ('<script src="/graph-data.js"></script>\n<script src="/graph.js"></script>\n' if graph else "") + '<script src="/site.js"></script>'
+    with open(os.path.join(out, "index.html"), "w") as f:
+        f.write(HEAD.format(title=e(title), desc=e(desc), path=path, extra=head) + f'<body class="{cls}">\n'
+                + body[0] + nav(active) + '\n<main id="top">\n' + renumber(body[1]) + "\n</main>\n" + footer(active)
+                + "\n" + scripts + "\n</body>\n</html>\n")
+
+
+def layers_sovereign():
+    """The stack page: what each layer keeps in the Kingdom."""
+    return sec("What each layer keeps", "Each layer answers <em>one question of sovereignty.</em>",
+               "Compute and models answer who can switch it off. The ontology answers whose meaning it runs on. "
+               "Pragma answers who decides. Engram answers who keeps what is learned. On Saudi Stack the answer to each is the institution, in the Kingdom.",
+               extra=('<ul class="checks" data-after>'
+                      "<li><b>Compute and models</b><span>Open weight models hosted in the Kingdom, on hardware the institution or the Kingdom owns.</span></li>"
+                      "<li><b>Hyper Ontology</b><span>The institution written down as code, in its own repository and its own words.</span></li>"
+                      "<li><b>Hyper Pragma</b><span>Agents that act on rules the institution wrote, with a person approving consequential actions.</span></li>"
+                      "<li><b>Hyper Engram</b><span>Memory and training that stay with the institution and improve its own models, in context and in weights.</span></li>"
+                      "<li><b>Across every layer</b><span>Your engineers can read every layer and change it, and what is learned is kept from one model to the next.</span></li>"
+                      "</ul>"))
+
+
+def sources():
+    """The public documents the copy cites, in one place."""
+    return sec("Sources", "Public documents cited on this site.",
+               f'<a href="{V2030}">Saudi Vision 2030</a>, the vision document of the Kingdom. '
+               f'<a href="{NSDAI}">National Strategy for Data and AI</a> and <a href="{SDAIA}">About SDAIA</a>, Saudi Data and AI Authority. '
+               f'<a href="{PDPL}">Personal Data Protection Law</a>, as presented by SDAIA. '
+               f'<a href="{ECC}">Essential Cybersecurity Controls (ECC 2:2024)</a>, National Cybersecurity Authority.')
+
+
+def site():
+    B = blocks()
+    cta = B["CTA FILM"]
+    announce = (f'<a class="announce" href="/#industries">{WORDS[N_DESIGNS]} open reference designs for industry in Saudi Arabia. '
+                '<u>Explore the ontologies</u> <span>→</span></a>\n')
+    products = sec("The platform", "One agent, one ontology, <em>and everything built on it.</em>",
+                   "Each part has its own page. Start with Aineko to watch an ontology being built.") + cards([
+        ("/aineko/", "The coding agent", "Aineko"), ("/hyper-ontology/", "The ontology", "Hyper Ontology"),
+        ("/agents/", "Agents and memory", "Pragma and Engram"), ("/developers/", "For your engineers", "Developers"),
+        ("/stack/", "The four layers", "The Stack")])
+    newest = posts()[:3]
+    latest = (sec("From the blog", "One problem at a time, <em>solved in the open.</em>",
+                  "Each post takes one public problem in a Saudi industry and shows the design that solves it.",
+                  extra='<div class="cta" data-after><a class="btn dark" href="/blog/">Read the blog</a></div>', sid="blog")
+              + post_cards(newest)) if newest else ""
+    home = "\n\n".join(x for x in [B["HERO"], marquee(), B["SOVEREIGNTY"], B["PUBLIC SECTOR"], B["AINEKO"], B["STATEMENT"], B["FOUNDATION"], products,
+                                    B["POINT OF VIEW"], B["BUILD NOT BUY"], marquee(True), latest, B["INDUSTRIES"], cta] if x)
+    write("/", "Saudi Stack | Helping Saudi Sovereign AI Win",
+          "Saudi Stack is sovereign AI for the Kingdom: open weight models hosted in Saudi Arabia, on an ontology and agents each institution owns, under Saudi law.",
+          (announce, home), cls="", graph=True)
+
+    write("/aineko/", "Aineko | The AI Coding Agent for Enterprise Ontologies",
+          "Aineko is the AI coding agent of Saudi Stack. It turns a description of your operation into a governed ontology and a working application your engineers own.",
+          ("", "\n\n".join([
+              hero("Aineko · The coding agent", "Describe your operation. Aineko builds the ontology.",
+                   "Aineko is our AI coding agent. It turns a plain description of how you work into a governed ontology and a working application. "
+                   "Your engineers direct it and review every step, so the skill and the result stay with your team."),
+              B["AINEKO"], B["FACTORY"], cta])), "aineko")
+
+    write("/hyper-ontology/", "Enterprise Ontology for Saudi Sovereign AI | Hyper Ontology",
+          "Hyper Ontology is the enterprise ontology of Saudi Stack: semantics, kinetics, applications and agents. Ontology as Code, owned by the institution.",
+          ("", "\n\n".join([B["HYPER ONTOLOGY BANNER"].replace('<h2 class="h" data-type>Every enterprise', '<h1 class="h" data-type>Every enterprise', 1).replace("writes it down once.</h2>", "writes it down once.</h1>", 1), B["PLUGS IN"], cards([
+              ("/aineko/", "Built by", "Aineko"), ("/agents/", "Put to work by", "Pragma and Engram"),
+              ("/#industries", "Start from", "An industry ontology")]), cta])), "hyper-ontology")
+
+    pragma = sec("Hyper Pragma", "Agents that run the operation, <em>on your rules.</em>",
+                 "Pragma puts agents on the ontology. They watch, triage, maintain and audit on a schedule. Every action routes to a rule, a model or a person, and a judge grades each run in plain words. "
+                 "The decision stays with the institution that wrote the rules.",
+                 sid="pragma")
+    engram = sec("Hyper Engram", "Memory that makes the next run <em>better than the last.</em>",
+                 "Engram keeps what the agents learn. Runs, outcomes and corrections become training signal. Many observations compress into one principle. Skills go into the weights, knowledge stays in memory. "
+                 "What is learned stays with the institution and improves its own models.",
+                 cls="tint", sid="engram")
+    write("/agents/", "Agents | Hyper Pragma and Hyper Engram on Your Ontology",
+          "Hyper Pragma runs AI agents on your ontology with a named person approving each action. Hyper Engram keeps what they learn inside your walls, in the Kingdom.",
+          ("", "\n\n".join([B["AGENTS FILM"].replace("<h2 data-type>", "<h1 data-type>").replace("</h2>", "</h1>", 1),
+                            pragma, engram, B["SOVEREIGN"].replace('id="sovereign"', ""), cta])), "agents")
+
+    write("/developers/", "Developers | Build Ontologies in House with Saudi Stack",
+          "The studio, the repository and the gateway your engineers use to build ontologies in house. Ontology as Code on open weight models hosted in the Kingdom.",
+          ("", "\n\n".join([
+              hero("Developers", "Your engineers build it. Your organization owns it.",
+                   "A studio to model in, a repository to review in and a gateway your agents call. Ontology as Code, end to end. "
+                   "The capacity to build and change it stays with your own engineers."),
+              B["DEVELOPERS"], B["PLUGS IN"], cards([
+                  ("/aineko/", "Watch", "Aineko at work"), ("/hyper-ontology/", "Read", "Ontology as Code"),
+                  ("/#industries", "Start from", "A reference design")]), cta])), "developers")
+
+    write("/stack/", "The Stack | Four Sovereign Layers Hosted in the Kingdom",
+          "Open weight models hosted in the Kingdom, Hyper Ontology, Hyper Pragma and Hyper Engram. Four layers on compute you own, inside your walls, under Saudi law.",
+          ("", "\n\n".join([
+              hero("The Stack", "Four layers. All of them yours.",
+                   "Open weight models hosted in the Kingdom at the base, the ontology above them, agents on the ontology and memory that learns from every run. "
+                   "Each layer is held by the institution that runs it.", cta=False),
+              B["VISION"], layers_sovereign(), B["SOVEREIGN"], cta])), "stack")
+
+    write("/about/", "About Saudi Stack | Helping Saudi Sovereign AI Win",
+          "About Saudi Stack, built by CodeNinja Atoms to help Saudi Sovereign AI win: AI the Kingdom owns, held by its own institutions under Saudi law.",
+          ("", "\n\n".join([
+              hero("About", "Helping Saudi Sovereign AI win.",
+                   "Saudi Stack is built so that industry and public institutions in the Kingdom can run on models they hold, on an ontology and agents they own.", cta=False),
+              faq_section(), B["ABOUT"], sources(), cta])), "about")
+
+    # ---- the trial form: posts to the CodeNinja Atoms contact backend, marked as Saudi Stack with the page it came from
+    form = """<form class="trial" id="trial-form" novalidate>
+<label>Name<input name="fullname" required autocomplete="name"></label>
+<label>Work email<input name="email" type="email" required autocomplete="email"></label>
+<label>Organization<input name="org" required autocomplete="organization"></label>
+<label>Your role<input name="role" autocomplete="organization-title"></label>
+<label class="full">Which operation would you like to start with?<textarea name="message" required rows="5"></textarea></label>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="status" role="status" aria-live="polite"></p>
+<button class="btn dark" type="submit" data-label="Send request">Send request</button>
+<p class="note">A person reads every request and replies by email. This form is processed outside the Kingdom. We use it only to reply to you.</p>
+</form>
+<script>
+(function(){var f=document.getElementById('trial-form');if(!f)return;var t0=Date.now(),s=f.querySelector('.status'),b=f.querySelector('button');
+var from='';try{var r=document.referrer?new URL(document.referrer):null;if(r&&r.hostname.indexOf('saudistack.ai')>-1)from=r.pathname}catch(x){}
+f.addEventListener('submit',function(e){e.preventDefault();
+var d={name:f.fullname.value,email:f.email.value,company:f.org.value,role:f.role.value,message:'[Saudi Stack] '+f.message.value+(from?' (from page '+from+')':''),website:f.website.value,elapsed:Date.now()-t0,page:location.origin+location.pathname+(from?' from '+from:'')};
+b.disabled=true;b.textContent='Sending';s.textContent='';
+fetch('""" + CONTACT_API + """',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(j){
+if(j.ok){try{if(window.gtag)gtag('event','generate_lead',{form_id:'trial-form',page_path:from||location.pathname})}catch(x){}
+var w=document.createElement('div');w.className='sent';var h=document.createElement('h3');h.textContent='Thank you. Your request is with the Saudi Stack team.';var p=document.createElement('p');p.textContent='We will reply by email to '+d.email+'.';w.appendChild(h);w.appendChild(p);f.replaceWith(w);return}
+s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=false;b.textContent=b.dataset.label})
+.catch(function(){s.textContent='We could not send your request. Please try again in a moment.';b.disabled=false;b.textContent=b.dataset.label})});})();
+</script>"""
+    write("/contact/", "Request a Trial | Talk to Saudi Stack",
+          "Request a trial of Saudi Stack for one operation, on open weight models hosted in the Kingdom. One short form, read by a person, answered by email.",
+          ("", "\n\n".join([
+              hero("Request a trial", "Start with one operation.",
+                   "Tell us the organization and the operation you want to run on open weight models hosted in the Kingdom. We reply by email and set up a trial.", cta=False),
+              sec("Talk to us", "One short form. <em>A person reads it.</em>",
+                  "One institution at a time, one problem at a time, on models you hold.", extra=form, sid="form")])))
+
+    # ---- one owning page per search term
+    sovereign = sec("Sovereign by design", "Built to run inside your walls, <em>in the Kingdom.</em>",
+                    "Open weight models hosted in the Kingdom on hardware you own, air gapped where it needs to be. "
+                    "It is built so the records never leave and what the system learns stays with you.")
+    goal = sec("The goal", "Help Saudi Sovereign AI win, <em>in the Kingdom and around the world.</em>",
+               "One institution at a time, one problem at a time. Saudi Stack is built so the work runs on what the institution holds.", cls="tint")
+    write("/saudi-sovereign-ai/", "Saudi Sovereign AI | AI the Kingdom Owns | Saudi Stack",
+          "Saudi Sovereign AI is AI the Kingdom holds, understands and improves: models, compute, data, meaning, decisions, learning and talent, in the Kingdom.",
+          ("", "\n\n".join([
+              hero("Saudi Sovereign AI", "Saudi Sovereign AI, put to work.",
+                   "AI the Kingdom holds, understands and improves. Open weight models hosted in the Kingdom, built to run real operations on an ontology and agents the institution owns."),
+              sec("What it is", "Every part, held by the institution. <em>The model is the first.</em>",
+                  "Saudi Stack is built for institutions that choose to hold every part: the model, the compute, the data, the meaning, the decision and the skill. "
+                  "Each part is designed to stay in the Kingdom, where the institution's own people can read it and change it."),
+              sec("The direction", "The Kingdom has set the direction. <em>Saudi Stack is built in line with it.</em>",
+                  f'<a href="{V2030}">Saudi Vision 2030</a> commits the Kingdom to invest in and lead the digital economy. '
+                  f'The <a href="{NSDAI}">National Strategy for Data and AI</a>, developed by SDAIA, sets the 2030 ambition to compete internationally as a leading economy utilizing and exporting data and AI.', cls="tint"),
+              sec("Models and compute", "Open weight models, hosted in the Kingdom. <em>On hardware the Kingdom owns.</em>",
+                  "The institution holds the weights, runs them on its own servers and can inspect them. "
+                  "It depends on no rented endpoint that can be switched off, repriced or changed. Where the work requires it, the whole stack can run air gapped."),
+              sec("Data", "The records stay in the Kingdom, <em>under Saudi law.</em>",
+                  f'The <a href="{PDPL}">Personal Data Protection Law</a> applies to the processing of personal data of individuals in the Kingdom, and it sets conditions on any transfer outside the Kingdom. '
+                  f'The National Cybersecurity Authority\'s <a href="{ECC}">Essential Cybersecurity Controls</a> apply to government agencies and to private entities that own, operate or host critical national infrastructure. '
+                  f'Saudi Stack runs inside the institution\'s own perimeter, so no transfer outside the Kingdom arises. The transfer provisions are in Article 29 of <a href="{PDPL_TEXT}">the text of the Law</a>.', cls="tint"),
+              sec("Meaning", "The institution, written down as code <em>its own people own.</em>",
+                  "The ontology holds what an asset, an order or a permit means inside the institution, in the words its people use. "
+                  "It is Ontology as Code, kept in the institution's own repository. It is the institution's own model, and no vendor's schema stands in for it."),
+              sec("Decisions", "Agents act on rules the institution wrote. <em>A named person decides.</em>",
+                  "Every action routes to a rule, a model or a person. Consequential actions wait for that person, and every action is on the record: who or what did it, on which object, and why.", cls="tint"),
+              sec("Memory and learning", "What the system learns <em>stays with the institution.</em>",
+                  "Runs, outcomes and corrections become training signal for the institution's own models. Skills go into the weights and knowledge stays in memory. "
+                  "The models are trained in context and in weights, and they keep improving inside the Kingdom."),
+              sec("Understanding", "Holding the weights is the start. <em>Understanding the model is most of the work.</em>",
+                  "Open weights can be inspected. The ontology can be read like any other code. Every agent action leaves a record. "
+                  "The institution's own engineers can audit what runs and explain why it acted.", cls="tint"),
+              sec("Talent", "Your engineers build it with Aineko. <em>Ours work beside them.</em>",
+                  "Aineko, our coding agent, works under the direction of the institution's own engineers. They describe the operation, review every step and own the result. "
+                  "The skill of building and changing the system stays with them."),
+              sec("Continuity", "Nothing to renew. <em>Nothing that can be revoked.</em>",
+                  "The ontology, the agents and the memory belong to the institution. When a better open weight model arrives it goes in underneath, and everything learned is kept.", cls="tint"),
+              cards([("/ai-for-national-champions/", "In industry", "National champions"),
+                     ("/ai-for-government/", "In public service", "Government"),
+                     ("/stack/", "Deployed as", "Four layers"), ("/aineko/", "Built by", "Aineko"),
+                     ("/#industries", "Start from", "A reference design")]),
+              goal, sources(), cta])))
+    write("/ai-for-national-champions/", "AI for National Champions in Saudi Arabia | Saudi Stack",
+          "AI for the Kingdom's national champions: an ontology and agents inside each grid, mine, plant, port and railway, on open weight models hosted in the Kingdom.",
+          ("", "\n\n".join([
+              hero("Win in the Kingdom", "AI for the Kingdom's national champions.",
+                   "Saudi Stack is built to put an ontology and AI agents inside each grid, mine, plant, port and railway, on open weight models the operator holds."),
+              sec("The current state", "The operation runs on dozens of systems. <em>No model sees the whole of it.</em>",
+                  "A utility, a port or a railway keeps its assets, its work and its evidence in separate systems of record. "
+                  "A model that cannot read them together cannot help run them."),
+              sec("How", "One model of the operation, <em>built in house.</em>",
+                  "Aineko, our coding agent, turns a description of the operation into an ontology: every asset, work order, reading and approval in one governed model. "
+                  "It reads the systems the operator already runs and replaces none of them. The company's own engineers direct the work and own the result.", cls="tint"),
+              sec("The value", "Agents draft. <em>A named person decides.</em>",
+                  "Agents on the ontology rank the risk, draft the work order and assemble the evidence. "
+                  "Every action routes to a rule, a model or a person, and every approval is on the record."),
+              sec("The national interest", "What the company learns <em>is built to stay in the Kingdom.</em>",
+                  "On Saudi Stack the operating knowledge of a company is written down as code the company owns. "
+                  "Every run is designed to improve models the operator holds, hosted in the Kingdom.", cls="tint"),
+              cards([("/ontology/power-and-utilities/", "Ontology for", "Power and Utilities"),
+                     ("/ontology/mining-and-cement/", "Ontology for", "Mining and Cement"),
+                     ("/ontology/ports-and-logistics/", "Ontology for", "Ports and Logistics"),
+                     ("/ontology/rail-and-aviation/", "Ontology for", "Rail and Aviation"), ("/aineko/", "Built by", "Aineko")]),
+              sovereign, cta])))
+    write("/ai-for-government/", "AI for Government in Saudi Arabia | Saudi Stack",
+          "AI for government in the Kingdom: an ontology and agents inside each ministry and authority, on models hosted in the Kingdom, with records under Saudi law.",
+          ("", "\n\n".join([
+              hero("Public institutions", "AI for government in the Kingdom.",
+                   "Saudi Stack is built to put an ontology and AI agents inside a ministry or an authority, on open weight models hosted in the Kingdom, with the records under Saudi law."),
+              sec("The standard", "Built for institutions that hold the records of the Kingdom. <em>The AI is held the same way.</em>",
+                  f'The <a href="{PDPL}">Personal Data Protection Law</a> applies to the processing of personal data of individuals in the Kingdom. '
+                  "Saudi Stack runs inside the institution's own perimeter, on weights it holds and hardware it owns. It is built so the records stay in the Kingdom."),
+              sec("How", "The institution's own rules, <em>written down as code.</em>",
+                  "The institution's engineers describe its work to Aineko, our coding agent. Aineko writes the ontology: the cases, the records, the reviews and the approvals in one governed model. "
+                  "It reads the systems the institution already runs and replaces none of them.", cls="tint"),
+              sec("The value", "Agents prepare the case. <em>A named officer decides.</em>",
+                  "Agents on the ontology sort the work, rank it and assemble the evidence. Consequential actions wait for that officer, "
+                  "and every action is on the record: who or what did it, on which object, and why."),
+              sec("Continuity", "The institution keeps what it builds.",
+                  "The ontology, the agents and the memory belong to the institution, with no license to renew. "
+                  "When a better open weight model arrives it goes in underneath, and everything learned is kept.", cls="tint"),
+              cards([("/saudi-sovereign-ai/", "The thesis", "Saudi Sovereign AI"), ("/stack/", "Deployed as", "Four layers"),
+                     ("/hyper-ontology/", "The ontology", "Hyper Ontology"),
+                     ("/developers/", "For your engineers", "Developers"),
+                     ("/agents/", "Agents and memory", "Pragma and Engram")]),
+              cta])))
+    print("built home and 9 pages")
+    ps = blog(cta)
+    sitemap(ps)
+    llms()
+
+
+# ------------------------------------------------------------------ blog, sitemap, robots
+ORIGIN = "https://saudistack.ai"
+INDEXNOW_KEY = "bf1b5d7cbc55b7a54f551f085b6ccef8"
+VERIFY = {}  # search engine ownership files go here once the site is verified; removing one drops the verification
+PAGES = []  # every path written by write(), for the sitemap
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+          "November", "December"]
+
+
+def nice_date(iso):
+    y, m, d = (int(x) for x in iso.split("-"))
+    return f"{d} {MONTHS[m - 1]} {y}"
+
+
+def inline(t):
+    t = e(t)
+    t = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', t)
+    return re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", t)
+
+
+def md(text):
+    """A small Markdown reader for posts: headings, quoted lines, lists and paragraphs of one or two lines."""
+    out = []
+    for block in re.split(r"\n\s*\n", text.strip()):
+        lines = [l.rstrip() for l in block.splitlines() if l.strip()]
+        if not lines:
+            continue
+        if lines[0].startswith("## "):
+            out.append(f"<h2>{inline(lines[0][3:])}</h2>")
+        elif all(l.startswith("> ") for l in lines):
+            out.append("<blockquote><p>" + "<br>".join(inline(l[2:]) for l in lines) + "</p></blockquote>")
+        elif all(l.startswith("- ") for l in lines):
+            out.append("<ul>" + "".join(f"<li>{inline(l[2:])}</li>" for l in lines) + "</ul>")
+        else:
+            out.append("<p>" + "<br>".join(inline(l) for l in lines) + "</p>")
+    return "\n".join(out)
+
+
+def posts():
+    """Posts are data: src/posts/<slug>.md, front matter of key: value lines, then a Markdown body. Newest first."""
+    d = os.path.join(HERE, "src", "posts")
+    out = []
+    for name in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+        if not name.endswith(".md"):
+            continue
+        raw = open(os.path.join(d, name)).read()
+        _, fm, body = raw.split("---\n", 2)
+        meta = dict(l.split(": ", 1) for l in fm.strip().splitlines() if ": " in l)
+        meta["slug"], meta["body"], meta["file"] = name[:-3], body.strip(), os.path.join("src", "posts", name)
+        out.append(meta)
+    return sorted(out, key=lambda m: m["date"], reverse=True)
+
+
+def post_cards(items):
+    return '<section class="wide"><div class="posts">' + "".join(
+        f'<a href="/blog/{m["slug"]}/" data-rise><img src="{e(m["cover_photo"])}" alt="{e(m["cover_alt"])}" loading="lazy" width="1600" height="900">'
+        f'<span class="mono">{e(nice_date(m["date"]))} · {e(m["institution"])}</span><h3>{e(m["title"])}</h3>'
+        f'<p>{e(m["description"])}</p><i>→</i></a>' for m in items) + "</div></section>"
+
+
+def blog(cta):
+    ps = posts()
+    if not ps:  # no blog pages until the first post exists
+        return ps
+    for m in ps:
+        url = f'{ORIGIN}/blog/{m["slug"]}/'
+        img = ORIGIN + m["cover_photo"]
+        ld = {"@context": "https://schema.org", "@type": "Article", "headline": m["title"], "description": m["description"],
+              "datePublished": m["date"], "dateModified": m["date"], "image": [img], "mainEntityOfPage": url,
+              "author": {"@type": "Person", "name": "Muhammad Umar"},
+              "publisher": {"@type": "Organization", "name": "Saudi Stack", "url": ORIGIN,
+                            "logo": {"@type": "ImageObject", "url": ORIGIN + "/brand/logo.png"}}}
+        head = (f'<meta property="og:type" content="article">\n<meta property="og:title" content="{e(m["title"])}">\n'
+                f'<meta property="og:description" content="{e(m["description"])}">\n<meta property="og:url" content="{url}">\n'
+                f'<meta property="og:image" content="{img}">\n<meta name="twitter:card" content="summary_large_image">\n'
+                f'<meta name="author" content="Muhammad Umar">\n'
+                f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n')
+        head += globals()["ld"]({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Saudi Stack", "item": ORIGIN + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Blog", "item": ORIGIN + "/blog/"},
+            {"@type": "ListItem", "position": 3, "name": m["title"], "item": url}]})
+        links = f'<a class="btn dark" href="{e(m["architecture_url"])}">Read the reference design</a>'
+        if m.get("ontology_url"):
+            links += f'<a class="btn out" href="{e(m["ontology_url"])}">Open the ontology</a>'
+        body = "\n\n".join([
+            hero(f'Blog · {e(m["institution"])}', e(m["title"]), e(m["subtitle"]), cta=False),
+            f"""<section class="post">
+  <article class="post-in">
+    <figure class="cover"><img src="{e(m["cover_photo"])}" alt="{e(m["cover_alt"])}" width="1600" height="900">
+      <figcaption class="mono">{e(m["cover_credit"])}</figcaption></figure>
+    <p class="mono by">{e(nice_date(m["date"]))} · Muhammad Umar · Cofounder, Saudi Stack</p>
+{md(m["body"])}
+    <div class="cta">{links}</div>
+    <p class="mono more">More from Saudi Stack: <a href="/saudi-sovereign-ai/">Saudi Sovereign AI</a> · <a href="/ai-for-national-champions/">AI for national champions</a></p>
+  </article>
+</section>""", cta])
+        write(f'/blog/{m["slug"]}/', f'{m.get("seo_title") or m["title"]} | Saudi Stack', m["description"], ("", body), "blog", head=head)
+        with open(os.path.join(HERE, "blog", m["slug"], "index.md"), "w") as f:
+            f.write(f'# {m["title"]}\n\n{m["subtitle"]}\n\n{nice_date(m["date"])} · Muhammad Umar · Cofounder, Saudi Stack\n\n'
+                    f'Canonical: {url}\n\n{m["body"]}\n')
+    index = "\n\n".join([
+        hero("Blog", "One problem at a time, solved in the open.",
+             "Each post takes one public problem in a Saudi industry and shows the design that solves it.", cta=False),
+        post_cards(ps), cta])
+    write("/blog/", "Blog | Saudi Sovereign AI at Work | Saudi Stack",
+          "One public problem in a Saudi industry in every post, and the design that solves it on open weight models hosted in the Kingdom that you hold.", ("", index), "blog")
+    print(f"built blog index and {len(ps)} posts")
+    return ps
+
+
+def lastmod(*files):
+    """The newest commit date among the files that feed a page; today when a file is not committed yet."""
+    days = []
+    for f in files:
+        r = subprocess.run(["git", "log", "-1", "--format=%cs", "--", f], cwd=HERE, capture_output=True, text=True)
+        dirty = subprocess.run(["git", "status", "--porcelain", "--", f], cwd=HERE, capture_output=True, text=True).stdout.strip()
+        days.append(datetime.date.today().isoformat() if dirty or not r.stdout.strip() else r.stdout.strip())
+    return max(days)
+
+
+def sitemap(ps):
+    base = lastmod("build.py", os.path.join("src", "sections.tpl"))
+    by_slug = {f'/blog/{m["slug"]}/': m["file"] for m in ps}
+    paths = PAGES + [f"/ontology/{slug}/" for slug, _, _, _ in INDUSTRIES]
+    rows = "".join(f"<url><loc>{ORIGIN}{p}</loc><lastmod>{lastmod(by_slug[p]) if p in by_slug else base}</lastmod></url>\n"
+                   for p in paths)
+    with open(os.path.join(HERE, "sitemap.xml"), "w") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                + rows + "</urlset>\n")
+    with open(os.path.join(HERE, "robots.txt"), "w") as f:
+        f.write(f"User-agent: *\nAllow: /\nDisallow: /src/\n\nSitemap: {ORIGIN}/sitemap.xml\n")
+    with open(os.path.join(HERE, INDEXNOW_KEY + ".txt"), "w") as f:
+        f.write(INDEXNOW_KEY)
+    for name, text in VERIFY.items():  # search engine ownership files; removing one drops the verification
+        with open(os.path.join(HERE, name), "w") as f:
+            f.write(text)
+    print(f"sitemap: {len(paths)} urls")
+
+
+class _Text(__import__("html.parser").parser.HTMLParser):
+    """The readable text of a built page's <main>, as Markdown."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.out, self.on, self.skip, self.tag = [], False, 0, ""
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "main":
+            self.on = True
+        if tag in ("script", "style", "canvas", "svg", "button"):
+            self.skip += 1
+        if self.on and not self.skip and tag in ("h1", "h2", "h3", "p", "li", "article", "section", "blockquote", "figcaption", "span", "div", "a"):
+            self.tag = tag
+            if tag in ("h1", "h2", "h3"):
+                self.out.append("\n\n" + "#" * int(tag[1]) + " ")
+            elif tag in ("p", "li", "blockquote", "figcaption", "article"):
+                self.out.append("\n\n" + ("- " if tag == "li" else ""))
+            else:
+                self.out.append(" ")
+
+    def handle_endtag(self, tag):
+        if tag == "main":
+            self.on = False
+        if tag in ("script", "style", "canvas", "svg", "button"):
+            self.skip = max(0, self.skip - 1)
+
+    def handle_data(self, data):
+        if self.on and not self.skip and data.strip():
+            self.out.append(data.strip() + " ")
+
+
+def page_text(path):
+    raw = open(os.path.join(HERE, path.strip("/"), "index.html")).read()
+    raw = re.sub(r'<section class="mq.*?</section>', "", raw, flags=re.S)  # the marquee is decoration
+    t = _Text()
+    t.feed(raw)
+    txt = re.sub(r"[ \t]+", " ", "".join(t.out))
+    return re.sub(r"\n\s*\n\s*", "\n\n", txt).strip()
+
+
+def llms():
+    """llms.txt, llms-full.txt and a Markdown copy beside every page, for AI engines and agents."""
+    order = sorted(TITLES, key=lambda p: (p != "/", p.startswith("/blog/"), p.startswith("/ontology/"), p))
+    lines = ["# Saudi Stack", "",
+             "> Saudi Stack is sovereign AI for the Kingdom of Saudi Arabia: open weight models hosted in the Kingdom, built to work on an ontology and agents each institution owns, with data under Saudi law and the institution's own engineers building it. "
+             "Our goal is to help Saudi Sovereign AI win, in the Kingdom and around the world. Saudi Stack is a CodeNinja Atoms product.",
+             ""]
+    for q, a in FAQ:
+        lines += [f"## {q}", "", a, ""]
+    lines += ["## Pages", ""]
+    full = ["# Saudi Stack", "", lines[2], ""]
+    for q, a in FAQ:
+        full += [f"## {q}", "", a, ""]
+    for p in order:
+        title, desc = TITLES[p]
+        lines.append(f"- [{title.split(' | ')[0]}]({ORIGIN}{p}index.md): {desc}")
+        body = page_text(p)
+        if not (p.startswith("/blog/") and p != "/blog/"):  # posts already carry a hand written Markdown copy
+            with open(os.path.join(HERE, p.strip("/"), "index.md"), "w") as f:
+                f.write(f"Canonical: {ORIGIN}{p}\n\n{body}\n")
+        full += ["", "---", "", f"Source: {ORIGIN}{p}", "", body]
+    lines += ["", "## Contact", "", "- [Talk to us](https://saudistack.ai/contact/)", ""]
+    with open(os.path.join(HERE, "llms.txt"), "w") as f:
+        f.write("\n".join(lines))
+    with open(os.path.join(HERE, "llms-full.txt"), "w") as f:
+        f.write("\n".join(full) + "\n")
+    print(f"llms: {len(order)} pages")
+
+
+def main():
+    print(f"graph: {graph_data()} objects")
+    total = 0
+    for slug, name, line, designs in INDUSTRIES:
+        out = os.path.join(HERE, "ontology", slug)
+        os.makedirs(out, exist_ok=True)
+        with open(os.path.join(out, "index.html"), "w") as f:
+            f.write(page(slug, name, line, designs))
+        TITLES[f"/ontology/{slug}/"] = (f"Ontology for {name} in Saudi Arabia | Saudi Stack", ont_desc(name, line))
+        total += 1
+    print(f"built {total} industry pages")
+    site()
+
+
+if __name__ == "__main__":
+    main()
