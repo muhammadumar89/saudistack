@@ -825,7 +825,23 @@ Aineko, our coding agent, works under the direction of the institution's own eng
 
 ## Nothing to renew. Nothing that can be revoked. 
 
-The ontology, the agents and the memory belong to the institution. When a better open weight model arrives it goes in underneath, and everything learned is kept. In industry 
+The ontology, the agents and the memory belong to the institution. When a better open weight model arrives it goes in underneath, and everything learned is kept. §11 In brief 
+
+## Saudi sovereign AI, in plain answers. 
+
+Saudi sovereign AI is AI the Kingdom holds, understands and improves. Open weight models are hosted in the Kingdom on hardware the institution owns, the records stay in the Kingdom under Saudi law, and the institution's own people can read and change every part. 
+
+### Why does sovereign AI matter for Saudi Arabia? 
+
+Saudi Vision 2030 commits the Kingdom to invest in and lead the digital economy. Sovereign AI keeps the data, the decisions and the learning of Saudi institutions inside the Kingdom, so the skill and the value stay there too. 
+
+### How does a Saudi institution build sovereign AI? 
+
+It starts with one operation and one team. Aineko, our coding agent, works under the direction of the institution's own engineers to build its ontology. Agents act on rules the institution wrote, a named person decides, and the whole stack can run air gapped. 
+
+### What does Saudi Stack include? 
+
+Four layers hosted in the Kingdom: open weight models, Hyper Ontology, Hyper Pragma for agents and Hyper Engram for memory, with open reference designs for Saudi industry. In industry 
 
 ### National champions → In public service 
 
@@ -835,11 +851,11 @@ The ontology, the agents and the memory belong to the institution. When a better
 
 ### Aineko → Start from 
 
-### A reference design → §11 The goal 
+### A reference design → §12 The goal 
 
 ## Help Saudi Sovereign AI win, in the Kingdom and around the world. 
 
-One institution at a time, one problem at a time. Saudi Stack is built so the work runs on what the institution holds. §12 Sources 
+One institution at a time, one problem at a time. Saudi Stack is built so the work runs on what the institution holds. §13 Sources 
 
 ## Public documents cited on this site. 
 

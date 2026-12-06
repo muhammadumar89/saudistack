@@ -305,7 +305,7 @@ HEAD = """<!doctype html>
 TITLES = {}  # path -> (title, description), for llms.txt
 OG_IMAGE = "https://saudistack.ai/brand/og.png"
 # Google Analytics 4: saudistack.ai needs its own property. Empty until one exists; never another site's id.
-GA_ID = ""
+GA_ID = "G-3PED39RE5K"
 GA = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>\n'
       "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}"
       f"gtag('js',new Date());gtag('config','{GA_ID}')</script>\n") if GA_ID else ""
@@ -349,6 +349,20 @@ def faq_section():
 
 FAQ_LD = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
     {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
+
+
+# Plain answers on the page that owns the country's sovereign AI term (6 Dec 2026). Additions only; nothing above is rewritten.
+SOV_QA = [('What is Saudi sovereign AI?', "Saudi sovereign AI is AI the Kingdom holds, understands and improves. Open weight models are hosted in the Kingdom on hardware the institution owns, the records stay in the Kingdom under Saudi law, and the institution's own people can read and change every part."), ('Why does sovereign AI matter for Saudi Arabia?', 'Saudi Vision 2030 commits the Kingdom to invest in and lead the digital economy. Sovereign AI keeps the data, the decisions and the learning of Saudi institutions inside the Kingdom, so the skill and the value stay there too.'), ('How does a Saudi institution build sovereign AI?', "It starts with one operation and one team. Aineko, our coding agent, works under the direction of the institution's own engineers to build its ontology. Agents act on rules the institution wrote, a named person decides, and the whole stack can run air gapped."), ('What does Saudi Stack include?', 'Four layers hosted in the Kingdom: open weight models, Hyper Ontology, Hyper Pragma for agents and Hyper Engram for memory, with open reference designs for Saudi industry.')]
+
+
+def sov_qa():
+    rest = "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in SOV_QA[1:])
+    return sec("In brief", "Saudi sovereign AI, <em>in plain answers.</em>", e(SOV_QA[0][1]), extra=f'<div class="faq" data-after>{rest}</div>', sid="answers")
+
+
+def sov_head():
+    return globals()["ld"]({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in SOV_QA]})
 
 
 def meta_tags(path, title, desc, image=OG_IMAGE, kind="website"):
@@ -695,11 +709,12 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
                   "The skill of building and changing the system stays with them."),
               sec("Continuity", "Nothing to renew. <em>Nothing that can be revoked.</em>",
                   "The ontology, the agents and the memory belong to the institution. When a better open weight model arrives it goes in underneath, and everything learned is kept.", cls="tint"),
+              sov_qa(),
               cards([("/ai-for-national-champions/", "In industry", "National champions"),
                      ("/ai-for-government/", "In public service", "Government"),
                      ("/stack/", "Deployed as", "Four layers"), ("/aineko/", "Built by", "Aineko"),
                      ("/#industries", "Start from", "A reference design")]),
-              goal, sources(), cta])))
+              goal, sources(), cta])), head=sov_head())
     write("/ai-for-national-champions/", "AI for National Champions in Saudi Arabia | Saudi Stack",
           "AI for the Kingdom's national champions: an ontology and agents inside each grid, mine, plant, port and railway, on open weight models hosted in the Kingdom.",
           ("", "\n\n".join([
