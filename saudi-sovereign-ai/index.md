@@ -60,7 +60,11 @@ It starts with one operation and one team. Aineko, our coding agent, works under
 
 ### What does Saudi Stack include? 
 
-Four layers hosted in the Kingdom: open weight models, Hyper Ontology, Hyper Pragma for agents and Hyper Engram for memory, with open reference designs for Saudi industry. In industry 
+Four layers hosted in the Kingdom: open weight models, Hyper Ontology, Hyper Pragma for agents and Hyper Engram for memory, with open reference designs for Saudi industry. 
+
+### What does sovereign AI in Saudi Arabia take? 
+
+Sovereign AI in Saudi Arabia takes seven things held in the Kingdom: the models, the compute, the data, the meaning of that data, the decisions, the learning and the talent. An institution that holds all seven can keep running, keep improving and answer for every decision on its own terms. In industry 
 
 ### National champions → In public service 
 
