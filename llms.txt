@@ -18,6 +18,10 @@ AI the Kingdom holds, understands and improves. The models are open weight and h
 
 Four layers on compute the Kingdom owns: open weight models hosted in the Kingdom, Hyper Ontology, Hyper Pragma for agents and Hyper Engram for memory. It publishes open reference designs and ontologies for industry in Saudi Arabia, from the grid, mining and cement to ports, rail, aviation, construction and agriculture.
 
+## Is Saudi Stack the Saudi AI Stack?
+
+Yes. Saudi Stack is the Saudi AI Stack: the four layers a Saudi institution holds to run open weight models, hosted in the Kingdom, on its own work. People search for it as Saudi Stack or the Saudi AI Stack; both name the same product at saudistack.ai.
+
 ## How does Saudi Stack relate to Saudi Vision 2030?
 
 Saudi Vision 2030 commits the Kingdom to invest in and lead the digital economy. Saudi Stack is built in line with that direction. It is a commercial product of CodeNinja Atoms.
@@ -42,6 +46,8 @@ Saudi Vision 2030 commits the Kingdom to invest in and lead the digital economy.
 - [Ontology for Ports and Logistics in Saudi Arabia](https://saudistack.ai/ontology/ports-and-logistics/index.md): An ontology for ports and logistics in Saudi Arabia. Every berth, crane, consignment and robot on one model, from the vessel call to the customs declaration.
 - [Ontology for Power and Utilities in Saudi Arabia](https://saudistack.ai/ontology/power-and-utilities/index.md): An ontology for power and utilities in Saudi Arabia. The grid as one model, from the substation and the relay to the event the control room acts on.
 - [Ontology for Rail and Aviation in Saudi Arabia](https://saudistack.ai/ontology/rail-and-aviation/index.md): An ontology for rail and aviation in Saudi Arabia. Trainsets and aircraft parts traced from the diagnostic event and the scan to the work order.
+- [Blog](https://saudistack.ai/blog/index.md): One public problem in a Saudi industry in every post, and the design that solves it on open weight models hosted in the Kingdom that you hold.
+- [AI for Helicopter Maintenance in Saudi Arabia](https://saudistack.ai/blog/helicopter-mro-saudi-arabia/index.md): Saudi registered helicopters gained a new maintenance approval on 19 November. Sovereign AI lets the shop read every composite part before the engineer signs.
 
 ## Contact
 

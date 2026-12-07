@@ -22,6 +22,10 @@ AI the Kingdom holds, understands and improves. The models are open weight and h
 
 Four layers on compute the Kingdom owns: open weight models hosted in the Kingdom, Hyper Ontology, Hyper Pragma for agents and Hyper Engram for memory. It publishes open reference designs and ontologies for industry in Saudi Arabia, from the grid, mining and cement to ports, rail, aviation, construction and agriculture. 
 
+### Is Saudi Stack the Saudi AI Stack? 
+
+Yes. Saudi Stack is the Saudi AI Stack: the four layers a Saudi institution holds to run open weight models, hosted in the Kingdom, on its own work. People search for it as Saudi Stack or the Saudi AI Stack; both name the same product at saudistack.ai. 
+
 ### How does Saudi Stack relate to Saudi Vision 2030? 
 
 Saudi Vision 2030 commits the Kingdom to invest in and lead the digital economy. Saudi Stack is built in line with that direction. It is a commercial product of CodeNinja Atoms. §02 About 

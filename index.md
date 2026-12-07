@@ -214,9 +214,17 @@ It should be an asset your engineers own and improve, never a license you renew.
 
 ## The software you buy was modelled on someone else's business. 
 
-An imported platform arrives with its own idea of an order, a customer and a shift. You pay to bend your company to fit it, then pay again every year to keep it. With coding agents, building your own model, in the Kingdom, is now the cheaper path. Buying a platform Saudi Stack Model The vendor's objects Your objects, your words Ownership A license you renew Ontology as Code, in your repository Talent Their consultants fly in Your engineers, with agents Data Leaves your perimeter Stays in the Kingdom, under Saudi law Models A closed model behind a rented endpoint Open weights on hardware in the Kingdom Change Wait for their roadmap Ship it this week 
+An imported platform arrives with its own idea of an order, a customer and a shift. You pay to bend your company to fit it, then pay again every year to keep it. With coding agents, building your own model, in the Kingdom, is now the cheaper path. Buying a platform Saudi Stack Model The vendor's objects Your objects, your words Ownership A license you renew Ontology as Code, in your repository Talent Their consultants fly in Your engineers, with agents Data Leaves your perimeter Stays in the Kingdom, under Saudi law Models A closed model behind a rented endpoint Open weights on hardware in the Kingdom Change Wait for their roadmap Ship it this week §04 From the blog 
 
-§04 · Ontologies by industry 
+## One problem at a time, solved in the open. 
+
+Each post takes one public problem in a Saudi industry and shows the design that solves it. Read the blog 7 December 2026 · Aviation maintenance 
+
+### Read the part before the engineer signs: Saudi sovereign AI for helicopter maintenance 
+
+Saudi registered helicopters gained a new maintenance approval on 19 November. Sovereign AI lets the shop read every composite part before the engineer signs. → 
+
+§05 · Ontologies by industry 
 
 ## An ontology for every industry that builds the Kingdom. 
 

@@ -315,7 +315,7 @@ GA_ID = "G-3PED39RE5K"
 GA = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>\n'
       "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}"
       f"gtag('js',new Date());gtag('config','{GA_ID}')</script>\n") if GA_ID else ""
-ORG = {"@type": "Organization", "@id": "https://saudistack.ai/#org", "name": "Saudi Stack",
+ORG = {"@type": "Organization", "@id": "https://saudistack.ai/#org", "name": "Saudi Stack", "alternateName": ["Saudi AI Stack", "The Saudi AI Stack"],
        "url": "https://saudistack.ai/", "logo": "https://saudistack.ai/brand/logo.png",
        "description": "Saudi Stack is a sovereign AI platform for the Kingdom of Saudi Arabia, built by CodeNinja Atoms. It is built to run open weight models hosted in the Kingdom on an ontology and agents each institution owns.",
        "sameAs": ["https://codeatoms.ai"],
@@ -342,6 +342,9 @@ FAQ = [
     ("What does Saudi Stack include?",
      "Four layers on compute the Kingdom owns: open weight models hosted in the Kingdom, Hyper Ontology, Hyper Pragma for agents and Hyper Engram for memory. "
      "It publishes open reference designs and ontologies for industry in Saudi Arabia, from the grid, mining and cement to ports, rail, aviation, construction and agriculture."),
+    ("Is Saudi Stack the Saudi AI Stack?",
+     "Yes. Saudi Stack is the Saudi AI Stack: the four layers a Saudi institution holds to run open weight models, hosted in the Kingdom, on its own work. "
+     "People search for it as Saudi Stack or the Saudi AI Stack; both name the same product at saudistack.ai."),
     ("How does Saudi Stack relate to Saudi Vision 2030?",
      "Saudi Vision 2030 commits the Kingdom to invest in and lead the digital economy. Saudi Stack is built in line with that direction. "
      "It is a commercial product of CodeNinja Atoms."),
@@ -587,7 +590,7 @@ def site():
               + post_cards(newest)) if newest else ""
     home = "\n\n".join(x for x in [B["HERO"], marquee(), B["SOVEREIGNTY"], B["PUBLIC SECTOR"], B["AINEKO"], B["STATEMENT"], B["FOUNDATION"], products,
                                     B["POINT OF VIEW"], B["BUILD NOT BUY"], marquee(True), latest, B["INDUSTRIES"], cta] if x)
-    write("/", "Saudi Stack | Helping Saudi Sovereign AI Win",
+    write("/", "Saudi Stack | The Saudi AI Stack, Helping Saudi Sovereign AI Win",
           "Saudi Stack is sovereign AI for the Kingdom: open weight models hosted in Saudi Arabia, on an ontology and agents each institution owns, under Saudi law.",
           (announce, home), cls="", graph=True)
 
