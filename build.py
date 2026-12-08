@@ -684,7 +684,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
                     "It is built so the records never leave and what the system learns stays with you.")
     goal = sec("The goal", "Help Saudi Sovereign AI win, <em>in the Kingdom and around the world.</em>",
                "One institution at a time, one problem at a time. Saudi Stack is built so the work runs on what the institution holds.", cls="tint")
-    write("/saudi-sovereign-ai/", "Saudi Sovereign AI | AI the Kingdom Owns | Saudi Stack",
+    write("/saudi-sovereign-ai/", "Saudi Sovereign AI: Sovereign AI in Saudi Arabia | Saudi Stack",
           "Sovereign AI in Saudi Arabia: Saudi Sovereign AI is AI the Kingdom holds, understands and improves, from the models and compute to the learning and talent.",
           ("", "\n\n".join([
               hero("Saudi Sovereign AI", "Saudi Sovereign AI, put to work.",
