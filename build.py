@@ -4,7 +4,7 @@
 Reads each design's ontology/objects.json from the research repository and writes
 ontology/<industry>/index.html. Run again whenever a design is added:  python3 build.py
 """
-import datetime, html, json, os, re, subprocess, sys
+import urllib.parse, datetime, html, json, os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RESEARCH = os.environ.get("RESEARCH_DIR", os.path.expanduser("~/codeninja-research"))
@@ -723,6 +723,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
                   "Code, data, models, intellectual property, hosting in the Kingdom, approvals and the end of a contract.",
                   extra='<div class="cta" data-after><a class="btn dark" href="/what-the-institution-owns/">Read what the institution owns</a></div>', cls="tint"),
               cards([("/ai-for-national-champions/", "In industry", "National champions"),
+                     ("/ai-for-saudi-utilities/", "In utilities", "Grid and utilities"),
                      ("/ai-for-government/", "In public service", "Government"),
                      ("/stack/", "Deployed as", "Four layers"), ("/aineko/", "Built by", "Aineko"),
                      ("/#industries", "Start from", "A reference design")]),
@@ -794,6 +795,32 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
                   "An institution that holds the code, the models and the memory can keep running, keep improving and answer for every decision on its own terms.",
                   extra='<div class="cta" data-after><a class="btn dark" href="/saudi-sovereign-ai/">Saudi sovereign AI, in full</a><a class="btn out" href="https://codeatoms.ai/saudi-arabia/">CodeNinja Atoms in Saudi Arabia</a><a class="btn out" href="/contact/">Request a deployment</a></div>', cls="tint"),
               goal, cta])), head=own_head)
+    write("/ai-for-saudi-utilities/", "AI for Utilities in Saudi Arabia | Saudi Stack",
+          "AI for utility and grid operators in Saudi Arabia: inspection, outage restoration and asset risk on an ontology the operator owns, in the Kingdom.",
+          ("", "\n\n".join([
+              hero("Utilities", "AI for utilities in Saudi Arabia.",
+                   "A utility in the Kingdom runs thousands of decisions a day across lines, substations and crews. Saudi Stack puts those decisions on one ontology the operator owns, with a named engineer approving each one."),
+              sec("The decisions", "Three decisions <em>a utility runs every day.</em>",
+                  "Each one crosses inspection, operations, maintenance and the control room. "
+                  "Each one is made today across separate systems."),
+              cards([("/contact/?start=" + urllib.parse.quote("AI for line and substation inspection in the Kingdom"), "Inspection", "Send crews to the lines and substations most at risk first"),
+                     ("/contact/?start=" + urllib.parse.quote("AI for outage restoration in the Kingdom"), "Outage restoration", "Draft the restoration plan in minutes when a feeder trips"),
+                     ("/contact/?start=" + urllib.parse.quote("AI for asset risk at a utility in the Kingdom"), "Asset risk", "Know which transformer fails next, and why")]),
+              sec("How", "One model of the network, <em>built in house.</em>",
+                  "Aineko, our coding agent, works under the direction of the operator's own engineers to build an ontology: every line, substation, asset, reading and work order as linked objects. "
+                  "It reads the systems the utility already runs and replaces none of them.", cls="tint"),
+              sec("The value", "Agents draft. <em>A named engineer decides.</em>",
+                  "Agents rank the risk, draft the work order and assemble the evidence. "
+                  "Every action routes to a rule, a model or a person, and every approval is on the record."),
+              sec("Ownership", "Everything built is held <em>by the operator, in the Kingdom.</em>",
+                  "The code, the data, the models and the memory stay with the utility, hosted in the Kingdom and air gapped where the work needs it.",
+                  extra='<div class="cta" data-after><a class="btn dark" href="/what-the-institution-owns/">Read what the institution owns</a>'
+                        '<a class="btn out" href="https://arabamerican.ai/industries/utilities-and-grid/">Edge devices for utility inspection</a>'
+                        '<a class="btn out" href="https://codeatoms.ai/saudi-arabia/">CodeNinja Atoms in Saudi Arabia</a></div>', cls="tint"),
+              sec("Start", "Start with <em>one operation.</em>",
+                  "One substation fleet, one region or one restoration desk, built with the utility's own team.",
+                  extra='<div class="cta" data-after><a class="btn dark" href="/contact/?start=' + urllib.parse.quote("AI for a utility in the Kingdom") + '">Request a deployment</a><a class="btn out" href="/saudi-sovereign-ai/">Saudi sovereign AI, in full</a></div>'),
+              goal, cta])))
     print("built home and 9 pages")
     ps = blog(cta)
     sitemap(ps)

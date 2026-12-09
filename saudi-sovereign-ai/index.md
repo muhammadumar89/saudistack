@@ -70,7 +70,9 @@ Sovereign AI in Saudi Arabia takes seven things held in the Kingdom: the models,
 
 Code, data, models, intellectual property, hosting in the Kingdom, approvals and the end of a contract. Read what the institution owns In industry 
 
-### National champions → In public service 
+### National champions → In utilities 
+
+### Grid and utilities → In public service 
 
 ### Government → Deployed as 
 
