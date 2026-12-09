@@ -64,7 +64,11 @@ Four layers hosted in the Kingdom: open weight models, Hyper Ontology, Hyper Pra
 
 ### What does sovereign AI in Saudi Arabia take? 
 
-Sovereign AI in Saudi Arabia takes seven things held in the Kingdom: the models, the compute, the data, the meaning of that data, the decisions, the learning and the talent. An institution that holds all seven can keep running, keep improving and answer for every decision on its own terms. In industry 
+Sovereign AI in Saudi Arabia takes seven things held in the Kingdom: the models, the compute, the data, the meaning of that data, the decisions, the learning and the talent. An institution that holds all seven can keep running, keep improving and answer for every decision on its own terms. §12 Ownership 
+
+## What a Saudi institution owns, in seven answers. 
+
+Code, data, models, intellectual property, hosting in the Kingdom, approvals and the end of a contract. Read what the institution owns In industry 
 
 ### National champions → In public service 
 
@@ -74,11 +78,11 @@ Sovereign AI in Saudi Arabia takes seven things held in the Kingdom: the models,
 
 ### Aineko → Start from 
 
-### A reference design → §12 The goal 
+### A reference design → §13 The goal 
 
 ## Help Saudi Sovereign AI win, in the Kingdom and around the world. 
 
-One institution at a time, one problem at a time. Saudi Stack is built so the work runs on what the institution holds. §13 Sources 
+One institution at a time, one problem at a time. Saudi Stack is built so the work runs on what the institution holds. §14 Sources 
 
 ## Public documents cited on this site. 
 
