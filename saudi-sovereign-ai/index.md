@@ -74,7 +74,9 @@ Code, data, models, intellectual property, hosting in the Kingdom, approvals and
 
 ### Grid and utilities → In public service 
 
-### Government → Deployed as 
+### Government → In transport 
+
+### Metro fleets → Deployed as 
 
 ### Four layers → Built by 
 

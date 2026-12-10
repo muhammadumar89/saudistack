@@ -50,6 +50,7 @@ Saudi Vision 2030 commits the Kingdom to invest in and lead the digital economy.
 - [Ontology for Rail and Aviation in Saudi Arabia](https://saudistack.ai/ontology/rail-and-aviation/index.md): An ontology for rail and aviation in Saudi Arabia. Trainsets and aircraft parts traced from the diagnostic event and the scan to the work order.
 - [Blog](https://saudistack.ai/blog/index.md): One public problem in a Saudi industry in every post, and the design that solves it on open weight models hosted in the Kingdom that you hold.
 - [AI for Helicopter Maintenance in Saudi Arabia](https://saudistack.ai/blog/helicopter-mro-saudi-arabia/index.md): Saudi registered helicopters gained a new maintenance approval on 19 November. Sovereign AI lets the shop read every composite part before the engineer signs.
+- [AI for Metro Fleet Reliability in Saudi Arabia](https://saudistack.ai/blog/metro-fleet-reliability-saudi-arabia/index.md): Riyadh public transport carries over five million riders a week. An operator that owns its AI finds the weak part before it stops a train.
 
 ## Contact
 

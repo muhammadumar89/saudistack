@@ -725,6 +725,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
               cards([("/ai-for-national-champions/", "In industry", "National champions"),
                      ("/ai-for-saudi-utilities/", "In utilities", "Grid and utilities"),
                      ("/ai-for-government/", "In public service", "Government"),
+                     ("/blog/metro-fleet-reliability-saudi-arabia/", "In transport", "Metro fleets"),
                      ("/stack/", "Deployed as", "Four layers"), ("/aineko/", "Built by", "Aineko"),
                      ("/#industries", "Start from", "A reference design")]),
               goal, sources(), cta])), head=sov_head())
@@ -793,7 +794,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
                   "Each answer below is how a Saudi Stack deployment is designed.", extra=f'<div class="faq" data-after>{rest}</div>', sid="answers"),
               sec("Why it matters", "Sovereign AI is <em>ownership you can read.</em>",
                   "An institution that holds the code, the models and the memory can keep running, keep improving and answer for every decision on its own terms.",
-                  extra='<div class="cta" data-after><a class="btn dark" href="/saudi-sovereign-ai/">Saudi sovereign AI, in full</a><a class="btn out" href="https://codeatoms.ai/saudi-arabia/">CodeNinja Atoms in Saudi Arabia</a><a class="btn out" href="/contact/">Request a deployment</a></div>', cls="tint"),
+                  extra='<div class="cta" data-after><a class="btn dark" href="/saudi-sovereign-ai/">Saudi sovereign AI, in full</a><a class="btn out" href="https://codeatoms.ai/saudi-arabia/">CodeNinja Atoms in Saudi Arabia</a><a class="btn out" href="https://arabamerican.ai/saudi-arabia/">Devices inside a Saudi perimeter</a><a class="btn out" href="/contact/">Request a deployment</a></div>', cls="tint"),
               goal, cta])), head=own_head)
     write("/ai-for-saudi-utilities/", "AI for Utilities in Saudi Arabia | Saudi Stack",
           "AI for utility and grid operators in Saudi Arabia: inspection, outage restoration and asset risk on an ontology the operator owns, in the Kingdom.",
