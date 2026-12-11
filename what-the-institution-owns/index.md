@@ -40,7 +40,11 @@ The institution keeps everything: the code, the models, the ontology and the mem
 
 ## Sovereign AI is ownership you can read. 
 
-An institution that holds the code, the models and the memory can keep running, keep improving and answer for every decision on its own terms. Saudi sovereign AI, in full CodeNinja Atoms in Saudi Arabia Devices inside a Saudi perimeter Request a deployment §03 The goal 
+An institution that holds the code, the models and the memory can keep running, keep improving and answer for every decision on its own terms. Saudi sovereign AI, in full CodeNinja Atoms in Saudi Arabia Devices inside a Saudi perimeter Request a deployment §03 Before you sign 
+
+## Twelve questions to put to any vendor. 
+
+The same ownership, written as a checklist an institution can send with its request for proposal. Open the procurement checklist §04 The goal 
 
 ## Help Saudi Sovereign AI win, in the Kingdom and around the world. 
 

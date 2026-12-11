@@ -795,6 +795,9 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
               sec("Why it matters", "Sovereign AI is <em>ownership you can read.</em>",
                   "An institution that holds the code, the models and the memory can keep running, keep improving and answer for every decision on its own terms.",
                   extra='<div class="cta" data-after><a class="btn dark" href="/saudi-sovereign-ai/">Saudi sovereign AI, in full</a><a class="btn out" href="https://codeatoms.ai/saudi-arabia/">CodeNinja Atoms in Saudi Arabia</a><a class="btn out" href="https://arabamerican.ai/saudi-arabia/">Devices inside a Saudi perimeter</a><a class="btn out" href="/contact/">Request a deployment</a></div>', cls="tint"),
+              sec("Before you sign", "Twelve questions <em>to put to any vendor.</em>",
+                  "The same ownership, written as a checklist an institution can send with its request for proposal.",
+                  extra='<div class="cta" data-after><a class="btn dark" href="/sovereign-ai-procurement-checklist-saudi-arabia/">Open the procurement checklist</a></div>'),
               goal, cta])), head=own_head)
     write("/ai-for-saudi-utilities/", "AI for Utilities in Saudi Arabia | Saudi Stack",
           "AI for utility and grid operators in Saudi Arabia: inspection, outage restoration and asset risk on an ontology the operator owns, in the Kingdom.",
@@ -822,6 +825,38 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
                   "One substation fleet, one region or one restoration desk, built with the utility's own team.",
                   extra='<div class="cta" data-after><a class="btn dark" href="/contact/?start=' + urllib.parse.quote("AI for a utility in the Kingdom") + '">Request a deployment</a><a class="btn out" href="/saudi-sovereign-ai/">Saudi sovereign AI, in full</a></div>'),
               goal, cta])))
+
+    # Move 9 (11 Dec 2026): the twelve questions a Saudi institution puts to any AI vendor before it signs
+    CHECK = [
+        ("Where do the model weights run?", "On hardware the institution holds or rents inside the Kingdom, with no call to a model service abroad."),
+        ("Where does the data rest, and where does it travel?", "It rests in the Kingdom and is processed there. Nothing leaves without a written decision by the institution."),
+        ("Who holds the source code?", "The institution. Every line written for the deployment is handed over and kept in its own repository."),
+        ("Who holds the ontology?", "The institution. The model of its operation is its own code, readable and changeable by its own engineers."),
+        ("Who owns the intellectual property built in the work?", "The institution owns everything built for it, in writing, in the contract."),
+        ("Can the model be swapped?", "Yes. When a better open weight model ships, it goes in underneath and the ontology, the agents and the memory stay."),
+        ("Who approves each decision the AI drafts?", "A named officer, by role. Every approval carries the role, the time and a written reason."),
+        ("Is every action on the record?", "Yes. Each action and approval is logged inside the institution, where its own auditors can read it."),
+        ("What does the system learn, and who keeps it?", "Runs, outcomes and corrections stay in the institution's memory and improve its own system, never a vendor's."),
+        ("Can it run with no connection out?", "Yes, air gapped where the work needs it, with models loaded through an offline registry the institution controls."),
+        ("Who builds and runs it?", "The institution's own engineers build alongside the vendor's, so the skill stays in the Kingdom."),
+        ("What happens when the contract ends?", "The institution keeps the code, the models, the data and the memory, and the system keeps running."),
+    ]
+    items = "".join(f'<h3>{i}. {e(q)}</h3><p>{e(a)}</p>' for i, (q, a) in enumerate(CHECK, 1))
+    howto = ld({"@context": "https://schema.org", "@type": "HowTo", "name": "Sovereign AI procurement checklist for Saudi Arabia",
+                "description": "Twelve questions a Saudi institution puts to any AI vendor before it signs, each with the answer that keeps the system sovereign.",
+                "step": [{"@type": "HowToStep", "position": i, "name": q, "text": a} for i, (q, a) in enumerate(CHECK, 1)]})
+    write("/sovereign-ai-procurement-checklist-saudi-arabia/", "Sovereign AI Procurement Checklist for Saudi Arabia | Saudi Stack",
+          "Twelve questions a Saudi institution puts to any AI vendor before it signs: weights, data, code, ownership, approvals and the end of the contract.",
+          ("", "\n\n".join([
+              hero("The checklist", "Twelve questions to ask any AI vendor.",
+                   "Before a Saudi institution signs for AI, it can put the same twelve questions to every vendor. Under each one is the answer that keeps the system sovereign, in the Kingdom.", cta=False),
+              sec("The twelve questions", "Ask every vendor. <em>Compare the answers.</em>",
+                  "Print this page and send it with the request for proposal.", extra=f'<div class="faq checklist" data-after>{items}</div>', sid="questions"),
+              sec("Why it matters", "Sovereign AI is <em>ownership you can check.</em>",
+                  "A vendor that answers all twelve the same way leaves the institution holding the system. Saudi Stack is designed to answer every one of them that way.",
+                  extra='<div class="cta" data-after><a class="btn dark" href="/contact/?start=' + urllib.parse.quote("Checklist review") + '">Request a deployment</a><a class="btn out" href="/what-the-institution-owns/">What the institution owns</a><a class="btn out" href="/saudi-sovereign-ai/">Saudi sovereign AI, in full</a></div>'
+                        '<div class="cta" data-after><a class="btn out" href="https://codeatoms.ai/saudi-arabia/">CodeNinja Atoms in Saudi Arabia</a><a class="btn out" href="https://arabamerican.ai/saudi-arabia/">Devices inside a Saudi perimeter</a></div>', cls="tint"),
+              goal, cta])), head=howto)
     print("built home and 9 pages")
     ps = blog(cta)
     sitemap(ps)
