@@ -56,7 +56,9 @@ The institution's own engineers build alongside the vendor's, so the skill stays
 
 ### 12. What happens when the contract ends? 
 
-The institution keeps the code, the models, the data and the memory, and the system keeps running. §02 Why it matters 
+The institution keeps the code, the models, the data and the memory, and the system keeps running. 
+
+Which national goal each question serves: Saudi sovereign AI and Vision 2030 . §02 Why it matters 
 
 ## Sovereign AI is ownership you can check. 
 

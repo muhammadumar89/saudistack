@@ -12,7 +12,7 @@ Saudi Stack is built for institutions that choose to hold every part: the model,
 
 ## The Kingdom has set the direction. Saudi Stack is built in line with it. 
 
-Saudi Vision 2030 commits the Kingdom to invest in and lead the digital economy. The National Strategy for Data and AI , developed by SDAIA, sets the 2030 ambition to compete internationally as a leading economy utilizing and exporting data and AI. §03 Models and compute 
+Saudi Vision 2030 commits the Kingdom to invest in and lead the digital economy. The National Strategy for Data and AI , developed by SDAIA, sets the 2030 ambition to compete internationally as a leading economy utilizing and exporting data and AI. Saudi sovereign AI and Vision 2030, goal by goal §03 Models and compute 
 
 ## Open weight models, hosted in the Kingdom. On hardware the Kingdom owns. 
 

@@ -694,7 +694,8 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
                   "Each part is designed to stay in the Kingdom, where the institution's own people can read it and change it."),
               sec("The direction", "The Kingdom has set the direction. <em>Saudi Stack is built in line with it.</em>",
                   f'<a href="{V2030}">Saudi Vision 2030</a> commits the Kingdom to invest in and lead the digital economy. '
-                  f'The <a href="{NSDAI}">National Strategy for Data and AI</a>, developed by SDAIA, sets the 2030 ambition to compete internationally as a leading economy utilizing and exporting data and AI.', cls="tint"),
+                  f'The <a href="{NSDAI}">National Strategy for Data and AI</a>, developed by SDAIA, sets the 2030 ambition to compete internationally as a leading economy utilizing and exporting data and AI.', cls="tint",
+                  extra='<div class="cta" data-after><a class="btn out" href="/saudi-sovereign-ai-vision-2030/">Saudi sovereign AI and Vision 2030, goal by goal</a></div>'),
               sec("Models and compute", "Open weight models, hosted in the Kingdom. <em>On hardware the Kingdom owns.</em>",
                   "The institution holds the weights, runs them on its own servers and can inspect them. "
                   "It depends on no rented endpoint that can be switched off, repriced or changed. Where the work requires it, the whole stack can run air gapped."),
@@ -851,12 +852,13 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
               hero("The checklist", "Twelve questions to ask any AI vendor.",
                    "Before a Saudi institution signs for AI, it can put the same twelve questions to every vendor. Under each one is the answer that keeps the system sovereign, in the Kingdom.", cta=False),
               sec("The twelve questions", "Ask every vendor. <em>Compare the answers.</em>",
-                  "Print this page and send it with the request for proposal.", extra=f'<div class="faq checklist" data-after>{items}</div>', sid="questions"),
+                  "Print this page and send it with the request for proposal.", extra=f'<div class="faq checklist" data-after>{items}<p class="mono">Which national goal each question serves: <a href="/saudi-sovereign-ai-vision-2030/">Saudi sovereign AI and Vision 2030</a>.</p></div>', sid="questions"),
               sec("Why it matters", "Sovereign AI is <em>ownership you can check.</em>",
                   "A vendor that answers all twelve the same way leaves the institution holding the system. Saudi Stack is designed to answer every one of them that way.",
                   extra='<div class="cta" data-after><a class="btn dark" href="/contact/?start=' + urllib.parse.quote("Checklist review") + '">Request a deployment</a><a class="btn out" href="/what-the-institution-owns/">What the institution owns</a><a class="btn out" href="/saudi-sovereign-ai/">Saudi sovereign AI, in full</a></div>'
                         '<div class="cta" data-after><a class="btn out" href="https://codeatoms.ai/saudi-arabia/">CodeNinja Atoms in Saudi Arabia</a><a class="btn out" href="https://arabamerican.ai/saudi-arabia/">Devices inside a Saudi perimeter</a></div>', cls="tint"),
               goal, cta])), head=howto)
+    vision(cta, goal)
     print("built home and 9 pages")
     ps = blog(cta)
     sitemap(ps)
@@ -871,6 +873,44 @@ VERIFY = {"google5c8034f5c559d4ab.html": "google-site-verification: google5c8034
 PAGES = []  # every path written by write(), for the sitemap
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
           "November", "December"]
+
+
+GOALS = [  # move 12, 12 Dec 2026: each target read on its published source that day; the number is the checklist question that serves it
+    ("Localize edge technology and knowledge", "Saudi Vision 2030, strategic objectives", "https://www.vision2030.gov.sa/en/overview", [1, 10]),
+    ("Develop the digital economy", "Saudi Vision 2030, strategic objectives", "https://www.vision2030.gov.sa/en/overview", [3, 4]),
+    ("Enhance government effectiveness and the performance of government entities", "Saudi Vision 2030, strategic objectives", "https://www.vision2030.gov.sa/en/overview", [7, 8]),
+    ("Protect the vital resources of the nation", "Saudi Vision 2030, strategic objectives", "https://www.vision2030.gov.sa/en/overview", [2, 10]),
+    ("More than 20,000 data and AI specialists and experts", "National Strategy for Data and AI, SDAIA", "https://sdaia.gov.sa/en/SDAIA/SdaiaStrategies/Pages/NationalStrategyForDataAndAI.aspx", [11]),
+    ("Rank among the top 15 countries in AI", "National Strategy for Data and AI, SDAIA", "https://sdaia.gov.sa/en/SDAIA/SdaiaStrategies/Pages/NationalStrategyForDataAndAI.aspx", [9, 11]),
+    ("By 2030, compete internationally as a leading economy utilizing and exporting data and AI", "National Strategy for Data and AI, SDAIA", "https://sdaia.gov.sa/en/SDAIA/SdaiaStrategies/Pages/NationalStrategyForDataAndAI.aspx", [5, 12]),
+    ("Build national expertise and capabilities in data and AI", "SDAIA strategic pillars", "https://sdaia.gov.sa/en/SDAIA/about/Pages/About.aspx", [6, 11]),
+]
+
+
+def vision(cta, goal):
+    """Move 12 (12 Dec 2026): how sovereign AI serves the Kingdom's published goals, each row sourced and dated."""
+    READ = "2026-12-12"
+    CK = "/sovereign-ai-procurement-checklist-saudi-arabia/#questions"
+    rows = "".join(f'<tr><td>{e(t)}</td><td><a href="{e(u)}">{e(src)}</a></td><td>' + ", ".join(f'<a href="{CK}">Question {n}</a>' for n in qs) + '</td></tr>'
+                   for t, src, u, qs in GOALS)
+    table = ('<section class="wide"><div class="reg"><table><thead><tr><th>Published national goal</th><th>Source</th><th>The ownership question that serves it</th></tr></thead><tbody>'
+             + rows + '</tbody></table>'
+             f'<p class="mono">Each goal was read on its published source on {nice_date(READ)} and is restated only as the page states it. The questions are from the <a href="/sovereign-ai-procurement-checklist-saudi-arabia/">sovereign AI procurement checklist</a>.</p></div></section>')
+    art = ld({"@context": "https://schema.org", "@type": "Article", "headline": "Saudi Sovereign AI and Vision 2030",
+              "url": ORIGIN + "/saudi-sovereign-ai-vision-2030/", "dateModified": READ, "author": {"@type": "Person", "name": "Muhammad Umar"},
+              "publisher": {"@type": "Organization", "name": "Saudi Stack", "url": ORIGIN}, "inLanguage": "en",
+              "citation": [{"@type": "CreativeWork", "name": src, "url": u} for u, src in sorted({(u, src) for t, src, u, qs in GOALS})]})
+    write("/saudi-sovereign-ai-vision-2030/", "Saudi Sovereign AI and Vision 2030 | Saudi Stack",
+          "How sovereign AI serves the Kingdom's published goals: Vision 2030 objectives and the National Strategy for Data and AI targets, each sourced.",
+          ("", "\n\n".join([
+              hero("Vision 2030", "Saudi sovereign AI, goal by goal.",
+                   "The Kingdom has published its goals for the economy, for government and for data and AI. Each one below is matched to the ownership question an institution asks before it signs.", cta=False),
+              table,
+              sec("How to read it", "A national goal is met <em>one institution at a time.</em>",
+                  "When an institution holds the weights, the data, the code and the memory inside the Kingdom, the capability it builds counts toward the national goal. "
+                  "The checklist turns each goal into a question for the vendor.", cls="tint",
+                  extra='<div class="cta" data-after><a class="btn dark" href="/saudi-sovereign-ai/">Saudi sovereign AI, in full</a><a class="btn out" href="/sovereign-ai-procurement-checklist-saudi-arabia/">The procurement checklist</a><a class="btn out" href="/contact/">Request a deployment</a></div>'),
+              goal, cta])), head=art)
 
 
 def nice_date(iso):
