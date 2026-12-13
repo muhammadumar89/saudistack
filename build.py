@@ -695,7 +695,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
               sec("The direction", "The Kingdom has set the direction. <em>Saudi Stack is built in line with it.</em>",
                   f'<a href="{V2030}">Saudi Vision 2030</a> commits the Kingdom to invest in and lead the digital economy. '
                   f'The <a href="{NSDAI}">National Strategy for Data and AI</a>, developed by SDAIA, sets the 2030 ambition to compete internationally as a leading economy utilizing and exporting data and AI.', cls="tint",
-                  extra='<div class="cta" data-after><a class="btn out" href="/saudi-sovereign-ai-vision-2030/">Saudi sovereign AI and Vision 2030, goal by goal</a></div>'),
+                  extra='<div class="cta" data-after><a class="btn out" href="/saudi-sovereign-ai-vision-2030/">Saudi sovereign AI and Vision 2030, goal by goal</a><a class="btn out" href="/saudi-sovereign-ai-layers/">The layers of Saudi sovereign AI</a></div>'),
               sec("Models and compute", "Open weight models, hosted in the Kingdom. <em>On hardware the Kingdom owns.</em>",
                   "The institution holds the weights, runs them on its own servers and can inspect them. "
                   "It depends on no rented endpoint that can be switched off, repriced or changed. Where the work requires it, the whole stack can run air gapped."),
@@ -859,6 +859,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
                         '<div class="cta" data-after><a class="btn out" href="https://codeatoms.ai/saudi-arabia/">CodeNinja Atoms in Saudi Arabia</a><a class="btn out" href="https://arabamerican.ai/saudi-arabia/">Devices inside a Saudi perimeter</a></div>', cls="tint"),
               goal, cta])), head=howto)
     vision(cta, goal)
+    layers(cta, goal)
     print("built home and 9 pages")
     ps = blog(cta)
     sitemap(ps)
@@ -909,7 +910,55 @@ def vision(cta, goal):
               sec("How to read it", "A national goal is met <em>one institution at a time.</em>",
                   "When an institution holds the weights, the data, the code and the memory inside the Kingdom, the capability it builds counts toward the national goal. "
                   "The checklist turns each goal into a question for the vendor.", cls="tint",
-                  extra='<div class="cta" data-after><a class="btn dark" href="/saudi-sovereign-ai/">Saudi sovereign AI, in full</a><a class="btn out" href="/sovereign-ai-procurement-checklist-saudi-arabia/">The procurement checklist</a><a class="btn out" href="/contact/">Request a deployment</a></div>'),
+                  extra='<div class="cta" data-after><a class="btn dark" href="/saudi-sovereign-ai/">Saudi sovereign AI, in full</a><a class="btn out" href="/sovereign-ai-procurement-checklist-saudi-arabia/">The procurement checklist</a><a class="btn out" href="/saudi-sovereign-ai-layers/">The layers, one by one</a><a class="btn out" href="/contact/">Request a deployment</a></div>'),
+              goal, cta])), head=art)
+
+
+LAYERS = [  # move 15 (13 Dec 2026): a Saudi sovereign AI deployment, layer by layer; kinds of holder only, no named company
+    ("Compute", "The servers and accelerators the models run on.", "A data centre operator in the Kingdom, or the institution's own hall", 1),
+    ("Models", "Open weight models whose weights the institution holds and can inspect and swap.", "The institution, with the weights loaded inside the Kingdom", 6),
+    ("Data", "The records of the operation, resting and processed under Saudi law.", "The institution, inside its own perimeter in the Kingdom", 2),
+    ("Ontology", "The institution written down as code: its objects, rules and meaning.", "The institution, in its own repository", 4),
+    ("Agents", "Software that drafts and acts on the institution's rules, with a named officer approving.", "The institution's officers, by role", 7),
+    ("Memory", "What the system learns from runs, outcomes and corrections, improving its own models.", "The institution, never the vendor", 9),
+    ("Talent", "The engineers who build, read and change every layer.", "The institution's own engineers, in the Kingdom", 11),
+]
+
+
+def layers_svg():
+    w, h, step = 640, 40 + 52 * len(LAYERS), 52
+    bars = []
+    for i, (name, _, _, _) in enumerate(reversed(LAYERS)):
+        y = 20 + i * step
+        inset = 10 * (len(LAYERS) - 1 - i)
+        bars.append(f'<rect x="{20 + inset}" y="{y}" width="{w - 40 - 2 * inset}" height="{step - 10}" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/>'
+                    f'<text x="{w // 2}" y="{y + (step - 10) // 2 + 6}" text-anchor="middle" font-size="17" fill="currentColor">{e(name)}</text>')
+    return (f'<section class="wide"><figure data-after><svg viewBox="0 0 {w} {h}" role="img" aria-label="The seven layers of a Saudi sovereign AI deployment, compute at the base and talent at the top" '
+            f'style="max-width:640px;width:100%;display:block;margin:0 auto">{"".join(bars)}</svg>'
+            '<figcaption class="mono">Compute at the base, talent at the top. Each layer is held inside the Kingdom.</figcaption></figure></section>')
+
+
+def layers(cta, goal):
+    """Move 15 (13 Dec 2026): the layers of a Saudi sovereign AI deployment and who holds each, by kind."""
+    CK = "/sovereign-ai-procurement-checklist-saudi-arabia/#questions"
+    rows = "".join(f'<tr><td><b>{e(n)}</b></td><td>{e(w)}</td><td>{e(by)}</td><td><a href="{CK}">Question {q}</a></td></tr>' for n, w, by, q in LAYERS)
+    table = ('<section class="wide"><div class="reg"><table><thead><tr><th>Layer</th><th>What it is</th><th>Who holds it</th><th>The question that tests it</th></tr></thead><tbody>'
+             + rows + '</tbody></table><p class="mono">The questions are from the <a href="/sovereign-ai-procurement-checklist-saudi-arabia/">sovereign AI procurement checklist</a>. '
+             'A vendor is measured layer by layer: who holds each one when the contract ends.</p></div></section>')
+    art = ld({"@context": "https://schema.org", "@type": "Article", "headline": "The Layers of Saudi Sovereign AI", "inLanguage": "en",
+              "url": ORIGIN + "/saudi-sovereign-ai-layers/", "dateModified": "2026-12-13", "author": {"@type": "Person", "name": "Muhammad Umar"},
+              "publisher": {"@type": "Organization", "name": "Saudi Stack", "url": ORIGIN},
+              "hasPart": [{"@type": "WebPageElement", "name": n, "description": w} for n, w, by, q in LAYERS]})
+    write("/saudi-sovereign-ai-layers/", "The Layers of Saudi Sovereign AI | Saudi Stack",
+          "Saudi sovereign AI layer by layer: compute, models, data, ontology, agents, memory and talent, who holds each in the Kingdom, and the question that tests it.",
+          ("", "\n\n".join([
+              hero("The layers", "Saudi sovereign AI, layer by layer.",
+                   "A sovereign AI deployment in the Kingdom has seven layers. Each one is held by someone. The test of sovereignty is who holds each layer, and whether that holder is in the Kingdom.", cta=False),
+              layers_svg(),
+              table,
+              sec("How to use it", "Measure every vendor <em>against every layer.</em>",
+                  "Ask who holds each layer today, and who holds it when the contract ends. A deployment is sovereign when every answer is the institution, inside the Kingdom.", cls="tint",
+                  extra='<div class="cta" data-after><a class="btn dark" href="/saudi-sovereign-ai/">Saudi sovereign AI, in full</a><a class="btn out" href="/sovereign-ai-procurement-checklist-saudi-arabia/">The procurement checklist</a><a class="btn out" href="/saudi-sovereign-ai-vision-2030/">Vision 2030, goal by goal</a><a class="btn out" href="/contact/?start=' + urllib.parse.quote("Layer review") + '">Request a deployment</a></div>'),
               goal, cta])), head=art)
 
 

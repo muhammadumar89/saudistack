@@ -10,7 +10,7 @@ Each goal was read on its published source on 12 December 2026 and is restated o
 
 ## A national goal is met one institution at a time. 
 
-When an institution holds the weights, the data, the code and the memory inside the Kingdom, the capability it builds counts toward the national goal. The checklist turns each goal into a question for the vendor. Saudi sovereign AI, in full The procurement checklist Request a deployment §02 The goal 
+When an institution holds the weights, the data, the code and the memory inside the Kingdom, the capability it builds counts toward the national goal. The checklist turns each goal into a question for the vendor. Saudi sovereign AI, in full The procurement checklist The layers, one by one Request a deployment §02 The goal 
 
 ## Help Saudi Sovereign AI win, in the Kingdom and around the world. 
 
