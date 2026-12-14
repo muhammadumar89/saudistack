@@ -695,7 +695,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
               sec("The direction", "The Kingdom has set the direction. <em>Saudi Stack is built in line with it.</em>",
                   f'<a href="{V2030}">Saudi Vision 2030</a> commits the Kingdom to invest in and lead the digital economy. '
                   f'The <a href="{NSDAI}">National Strategy for Data and AI</a>, developed by SDAIA, sets the 2030 ambition to compete internationally as a leading economy utilizing and exporting data and AI.', cls="tint",
-                  extra='<div class="cta" data-after><a class="btn out" href="/saudi-sovereign-ai-vision-2030/">Saudi sovereign AI and Vision 2030, goal by goal</a><a class="btn out" href="/saudi-sovereign-ai-layers/">The layers of Saudi sovereign AI</a></div>'),
+                  extra='<div class="cta" data-after><a class="btn out" href="/saudi-sovereign-ai-vision-2030/">Saudi sovereign AI and Vision 2030, goal by goal</a><a class="btn out" href="/saudi-sovereign-ai-layers/">The layers of Saudi sovereign AI</a><a class="btn out" href="/saudi-sovereign-ai-proposal-outline/">The technical proposal outline</a></div>'),
               sec("Models and compute", "Open weight models, hosted in the Kingdom. <em>On hardware the Kingdom owns.</em>",
                   "The institution holds the weights, runs them on its own servers and can inspect them. "
                   "It depends on no rented endpoint that can be switched off, repriced or changed. Where the work requires it, the whole stack can run air gapped."),
@@ -852,7 +852,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
               hero("The checklist", "Twelve questions to ask any AI vendor.",
                    "Before a Saudi institution signs for AI, it can put the same twelve questions to every vendor. Under each one is the answer that keeps the system sovereign, in the Kingdom.", cta=False),
               sec("The twelve questions", "Ask every vendor. <em>Compare the answers.</em>",
-                  "Print this page and send it with the request for proposal.", extra=f'<div class="faq checklist" data-after>{items}<p class="mono">Which national goal each question serves: <a href="/saudi-sovereign-ai-vision-2030/">Saudi sovereign AI and Vision 2030</a>.</p></div>', sid="questions"),
+                  "Print this page and send it with the request for proposal.", extra=f'<div class="faq checklist" data-after>{items}<p class="mono">Which national goal each question serves: <a href="/saudi-sovereign-ai-vision-2030/">Saudi sovereign AI and Vision 2030</a>. The sections every vendor proposal must state: <a href="/saudi-sovereign-ai-proposal-outline/">the technical proposal outline</a>.</p></div>', sid="questions"),
               sec("Why it matters", "Sovereign AI is <em>ownership you can check.</em>",
                   "A vendor that answers all twelve the same way leaves the institution holding the system. Saudi Stack is designed to answer every one of them that way.",
                   extra='<div class="cta" data-after><a class="btn dark" href="/contact/?start=' + urllib.parse.quote("Checklist review") + '">Request a deployment</a><a class="btn out" href="/what-the-institution-owns/">What the institution owns</a><a class="btn out" href="/saudi-sovereign-ai/">Saudi sovereign AI, in full</a></div>'
@@ -860,6 +860,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
               goal, cta])), head=howto)
     vision(cta, goal)
     layers(cta, goal)
+    outline(cta, goal)
     print("built home and 9 pages")
     ps = blog(cta)
     sitemap(ps)
@@ -958,7 +959,44 @@ def layers(cta, goal):
               table,
               sec("How to use it", "Measure every vendor <em>against every layer.</em>",
                   "Ask who holds each layer today, and who holds it when the contract ends. A deployment is sovereign when every answer is the institution, inside the Kingdom.", cls="tint",
-                  extra='<div class="cta" data-after><a class="btn dark" href="/saudi-sovereign-ai/">Saudi sovereign AI, in full</a><a class="btn out" href="/sovereign-ai-procurement-checklist-saudi-arabia/">The procurement checklist</a><a class="btn out" href="/saudi-sovereign-ai-vision-2030/">Vision 2030, goal by goal</a><a class="btn out" href="/contact/?start=' + urllib.parse.quote("Layer review") + '">Request a deployment</a></div>'),
+                  extra='<div class="cta" data-after><a class="btn dark" href="/saudi-sovereign-ai/">Saudi sovereign AI, in full</a><a class="btn out" href="/sovereign-ai-procurement-checklist-saudi-arabia/">The procurement checklist</a><a class="btn out" href="/saudi-sovereign-ai-vision-2030/">Vision 2030, goal by goal</a><a class="btn out" href="/saudi-sovereign-ai-proposal-outline/">The proposal outline</a><a class="btn out" href="/contact/?start=' + urllib.parse.quote("Layer review") + '">Request a deployment</a></div>'),
+              goal, cta])), head=art)
+
+
+OUTLINE = [  # move 18 (14 Dec 2026): what every vendor's technical proposal must state; (title, what the vendor states, checklist question, layer)
+    ("Scope: one operation", "The one operation the first deployment runs, the decision it drafts, the officer who approves it, and the measure of success agreed before work starts.", 7, "Agents"),
+    ("Where each layer runs in the Kingdom", "For compute, models, data, ontology, agents and memory: the site in the Kingdom where it runs, and whether it can run with no connection out.", 1, "Compute"),
+    ("Who holds the weights", "The open weight models proposed, where the weights are loaded, and how the institution swaps a model without losing the work above it.", 6, "Models"),
+    ("The data plan", "Where each record rests, where it is processed, and the written decision needed before anything leaves the institution.", 2, "Data"),
+    ("The ontology", "How the operation is written down as code, in whose repository it lives, and how the institution's engineers read and change it.", 4, "Ontology"),
+    ("The approval roles", "Each decision the AI drafts, the role that approves it, and the record kept of the role, the time and the reason.", 8, "Agents"),
+    ("Memory and learning", "What the system learns from runs and corrections, where that learning is kept, and that it improves only the institution's own system.", 9, "Memory"),
+    ("Handover at contract end", "What the institution holds on the last day: code, models, data, ontology and memory, with the system still running, and the engineers in the Kingdom who can run it.", 12, "Talent"),
+]
+OUTLINE_PDF = "/assets/saudi-sovereign-ai-proposal-outline.pdf"
+
+
+def outline(cta, goal):
+    """Move 18 (14 Dec 2026): the technical proposal outline a Saudi institution can require from any AI vendor."""
+    CK = "/sovereign-ai-procurement-checklist-saudi-arabia/#questions"
+    url = ORIGIN + "/saudi-sovereign-ai-proposal-outline/"
+    secs = "".join(f'<h3>Section {i}. {e(t)}</h3><p>{e(w)}</p><p class="mono">Answers <a href="{CK}">checklist question {q}</a> · Layer: <a href="/saudi-sovereign-ai-layers/">{e(l)}</a></p>'
+                   for i, (t, w, q, l) in enumerate(OUTLINE, 1))
+    art = ld({"@context": "https://schema.org", "@type": "HowTo", "name": "Saudi Sovereign AI: A Technical Proposal Outline", "inLanguage": "en",
+              "url": url, "dateModified": "2026-12-14", "description": "Eight sections every AI vendor's technical proposal must state for a Saudi institution.",
+              "author": {"@type": "Person", "name": "Muhammad Umar"}, "publisher": {"@type": "Organization", "name": "Saudi Stack", "url": ORIGIN},
+              "step": [{"@type": "HowToStep", "position": i, "name": t, "text": w} for i, (t, w, q, l) in enumerate(OUTLINE, 1)]})
+    write("/saudi-sovereign-ai-proposal-outline/", "Saudi Sovereign AI: A Technical Proposal Outline | Saudi Stack",
+          "The technical proposal outline a Saudi institution can require from any AI vendor: eight sections, each tied to a checklist question and a layer.",
+          ("", "\n\n".join([
+              hero("The proposal outline", "What every vendor's proposal must state.",
+                   "A Saudi institution can issue this outline with its request for proposal. Every vendor answers the same eight sections, so the answers can be compared side by side.", cta=False),
+              sec("The eight sections", "Issue it with the request. <em>Compare section by section.</em>",
+                  f'Each section names what the vendor must state, the checklist question it answers and the layer it tests. <a href="{OUTLINE_PDF}">Download the outline as a PDF</a> to attach to a request.',
+                  extra=f'<div class="faq checklist" data-after>{secs}</div>', sid="sections"),
+              sec("How to read the answers", "A sovereign proposal <em>names the institution every time.</em>",
+                  "When the answer to every section is the institution, inside the Kingdom, the proposal keeps the system sovereign. Saudi Stack is designed to answer every section that way.", cls="tint",
+                  extra=f'<div class="cta" data-after><a class="btn dark" href="{OUTLINE_PDF}">Download the PDF</a><a class="btn out" href="/sovereign-ai-procurement-checklist-saudi-arabia/">The procurement checklist</a><a class="btn out" href="/saudi-sovereign-ai-layers/">The layers, one by one</a><a class="btn out" href="/contact/?start=' + urllib.parse.quote("Proposal outline review") + '">Request a deployment</a></div>'),
               goal, cta])), head=art)
 
 
