@@ -695,7 +695,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
               sec("The direction", "The Kingdom has set the direction. <em>Saudi Stack is built in line with it.</em>",
                   f'<a href="{V2030}">Saudi Vision 2030</a> commits the Kingdom to invest in and lead the digital economy. '
                   f'The <a href="{NSDAI}">National Strategy for Data and AI</a>, developed by SDAIA, sets the 2030 ambition to compete internationally as a leading economy utilizing and exporting data and AI.', cls="tint",
-                  extra='<div class="cta" data-after><a class="btn out" href="/saudi-sovereign-ai-vision-2030/">Saudi sovereign AI and Vision 2030, goal by goal</a><a class="btn out" href="/saudi-sovereign-ai-layers/">The layers of Saudi sovereign AI</a><a class="btn out" href="/saudi-sovereign-ai-proposal-outline/">The technical proposal outline</a></div>'),
+                  extra='<div class="cta" data-after><a class="btn out" href="/saudi-sovereign-ai-vision-2030/">Saudi sovereign AI and Vision 2030, goal by goal</a><a class="btn out" href="/saudi-sovereign-ai-layers/">The layers of Saudi sovereign AI</a><a class="btn out" href="/saudi-sovereign-ai-proposal-outline/">The technical proposal outline</a><a class="btn out" href="/saudi-sovereign-ai-readiness/">Score your own AI: the readiness assessment</a></div>'),
               sec("Models and compute", "Open weight models, hosted in the Kingdom. <em>On hardware the Kingdom owns.</em>",
                   "The institution holds the weights, runs them on its own servers and can inspect them. "
                   "It depends on no rented endpoint that can be switched off, repriced or changed. Where the work requires it, the whole stack can run air gapped."),
@@ -852,7 +852,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
               hero("The checklist", "Twelve questions to ask any AI vendor.",
                    "Before a Saudi institution signs for AI, it can put the same twelve questions to every vendor. Under each one is the answer that keeps the system sovereign, in the Kingdom.", cta=False),
               sec("The twelve questions", "Ask every vendor. <em>Compare the answers.</em>",
-                  "Print this page and send it with the request for proposal.", extra=f'<div class="faq checklist" data-after>{items}<p class="mono">Which national goal each question serves: <a href="/saudi-sovereign-ai-vision-2030/">Saudi sovereign AI and Vision 2030</a>. The sections every vendor proposal must state: <a href="/saudi-sovereign-ai-proposal-outline/">the technical proposal outline</a>.</p></div>', sid="questions"),
+                  "Print this page and send it with the request for proposal.", extra=f'<div class="faq checklist" data-after>{items}<p class="mono">Which national goal each question serves: <a href="/saudi-sovereign-ai-vision-2030/">Saudi sovereign AI and Vision 2030</a>. The sections every vendor proposal must state: <a href="/saudi-sovereign-ai-proposal-outline/">the technical proposal outline</a>. Score your own system against these questions: <a href="/saudi-sovereign-ai-readiness/">the readiness assessment</a>.</p></div>', sid="questions"),
               sec("Why it matters", "Sovereign AI is <em>ownership you can check.</em>",
                   "A vendor that answers all twelve the same way leaves the institution holding the system. Saudi Stack is designed to answer every one of them that way.",
                   extra='<div class="cta" data-after><a class="btn dark" href="/contact/?start=' + urllib.parse.quote("Checklist review") + '">Request a deployment</a><a class="btn out" href="/what-the-institution-owns/">What the institution owns</a><a class="btn out" href="/saudi-sovereign-ai/">Saudi sovereign AI, in full</a></div>'
@@ -860,6 +860,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
               goal, cta])), head=howto)
     vision(cta, goal)
     layers(cta, goal)
+    readiness(CHECK, cta, goal)
     outline(cta, goal)
     print("built home and 9 pages")
     ps = blog(cta)
@@ -912,6 +913,58 @@ def vision(cta, goal):
                   "When an institution holds the weights, the data, the code and the memory inside the Kingdom, the capability it builds counts toward the national goal. "
                   "The checklist turns each goal into a question for the vendor.", cls="tint",
                   extra='<div class="cta" data-after><a class="btn dark" href="/saudi-sovereign-ai/">Saudi sovereign AI, in full</a><a class="btn out" href="/sovereign-ai-procurement-checklist-saudi-arabia/">The procurement checklist</a><a class="btn out" href="/saudi-sovereign-ai-layers/">The layers, one by one</a><a class="btn out" href="/contact/">Request a deployment</a></div>'),
+              goal, cta])), head=art)
+
+
+READY_LAYER = ["Compute", "Data", "Ontology", "Ontology", "Ontology", "Models", "Agents", "Agents", "Memory", "Compute", "Talent", "Memory"]  # move 21: checklist question n tests this layer
+READY_CHOICES = [("us", "Held by us, in the Kingdom", 2), ("vendor", "Held by a vendor, in the Kingdom", 1), ("abroad", "Held or run abroad", 0), ("unknown", "Not known", 0)]
+
+
+def readiness(check, cta, goal):
+    """Move 21 (15 Dec 2026): a self assessment against the twelve checklist questions, scored by layer, run in the browser."""
+    url = ORIGIN + "/saudi-sovereign-ai-readiness/"
+    qs = "".join(
+        f'<fieldset class="rq" data-after><legend><b>{i}. {e(q)}</b> <span class="mono">Layer: {e(READY_LAYER[i - 1])}</span></legend>'
+        + "".join(f'<label><input type="radio" name="q{i}" value="{v}"> {e(t)}</label>' for v, t, _ in READY_CHOICES)
+        + f'<p class="mono">The sovereign answer: {e(a)}</p></fieldset>'
+        for i, (q, a) in enumerate(check, 1))
+    form = ('<div class="readiness"><form id="rd-form" onsubmit="return false">' + qs +
+            '<div class="cta"><button class="btn dark" type="button" id="rd-go">Score my system</button></div></form>'
+            '<div id="rd-out" aria-live="polite"></div>'
+            '<div class="cta" id="rd-act" hidden><a class="btn dark" id="rd-req" href="/contact/">Request a deployment</a><button class="btn out" type="button" onclick="window.print()">Print the result</button></div>'
+            '<p class="mono">Nothing you choose here is sent anywhere. The score is worked out in your browser, and only a request you send reaches us.</p></div>')
+    noscript = ('<noscript><p>This assessment needs JavaScript. The same twelve questions are on the '
+                '<a href="/sovereign-ai-procurement-checklist-saudi-arabia/">sovereign AI procurement checklist</a>, and each layer is on '
+                '<a href="/saudi-sovereign-ai-layers/">the layers page</a>.</p></noscript>')
+    js = ("<script>(function(){var L=" + json.dumps(READY_LAYER) + ",P={us:2,vendor:1,abroad:0,unknown:0},"
+          "N={us:'held by you in the Kingdom',vendor:'held by a vendor in the Kingdom',abroad:'held or run abroad',unknown:'not known'};"
+          "function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}"
+          "document.getElementById('rd-go').addEventListener('click',function(){var f=document.getElementById('rd-form'),by={},tot=0,miss=0;"
+          "L.forEach(function(l,i){var c=f.querySelector('input[name=q'+(i+1)+']:checked');var v=c?c.value:'unknown';if(!c)miss++;tot+=P[v];"
+          "(by[l]=by[l]||[]).push({q:i+1,v:v})});"
+          "var fail=[],h='<h3>Your score: '+Math.round(tot/(L.length*2)*100)+' of 100</h3>';"
+          "h+=miss?'<p class=\"mono\">'+miss+' unanswered, counted as not known.</p>':'';h+='<div class=\"reg\"><table><thead><tr><th>Layer</th><th>Result</th><th>Why</th></tr></thead><tbody>';"
+          "Object.keys(by).forEach(function(l){var bad=by[l].filter(function(x){return x.v!=='us'});if(bad.length)fail.push(l);"
+          "h+='<tr><td><b>'+esc(l)+'</b></td><td>'+(bad.length?'Not yet sovereign':'Sovereign')+'</td><td>'+(bad.length?bad.map(function(x){return 'Question '+x.q+': '+N[x.v]}).join('; '):'Every answer: held by you in the Kingdom')+'</td></tr>'});"
+          "h+='</tbody></table></div><p class=\"mono\">Each layer, explained: <a href=\"/saudi-sovereign-ai-layers/\">the layers of Saudi sovereign AI</a>.</p>';"
+          "document.getElementById('rd-out').innerHTML=h;var a=document.getElementById('rd-act');a.hidden=false;"
+          "document.getElementById('rd-req').href='/contact/?start='+encodeURIComponent('Readiness: '+(fail.length?fail.join(', '):'all layers sovereign'));"
+          "try{if(window.gtag)gtag('event','readiness_scored',{score:Math.round(tot/(L.length*2)*100),failing:fail.length})}catch(x){}"
+          "document.getElementById('rd-out').scrollIntoView({behavior:'smooth'})});})();</script>")
+    art = ld({"@context": "https://schema.org", "@type": "WebApplication", "name": "Saudi Sovereign AI Readiness: A Self Assessment", "inLanguage": "en",
+              "url": url, "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "dateModified": "2026-12-15",
+              "offers": {"@type": "Offer", "price": "0", "priceCurrency": "SAR"},
+              "author": {"@type": "Person", "name": "Muhammad Umar"}, "publisher": {"@type": "Organization", "name": "Saudi Stack", "url": ORIGIN}})
+    write("/saudi-sovereign-ai-readiness/", "Saudi Sovereign AI Readiness: A Self Assessment | Saudi Stack",
+          "Score your AI against the twelve Saudi sovereign AI questions, layer by layer: who holds each layer today, and which layers are not yet sovereign.",
+          ("", "\n\n".join([
+              hero("The readiness assessment", "How sovereign is your AI today?",
+                   "Answer twelve questions about the AI your institution runs or is about to buy. The page scores each of the seven layers and shows which ones are not yet held inside the Kingdom.", cta=False),
+              sec("The twelve questions", "Who holds it <em>today?</em>",
+                  "For each question, choose who holds that part of your system now. Answer for one system at a time.", extra=form + noscript + js),
+              sec("Next", "Take the result <em>into the room.</em>",
+                  "Print the result for procurement and security, or send the failing layers with a request. The outline says what every vendor proposal must state.", cls="tint",
+                  extra='<div class="cta" data-after><a class="btn dark" href="/saudi-sovereign-ai/">Saudi sovereign AI, in full</a><a class="btn out" href="/sovereign-ai-procurement-checklist-saudi-arabia/">The procurement checklist</a><a class="btn out" href="/saudi-sovereign-ai-proposal-outline/">The proposal outline</a></div>'),
               goal, cta])), head=art)
 
 
@@ -996,7 +1049,7 @@ def outline(cta, goal):
                   extra=f'<div class="faq checklist" data-after>{secs}</div>', sid="sections"),
               sec("How to read the answers", "A sovereign proposal <em>names the institution every time.</em>",
                   "When the answer to every section is the institution, inside the Kingdom, the proposal keeps the system sovereign. Saudi Stack is designed to answer every section that way.", cls="tint",
-                  extra=f'<div class="cta" data-after><a class="btn dark" href="{OUTLINE_PDF}">Download the PDF</a><a class="btn out" href="/sovereign-ai-procurement-checklist-saudi-arabia/">The procurement checklist</a><a class="btn out" href="/saudi-sovereign-ai-layers/">The layers, one by one</a><a class="btn out" href="/contact/?start=' + urllib.parse.quote("Proposal outline review") + '">Request a deployment</a></div>'),
+                  extra=f'<div class="cta" data-after><a class="btn dark" href="{OUTLINE_PDF}">Download the PDF</a><a class="btn out" href="/sovereign-ai-procurement-checklist-saudi-arabia/">The procurement checklist</a><a class="btn out" href="/saudi-sovereign-ai-layers/">The layers, one by one</a><a class="btn out" href="/saudi-sovereign-ai-readiness/">The readiness assessment</a><a class="btn out" href="/contact/?start=' + urllib.parse.quote("Proposal outline review") + '">Request a deployment</a></div>'),
               goal, cta])), head=art)
 
 
