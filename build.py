@@ -660,6 +660,7 @@ def site():
 </form>
 <script>
 (function(){var f=document.getElementById('trial-form');if(!f)return;var t0=Date.now(),s=f.querySelector('.status'),b=f.querySelector('button');
+try{var st=new URLSearchParams(location.search).get('start');if(st&&!f.message.value)f.message.value='I would like to start with: '+st.slice(0,200)}catch(x){}
 var from='';try{var r=document.referrer?new URL(document.referrer):null;if(r&&r.hostname.indexOf('saudistack.ai')>-1)from=r.pathname}catch(x){}
 f.addEventListener('submit',function(e){e.preventDefault();
 var d={name:f.fullname.value,email:f.email.value,company:f.org.value,role:f.role.value,message:'[Saudi Stack] '+f.message.value+(from?' (from page '+from+')':''),website:f.website.value,elapsed:Date.now()-t0,page:location.origin+location.pathname+(from?' from '+from:'')};
