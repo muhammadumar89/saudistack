@@ -935,7 +935,7 @@ Answers checklist question 12 · Layer: Talent §02 How to read the answers
 
 ## A sovereign proposal names the institution every time. 
 
-When the answer to every section is the institution, inside the Kingdom, the proposal keeps the system sovereign. Saudi Stack is designed to answer every section that way. Download the PDF The procurement checklist The layers, one by one The readiness assessment Request a deployment §03 The goal 
+When the answer to every section is the institution, inside the Kingdom, the proposal keeps the system sovereign. Saudi Stack is designed to answer every section that way. Download the PDF The procurement checklist The layers, one by one The readiness assessment Compare vendor proposals Request a deployment §03 The goal 
 
 ## Help Saudi Sovereign AI win, in the Kingdom and around the world. 
 
@@ -991,7 +991,39 @@ This assessment needs JavaScript. The same twelve questions are on the sovereign
 
 ## Take the result into the room. 
 
-Print the result for procurement and security, or send the failing layers with a request. The outline says what every vendor proposal must state. Saudi sovereign AI, in full The procurement checklist The proposal outline §03 The goal 
+Print the result for procurement and security, or send the failing layers with a request. The outline says what every vendor proposal must state. Saudi sovereign AI, in full The procurement checklist The proposal outline Compare vendor proposals §03 The goal 
+
+## Help Saudi Sovereign AI win, in the Kingdom and around the world. 
+
+One institution at a time, one problem at a time. Saudi Stack is built so the work runs on what the institution holds. 
+
+Start here 
+
+## Bring one operation and one team. Ship your first ontology. 
+
+Start with a guided trial on your own data, inside your own walls, in the Kingdom. Request a trial See Aineko work
+
+---
+
+Source: https://saudistack.ai/saudi-sovereign-ai-vendor-comparison/
+
+The vendor comparison 
+
+# Three proposals. One sheet for the committee. 
+
+An evaluation committee compares several proposals before it decides. Answer the twelve questions for each proposal and see, layer by layer, who holds what and which layers no proposal keeps in the Kingdom. §01 The twelve questions 
+
+## Every vendor, against the same layers. 
+
+For each proposal, choose what it states for each question. A question the proposal leaves out stays Not stated. Question 1. Where do the model weights run? Layer: Compute Not stated in the proposal Held or run abroad The vendor holds it, in the Kingdom The institution holds it, in the Kingdom Not stated in the proposal Held or run abroad The vendor holds it, in the Kingdom The institution holds it, in the Kingdom Not stated in the proposal Held or run abroad The vendor holds it, in the Kingdom The institution holds it, in the Kingdom 2. Where does the data rest, and where does it travel? Layer: Data Not stated in the proposal Held or run abroad The vendor holds it, in the Kingdom The institution holds it, in the Kingdom Not stated in the proposal Held or run abroad The vendor holds it, in the Kingdom The institution holds it, in the Kingdom Not stated in the proposal Held or run abroad The vendor holds it, in the Kingdom The institution holds it, in the Kingdom 3. Who holds the source code? Layer: Ontology Not stated in the proposal Held or run abroad The vendor holds it, in the Kingdom The institution holds it, in the Kingdom Not stated in the proposal Held or run abroad The vendor holds it, in the Kingdom The institution holds it, in the Kingdom Not stated in the proposal Held or run abroad The vendor holds it, in the Kingdom The institution holds it, in the Kingdom 4. Who holds the ontology? Layer: Ontology Not stated in the proposal Held or run abroad The vendor holds it, in the Kingdom The institution holds it, in the Kingdom Not stated in the proposal Held or run abroad The vendor holds it, in the Kingdom The institution holds it, in the Kingdom Not stated in the proposal Held or run abroad The vendor holds it, in the Kingdom The institution holds it, in the Kingdom 5. Who owns the intellectual property built in the work? Layer: Ontology Not stated in the proposal Held or run abroad The vendor holds it, in the Kingdom The institution holds it, in the Kingdom Not stated in the proposal Held or run abroad The vendor holds it, in the Kingdom The institution holds it, in the Kingdom Not stated in the proposal Held or run abroad The vendor holds it, in the Kingdom The institution holds it, in the Kingdom 6. Can the model be swapped? Layer: Models Not stated in the proposal Held or run abroad The vendor holds it, in the Kingdom The institution holds it, in the Kingdom Not stated in the proposal Held or run abroad The vendor holds it, in the Kingdom The institution holds it, in the Kingdom Not stated in the proposal Held or run abroad The vendor holds it, in the Kingdom The institution holds it, in the Kingdom 7. Who approves each decision the AI drafts? Layer: Agents Not stated in the proposal Held or run abroad The vendor holds it, in the Kingdom The institution holds it, in the Kingdom Not stated in the proposal Held or run abroad The vendor holds it, in the Kingdom The institution holds it, in the Kingdom Not stated in the proposal Held or run abroad The vendor holds it, in the Kingdom The institution holds it, in the Kingdom 8. Is every action on the record? Layer: Agents Not stated in the proposal Held or run abroad The vendor holds it, in the Kingdom The institution holds it, in the Kingdom Not stated in the proposal Held or run abroad The vendor holds it, in the Kingdom The institution holds it, in the Kingdom Not stated in the proposal Held or run abroad The vendor holds it, in the Kingdom The institution holds it, in the Kingdom 9. What does the system learn, and who keeps it? Layer: Memory Not stated in the proposal Held or run abroad The vendor holds it, in the Kingdom The institution holds it, in the Kingdom Not stated in the proposal Held or run abroad The vendor holds it, in the Kingdom The institution holds it, in the Kingdom Not stated in the proposal Held or run abroad The vendor holds it, in the Kingdom The institution holds it, in the Kingdom 10. Can it run with no connection out? Layer: Compute Not stated in the proposal Held or run abroad The vendor holds it, in the Kingdom The institution holds it, in the Kingdom Not stated in the proposal Held or run abroad The vendor holds it, in the Kingdom The institution holds it, in the Kingdom Not stated in the proposal Held or run abroad The vendor holds it, in the Kingdom The institution holds it, in the Kingdom 11. Who builds and runs it? Layer: Talent Not stated in the proposal Held or run abroad The vendor holds it, in the Kingdom The institution holds it, in the Kingdom Not stated in the proposal Held or run abroad The vendor holds it, in the Kingdom The institution holds it, in the Kingdom Not stated in the proposal Held or run abroad The vendor holds it, in the Kingdom The institution holds it, in the Kingdom 12. What happens when the contract ends? Layer: Memory Not stated in the proposal Held or run abroad The vendor holds it, in the Kingdom The institution holds it, in the Kingdom Not stated in the proposal Held or run abroad The vendor holds it, in the Kingdom The institution holds it, in the Kingdom Not stated in the proposal Held or run abroad The vendor holds it, in the Kingdom The institution holds it, in the Kingdom Request a deployment 
+
+Label each proposal however your committee does. Nothing you enter is sent anywhere; the sheet is worked out in your browser. 
+
+The comparison needs JavaScript. The same twelve questions are on the sovereign AI procurement checklist ; ask each vendor every one. §02 Next 
+
+## Take the sheet into the room. 
+
+Print the sheet for the committee. Send the outline to every vendor so the next round of proposals answers each question in writing. Saudi sovereign AI, in full The proposal outline The readiness assessment §03 The goal 
 
 ## Help Saudi Sovereign AI win, in the Kingdom and around the world. 
 
@@ -1045,7 +1077,7 @@ Saudi Stack is built for institutions that choose to hold every part: the model,
 
 ## The Kingdom has set the direction. Saudi Stack is built in line with it. 
 
-Saudi Vision 2030 commits the Kingdom to invest in and lead the digital economy. The National Strategy for Data and AI , developed by SDAIA, sets the 2030 ambition to compete internationally as a leading economy utilizing and exporting data and AI. Saudi sovereign AI and Vision 2030, goal by goal The layers of Saudi sovereign AI The technical proposal outline Score your own AI: the readiness assessment §03 Models and compute 
+Saudi Vision 2030 commits the Kingdom to invest in and lead the digital economy. The National Strategy for Data and AI , developed by SDAIA, sets the 2030 ambition to compete internationally as a leading economy utilizing and exporting data and AI. Saudi sovereign AI and Vision 2030, goal by goal The layers of Saudi sovereign AI The technical proposal outline Score your own AI: the readiness assessment Compare vendor proposals §03 Models and compute 
 
 ## Open weight models, hosted in the Kingdom. On hardware the Kingdom owns. 
 

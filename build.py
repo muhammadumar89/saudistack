@@ -696,7 +696,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
               sec("The direction", "The Kingdom has set the direction. <em>Saudi Stack is built in line with it.</em>",
                   f'<a href="{V2030}">Saudi Vision 2030</a> commits the Kingdom to invest in and lead the digital economy. '
                   f'The <a href="{NSDAI}">National Strategy for Data and AI</a>, developed by SDAIA, sets the 2030 ambition to compete internationally as a leading economy utilizing and exporting data and AI.', cls="tint",
-                  extra='<div class="cta" data-after><a class="btn out" href="/saudi-sovereign-ai-vision-2030/">Saudi sovereign AI and Vision 2030, goal by goal</a><a class="btn out" href="/saudi-sovereign-ai-layers/">The layers of Saudi sovereign AI</a><a class="btn out" href="/saudi-sovereign-ai-proposal-outline/">The technical proposal outline</a><a class="btn out" href="/saudi-sovereign-ai-readiness/">Score your own AI: the readiness assessment</a></div>'),
+                  extra='<div class="cta" data-after><a class="btn out" href="/saudi-sovereign-ai-vision-2030/">Saudi sovereign AI and Vision 2030, goal by goal</a><a class="btn out" href="/saudi-sovereign-ai-layers/">The layers of Saudi sovereign AI</a><a class="btn out" href="/saudi-sovereign-ai-proposal-outline/">The technical proposal outline</a><a class="btn out" href="/saudi-sovereign-ai-readiness/">Score your own AI: the readiness assessment</a><a class="btn out" href="/saudi-sovereign-ai-vendor-comparison/">Compare vendor proposals</a></div>'),
               sec("Models and compute", "Open weight models, hosted in the Kingdom. <em>On hardware the Kingdom owns.</em>",
                   "The institution holds the weights, runs them on its own servers and can inspect them. "
                   "It depends on no rented endpoint that can be switched off, repriced or changed. Where the work requires it, the whole stack can run air gapped."),
@@ -863,6 +863,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
     layers(cta, goal)
     readiness(CHECK, cta, goal)
     outline(cta, goal)
+    comparison(CHECK, cta, goal)
     print("built home and 9 pages")
     ps = blog(cta)
     sitemap(ps)
@@ -965,8 +966,62 @@ def readiness(check, cta, goal):
                   "For each question, choose who holds that part of your system now. Answer for one system at a time.", extra=form + noscript + js),
               sec("Next", "Take the result <em>into the room.</em>",
                   "Print the result for procurement and security, or send the failing layers with a request. The outline says what every vendor proposal must state.", cls="tint",
-                  extra='<div class="cta" data-after><a class="btn dark" href="/saudi-sovereign-ai/">Saudi sovereign AI, in full</a><a class="btn out" href="/sovereign-ai-procurement-checklist-saudi-arabia/">The procurement checklist</a><a class="btn out" href="/saudi-sovereign-ai-proposal-outline/">The proposal outline</a></div>'),
+                  extra='<div class="cta" data-after><a class="btn dark" href="/saudi-sovereign-ai/">Saudi sovereign AI, in full</a><a class="btn out" href="/sovereign-ai-procurement-checklist-saudi-arabia/">The procurement checklist</a><a class="btn out" href="/saudi-sovereign-ai-proposal-outline/">The proposal outline</a><a class="btn out" href="/saudi-sovereign-ai-vendor-comparison/">Compare vendor proposals</a></div>'),
               goal, cta])), head=art)
+
+
+CMP_CHOICES = [("us", "The institution holds it, in the Kingdom"), ("vendor", "The vendor holds it, in the Kingdom"), ("abroad", "Held or run abroad"), ("unknown", "Not stated in the proposal")]
+
+
+def comparison(check, cta, goal):
+    """Move 24 (16 Dec 2026): up to three vendor proposals side by side against the twelve checklist questions, layer by layer, run in the browser."""
+    url = ORIGIN + "/saudi-sovereign-ai-vendor-comparison/"
+    opts = "".join(f'<option value="{v}">{e(t)}</option>' for v, t in CMP_CHOICES[::-1])
+    head_row = '<tr><th>Question</th>' + "".join(f'<th><input class="vn" id="vn{j}" value="Vendor {c}" aria-label="Name for proposal {c}" maxlength="24"></th>' for j, c in enumerate("ABC")) + '</tr>'
+    rows = "".join(
+        f'<tr><td><b>{i}. {e(q)}</b><br><span class="mono">Layer: {e(READY_LAYER[i - 1])}</span></td>'
+        + "".join(f'<td><select id="c{i}_{j}" aria-label="Question {i}, proposal {c}">{opts}</select></td>' for j, c in enumerate("ABC")) + '</tr>'
+        for i, (q, a) in enumerate(check, 1))
+    form = ('<section class="wide"><div class="reg cmp" data-after><table><thead>' + head_row + '</thead><tbody>' + rows + '</tbody></table>'
+            '<div class="cta"><button class="btn dark" type="button" id="cmp-go">Compare the proposals</button></div>'
+            '<div id="cmp-out" aria-live="polite"></div>'
+            '<div class="cta" id="cmp-act" hidden><button class="btn dark" type="button" id="cmp-print">Print the committee sheet</button><a class="btn out" id="cmp-req" href="/contact/">Request a deployment</a></div>'
+            '<p class="mono">Label each proposal however your committee does. Nothing you enter is sent anywhere; the sheet is worked out in your browser.</p></div></section>')
+    noscript = ('<noscript><p>The comparison needs JavaScript. The same twelve questions are on the '
+                '<a href="/sovereign-ai-procurement-checklist-saudi-arabia/">sovereign AI procurement checklist</a>; ask each vendor every one.</p></noscript>')
+    js = ("<script>(function(){var L=" + json.dumps(READY_LAYER) + ",IN={us:1,vendor:1},N={us:'The institution, in the Kingdom',vendor:'The vendor, in the Kingdom',abroad:'Abroad',unknown:'Not stated'};"
+          "function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}"
+          "function name(j){return (document.getElementById('vn'+j).value||('Vendor '+'ABC'[j])).trim()}"
+          "document.getElementById('cmp-go').addEventListener('click',function(){var layers=[];L.forEach(function(l){if(layers.indexOf(l)<0)layers.push(l)});"
+          "var cell={},nobody=[];layers.forEach(function(l){cell[l]=[0,1,2].map(function(j){var vs=[];L.forEach(function(x,i){if(x===l)vs.push(document.getElementById('c'+(i+1)+'_'+j).value)});"
+          "var worst=vs.indexOf('abroad')>=0?'abroad':vs.indexOf('unknown')>=0?'unknown':vs.indexOf('vendor')>=0?'vendor':'us';return worst});"
+          "if(cell[l].every(function(v){return !IN[v]}))nobody.push(l)});"
+          "var h='<h3>The committee sheet</h3><div class=\"reg\"><table><thead><tr><th>Layer</th>'+[0,1,2].map(function(j){return '<th>'+esc(name(j))+'</th>'}).join('')+'</tr></thead><tbody>';"
+          "layers.forEach(function(l){h+='<tr><td><b>'+esc(l)+'</b></td>'+cell[l].map(function(v){return '<td>'+N[v]+'</td>'}).join('')+'</tr>'});"
+          "h+='</tbody></table></div>';"
+          "h+=nobody.length?'<p><b>No proposal keeps these layers in the Kingdom:</b> '+esc(nobody.join(', '))+'. Ask every vendor to restate them before the committee decides.</p>':'<p><b>Every layer is kept in the Kingdom by at least one proposal.</b> The sheet shows which.</p>';"
+          "h+='<p class=\"mono\">A layer reads by its weakest answer. Each layer, explained: <a href=\"/saudi-sovereign-ai-layers/\">the layers of Saudi sovereign AI</a>.</p>';"
+          "document.getElementById('cmp-out').innerHTML=h;document.getElementById('cmp-act').hidden=false;"
+          "document.getElementById('cmp-req').href='/contact/?start='+encodeURIComponent('Vendor comparison: '+(nobody.length?'no proposal keeps '+nobody.join(', ')+' in the Kingdom':'every layer kept by at least one proposal'));"
+          "document.getElementById('cmp-out').scrollIntoView({behavior:'smooth'})});"
+          "document.getElementById('cmp-print').addEventListener('click',function(){try{if(window.gtag)gtag('event','comparison_printed',{})}catch(x){}window.print()});})();</script>")
+    style = "<style>@media print{@page{size:A4 landscape}.cmp select{appearance:none;border:0}.cmp input.vn{border:0}}.cmp select,.cmp input.vn{max-width:100%;font:inherit}</style>"
+    art = ld({"@context": "https://schema.org", "@type": "WebApplication", "name": "Compare Sovereign AI Vendor Proposals in Saudi Arabia", "inLanguage": "en",
+              "url": url, "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "dateModified": "2026-12-16",
+              "offers": {"@type": "Offer", "price": "0", "priceCurrency": "SAR"},
+              "author": {"@type": "Person", "name": "Muhammad Umar"}, "publisher": {"@type": "Organization", "name": "Saudi Stack", "url": ORIGIN}})
+    write("/saudi-sovereign-ai-vendor-comparison/", "Compare Sovereign AI Vendor Proposals in Saudi Arabia | Saudi Stack",
+          "Put up to three AI vendor proposals side by side against the twelve Saudi sovereign AI questions and print one sheet for the evaluation committee.",
+          ("", "\n\n".join([
+              hero("The vendor comparison", "Three proposals. One sheet for the committee.",
+                   "An evaluation committee compares several proposals before it decides. Answer the twelve questions for each proposal and see, layer by layer, who holds what and which layers no proposal keeps in the Kingdom.", cta=False),
+              sec("The twelve questions", "Every vendor, <em>against the same layers.</em>",
+                  "For each proposal, choose what it states for each question. A question the proposal leaves out stays Not stated."),
+              form + noscript + js,
+              sec("Next", "Take the sheet <em>into the room.</em>",
+                  "Print the sheet for the committee. Send the outline to every vendor so the next round of proposals answers each question in writing.", cls="tint",
+                  extra='<div class="cta" data-after><a class="btn dark" href="/saudi-sovereign-ai/">Saudi sovereign AI, in full</a><a class="btn out" href="/saudi-sovereign-ai-proposal-outline/">The proposal outline</a><a class="btn out" href="/saudi-sovereign-ai-readiness/">The readiness assessment</a></div>'),
+              goal, cta])), head=art + style)
 
 
 LAYERS = [  # move 15 (13 Dec 2026): a Saudi sovereign AI deployment, layer by layer; kinds of holder only, no named company
@@ -1050,7 +1105,7 @@ def outline(cta, goal):
                   extra=f'<div class="faq checklist" data-after>{secs}</div>', sid="sections"),
               sec("How to read the answers", "A sovereign proposal <em>names the institution every time.</em>",
                   "When the answer to every section is the institution, inside the Kingdom, the proposal keeps the system sovereign. Saudi Stack is designed to answer every section that way.", cls="tint",
-                  extra=f'<div class="cta" data-after><a class="btn dark" href="{OUTLINE_PDF}">Download the PDF</a><a class="btn out" href="/sovereign-ai-procurement-checklist-saudi-arabia/">The procurement checklist</a><a class="btn out" href="/saudi-sovereign-ai-layers/">The layers, one by one</a><a class="btn out" href="/saudi-sovereign-ai-readiness/">The readiness assessment</a><a class="btn out" href="/contact/?start=' + urllib.parse.quote("Proposal outline review") + '">Request a deployment</a></div>'),
+                  extra=f'<div class="cta" data-after><a class="btn dark" href="{OUTLINE_PDF}">Download the PDF</a><a class="btn out" href="/sovereign-ai-procurement-checklist-saudi-arabia/">The procurement checklist</a><a class="btn out" href="/saudi-sovereign-ai-layers/">The layers, one by one</a><a class="btn out" href="/saudi-sovereign-ai-readiness/">The readiness assessment</a><a class="btn out" href="/saudi-sovereign-ai-vendor-comparison/">Compare vendor proposals</a><a class="btn out" href="/contact/?start=' + urllib.parse.quote("Proposal outline review") + '">Request a deployment</a></div>'),
               goal, cta])), head=art)
 
 
