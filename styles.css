@@ -597,3 +597,5 @@ section.film.hero::before,section.film.pagehero::before,section.film.indhero::be
 /* national palette on the new home: Saudi green, gold, white */
 section.film.hero::before{content:"";position:absolute;inset:0;z-index:1;background:#006C35;mix-blend-mode:multiply;opacity:.5;pointer-events:none}
 .pt{border-top:2px solid #D9B95C}.pt .mono{color:#D9B95C;opacity:1}.pt:hover{border-color:#D9B95C}.ptiles .pt-h a{color:#D9B95C;opacity:1}.ptiles{background:#06110C}.pt{background-color:#0A1D14}
+/* 17 Dec 2026: standalone register tables have no typed heading to trigger their reveal, so show them */
+section.wide>.reg[data-after],section.wide>[data-after]{opacity:1!important;transform:none!important}
