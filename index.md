@@ -6,33 +6,23 @@ Saudi Stack
 
 AI the Kingdom owns. Open weight models hosted in the Kingdom, ready to work inside its institutions. 
 
-Hosted in the Kingdom. Owned by the institution. Request a trial See what we deploy Scroll to explore ↓ 
-
-## The platform Every model we deploy → 
+Hosted in the Kingdom. Owned by the institution. Request a trial See what we deploy Scroll to explore ↓ Deploy Amazon Ergo Sovereignty Industries 
 
 Deploy 
 
-### Open weight models, deployed inside your walls Open → 
+### Open weight models, deployed inside the Kingdom 
 
 Frontier model 
 
-### Amazon Ergo, on hardware you hold Open → 
-
-Local AI 
-
-### A 27B model in 5.93 GB, on one machine Open → 
+### Amazon Ergo, on hardware the institution holds 
 
 Sovereignty 
 
-### Saudi sovereign AI, layer by layer Open → 
-
-Hyper Ontology 
-
-### The institution, written down as code Open → 
+### Saudi sovereign AI, layer by layer 
 
 Industries 
 
-### Reference designs for industry in the Kingdom Open → 
+### Reference designs for industry in the Kingdom 
 
 Sovereignty · What it means for the Kingdom 
 
