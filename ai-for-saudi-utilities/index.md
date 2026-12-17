@@ -26,7 +26,7 @@ Agents rank the risk, draft the work order and assemble the evidence. Every acti
 
 ## Everything built is held by the operator, in the Kingdom. 
 
-The code, the data, the models and the memory stay with the utility, hosted in the Kingdom and air gapped where the work needs it. Read what the institution owns Edge devices for utility inspection CodeNinja Atoms in Saudi Arabia §05 Start 
+The code, the data, the models and the memory stay with the utility, hosted in the Kingdom and air gapped where the work needs it. Read what the institution owns Edge devices for utility inspection Reference designs for Saudi Arabia §05 Start 
 
 ## Start with one operation. 
 

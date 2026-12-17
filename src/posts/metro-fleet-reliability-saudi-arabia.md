@@ -73,7 +73,7 @@ The terms an institution should expect are set out in [what a Saudi institution 
 
 ## The reference design
 
-The open design for this problem is [Passenger Rail Fleet for Saudi Arabia](https://codeatoms.ai/passenger-rail-fleet-saudi-arabia/), published by CodeNinja Atoms.
+The open design for this problem is [Passenger Rail Fleet for Saudi Arabia](https://codeatoms.ai/passenger-rail-fleet-saudi-arabia/).
 It was drawn for national passenger rail; the same fleet ontology, condition reading and named approvals serve a city metro.
 
 The object model it draws on is the [Saudi Stack ontology for Rail and Aviation](/ontology/rail-and-aviation/).

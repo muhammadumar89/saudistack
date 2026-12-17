@@ -8,11 +8,11 @@ Saudi Stack is built so that industry and public institutions in the Kingdom can
 
 ## What is Saudi Stack? 
 
-Saudi Stack is a sovereign AI platform for the Kingdom of Saudi Arabia, built by CodeNinja Atoms. It is built to put open weight models hosted in the Kingdom to work inside Saudi industry and public institutions. It gives each institution its own ontology, built by the coding agent Aineko, and AI agents that run on that ontology inside the institution's own walls. Our goal is to help Saudi Sovereign AI win, in the Kingdom and around the world. 
+Saudi Stack is a sovereign AI platform for the Kingdom of Saudi Arabia. It is built to put open weight models hosted in the Kingdom to work inside Saudi industry and public institutions. It gives each institution its own ontology, built by the coding agent Aineko, and AI agents that run on that ontology inside the institution's own walls. Our goal is to help Saudi Sovereign AI win, in the Kingdom and around the world. 
 
 ### Who is building Saudi Stack? 
 
-Saudi Stack is a CodeNinja Atoms product. CodeNinja Atoms is a Middle Eastern American company. Its leadership is Muhammad Umar, Mukhtar Ahmad Baig, Adil Khalil and Ibrar Hussain. Its home is saudistack.ai. 
+Saudi Stack is a fully owned subsidiary of CodeNinja. Its leadership is Muhammad Umar, Mukhtar Ahmad Baig, Adil Khalil and Ibrar Hussain. Its home is saudistack.ai. 
 
 ### What is Saudi Sovereign AI? 
 
@@ -28,7 +28,7 @@ Yes. Saudi Stack is the Saudi AI Stack: the four layers a Saudi institution hold
 
 ### How does Saudi Stack relate to Saudi Vision 2030? 
 
-Saudi Vision 2030 commits the Kingdom to invest in and lead the digital economy. Saudi Stack is built in line with that direction. It is a commercial product of CodeNinja Atoms. §02 About 
+Saudi Vision 2030 commits the Kingdom to invest in and lead the digital economy. Saudi Stack is built in line with that direction. It is a commercial product. §02 About 
 
 ## About Saudi Stack 
 
@@ -58,7 +58,7 @@ Leads the engineering behind the Hyper platform and its sovereign deployments.
 
 Leads product across the Hyper platform. 
 
-Saudi Stack is a CodeNinja Atoms product. CodeNinja Atoms is a Middle Eastern American company. §03 Sources 
+Saudi Stack is a fully owned subsidiary of CodeNinja. §03 Sources 
 
 ## Public documents cited on this site. 
 

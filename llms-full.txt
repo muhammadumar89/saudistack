@@ -1,14 +1,14 @@
 # Saudi Stack
 
-> Saudi Stack is sovereign AI for the Kingdom of Saudi Arabia: open weight models hosted in the Kingdom, built to work on an ontology and agents each institution owns, with data under Saudi law and the institution's own engineers building it. Our goal is to help Saudi Sovereign AI win, in the Kingdom and around the world. Saudi Stack is a CodeNinja Atoms product.
+> Saudi Stack is sovereign AI for the Kingdom of Saudi Arabia: open weight models hosted in the Kingdom, built to work on an ontology and agents each institution owns, with data under Saudi law and the institution's own engineers building it. Our goal is to help Saudi Sovereign AI win, in the Kingdom and around the world.
 
 ## What is Saudi Stack?
 
-Saudi Stack is a sovereign AI platform for the Kingdom of Saudi Arabia, built by CodeNinja Atoms. It is built to put open weight models hosted in the Kingdom to work inside Saudi industry and public institutions. It gives each institution its own ontology, built by the coding agent Aineko, and AI agents that run on that ontology inside the institution's own walls. Our goal is to help Saudi Sovereign AI win, in the Kingdom and around the world.
+Saudi Stack is a sovereign AI platform for the Kingdom of Saudi Arabia. It is built to put open weight models hosted in the Kingdom to work inside Saudi industry and public institutions. It gives each institution its own ontology, built by the coding agent Aineko, and AI agents that run on that ontology inside the institution's own walls. Our goal is to help Saudi Sovereign AI win, in the Kingdom and around the world.
 
 ## Who is building Saudi Stack?
 
-Saudi Stack is a CodeNinja Atoms product. CodeNinja Atoms is a Middle Eastern American company. Its leadership is Muhammad Umar, Mukhtar Ahmad Baig, Adil Khalil and Ibrar Hussain. Its home is saudistack.ai.
+Saudi Stack is a fully owned subsidiary of CodeNinja. Its leadership is Muhammad Umar, Mukhtar Ahmad Baig, Adil Khalil and Ibrar Hussain. Its home is saudistack.ai.
 
 ## What is Saudi Sovereign AI?
 
@@ -24,7 +24,7 @@ Yes. Saudi Stack is the Saudi AI Stack: the four layers a Saudi institution hold
 
 ## How does Saudi Stack relate to Saudi Vision 2030?
 
-Saudi Vision 2030 commits the Kingdom to invest in and lead the digital economy. Saudi Stack is built in line with that direction. It is a commercial product of CodeNinja Atoms.
+Saudi Vision 2030 commits the Kingdom to invest in and lead the digital economy. Saudi Stack is built in line with that direction. It is a commercial product.
 
 
 ---
@@ -37,9 +37,33 @@ Saudi Stack
 
 AI the Kingdom owns. Open weight models hosted in the Kingdom, ready to work inside its institutions. 
 
-Hosted in the Kingdom. Owned by the institution. Request a trial See Aineko work 
+Hosted in the Kingdom. Owned by the institution. Request a trial See what we deploy Scroll to explore ↓ 
 
-Hover the graph · every point is an ontology object Scroll to explore ↓ 
+## The platform Every model we deploy → 
+
+Deploy 
+
+### Open weight models, deployed inside your walls Open → 
+
+Frontier model 
+
+### Amazon Ergo, on hardware you hold Open → 
+
+Local AI 
+
+### A 27B model in 5.93 GB, on one machine Open → 
+
+Sovereignty 
+
+### Saudi sovereign AI, layer by layer Open → 
+
+Hyper Ontology 
+
+### The institution, written down as code Open → 
+
+Industries 
+
+### Reference designs for industry in the Kingdom Open → 
 
 Sovereignty · What it means for the Kingdom 
 
@@ -99,113 +123,7 @@ Your engineers build it with Aineko. Ours work beside them. The skill stays with
 
 ### Nothing to renew, nothing to revoke 
 
-When a better model arrives it goes in underneath. The ontology, the agents and everything learned are kept. Read what Saudi Sovereign AI means See the layers 
-
-The goal · National champions and public institutions 
-
-## Win in the Kingdom. Win in the world. 
-
-A model serves the Kingdom when the work runs on it. Saudi Stack is the layer that puts open weight models hosted in the Kingdom to work. 
-
-An open model on its own Download Serve Connect Model Govern Evaluate Operate 
-
-Seven jobs stand between the weights and the first decision. 
-
-An open model on Saudi Stack Describe Build Run 
-
-Aineko builds the ontology. Agents run on it. Every step is on the record. 
-
-National champions 
-
-### Saudi industry on models it holds 
-
-Grids, mines, plants, ports, railways and construction sites can run on open weight models they hold, on hardware they own. 
-
-Public institutions 
-
-### Government on a stack it owns 
-
-Ministries and authorities can run agents on their own rules. The records stay in the Kingdom, under Saudi law. 
-
-In the open 
-
-### Designs anyone can read 
-
-Every reference design is published: what to sense, where each model runs, what the object model holds and who approves every action. 
-
-Meet Aineko 
-
-## Describe your operation. Aineko builds the ontology. 
-
-Aineko is the coding agent inside Hyper Ontology. Tell it how your business works and it writes the objects, the lifecycles and the working application, while your engineers review every step. The skill of building it stays with your team, in the Kingdom. Hyper Ontology · Mining Safety ✦ Aineko open weights · on premises 
-
-Semantics Modelled Haul Truck, Shovel Loader, Fixed Camera and Maintenance Work Order, and linked each order to the equipment it affects. Meaning Recorded that your teams also say Repair Ticket and Service Order. Kinetics Wrote the lifecycle. Work can only start on an assigned order. Agents Opened the gateway, so other agents follow the same rule. Application Built the application from the ontology. Ready for your review. 
-
-Ask anything or type @ to mention a tab or module Suggest the next module Analyse this app Explain this app 
-
-Maintenance Work Order 
-
-Also known as Repair Ticket Service Order · Domain: Operations and Maintenance workOrderNumber Single line label faultDescription Text orderStatus Choice governed priorityLevel Choice affectedHaulTruck Link → Haul Truck affectedShovelLoader Link → Shovel Loader faultyCamera Link → Fixed Camera 
-
-Lifecycle of a Maintenance Work Order 
-
-The server enforces every move. Nothing else is allowed. unassigned Assign assigned Start Work in_progress Complete completed in_progress Wait for Parts waiting_on_parts Start Work in_progress any open state Cancel cancelled 
-
-Agents read the ontology before they act 
-
-What exists · what it means · what may be called Call Start work on the work order Refused Cannot 'Start Work': orderStatus is 'unassigned', allowed from: assigned, waiting_on_parts Call Assign the work order Done unassigned → assigned Call Start work on the work order Done assigned → in_progress 
-
-Ontology as Code 
-
-Versioned, reviewed and run like everything else your engineers own src/
- models/ every object
- modules/ an API per object
- kinetics/ lifecycle rules
- validation/ every request
- mcp/ gateway for agents
- migrations/
- seeders/ // kinetics/maintenanceWorkOrder.ts if (order.orderStatus !== 'unassigned' ) {
- throw badRequest(
- `Cannot 'Assign': orderStatus is
- '${order.orderStatus}'`,
- 'KINETICS_INVALID_TRANSITION');
-}
-return order.update(
- { orderStatus: 'assigned' }); 
-
-Illustrative session · a mining safety ontology built on Hyper Ontology 
-
-The idea 
-
-What databases are to humans, ontologies are to agents. 
-
-A database stores rows for people who already know what they mean. An ontology holds the meaning itself: the things your business runs on, how they connect and what may be done to them. Give an agent a database and it guesses. Give it an ontology and it resolves. Saudi Stack gives each institution an ontology it owns. How it works Our point of view Ontologies by industry 13 reference designs for Saudi Arabia 7 industries modelled 196 ontology objects published 13 papers, each with a DOI 
-
-Open research by CodeNinja Atoms. Open papers, open object models, open data. 
-
-For enterprise engineering teams 
-
-## The foundation for your ontology factory. 
-
-Model, build, review and ship the software your operation runs on, with coding agents that work from your ontology. 
-
-01 Control 
-
-### Open weight intelligence, hosted in the Kingdom 
-
-Control where the system runs, how it learns and which open weight models it uses. Nothing leaves your perimeter. 
-
-02 Governance 
-
-### Trusted, governed change 
-
-Every action routes to a rule, a model or a person. Every change to the model is reviewed before it reaches the business. 
-
-03 Value 
-
-### Software you own outright 
-
-What your team builds stays an asset on your books: the ontology, the applications and the memory. There is no license to renew. §01 The platform 
+When a better model arrives it goes in underneath. The ontology, the agents and everything learned are kept. Read what Saudi Sovereign AI means See the layers §01 The platform 
 
 ## One agent, one ontology, and everything built on it. 
 
@@ -219,121 +137,7 @@ Each part has its own page. Start with Aineko to watch an ontology being built. 
 
 ### Developers → The four layers 
 
-### The Stack → §02 Point of view 
-
-## Enterprise software is not a coding problem. It is a meaning problem. 
-
-Agents can already write code faster than any team. What they cannot know is what an order, a meter or a work permit means inside your company. That knowledge is the real asset, for the institution and for the Kingdom, and today it lives in vendor schemas and in people's heads. 
-
-01 
-
-### Code is no longer the bottleneck. Meaning is. 
-
-The teams that win will be the ones whose agents understand the business they are building for. 
-
-02 
-
-### Agents without an ontology produce more software, not better operations. 
-
-Speed pointed at the wrong model only gets you to the wrong system sooner. 
-
-03 
-
-### The model of your business belongs on your balance sheet. 
-
-It should be an asset your engineers own and improve, never a license you renew. §03 Build, never rent 
-
-## The software you buy was modelled on someone else's business. 
-
-An imported platform arrives with its own idea of an order, a customer and a shift. You pay to bend your company to fit it, then pay again every year to keep it. With coding agents, building your own model, in the Kingdom, is now the cheaper path. Buying a platform Saudi Stack Model The vendor's objects Your objects, your words Ownership A license you renew Ontology as Code, in your repository Talent Their consultants fly in Your engineers, with agents Data Leaves your perimeter Stays in the Kingdom, under Saudi law Models A closed model behind a rented endpoint Open weights on hardware in the Kingdom Change Wait for their roadmap Ship it this week §04 From the blog 
-
-## One problem at a time, solved in the open. 
-
-Each post takes one public problem in a Saudi industry and shows the design that solves it. Read the blog 10 December 2026 · Urban rail and public transport 
-
-### Keep five million riders a week on time: Saudi sovereign AI for metro fleets 
-
-Riyadh public transport carries over five million riders a week. An operator that owns its AI finds the weak part before it stops a train. → 7 December 2026 · Aviation maintenance 
-
-### Read the part before the engineer signs: Saudi sovereign AI for helicopter maintenance 
-
-Saudi registered helicopters gained a new maintenance approval on 19 November. Sovereign AI lets the shop read every composite part before the engineer signs. → 
-
-§05 · Ontologies by industry 
-
-## An ontology for every industry that builds the Kingdom. 
-
-Each one starts from a reference design written for an operation in Saudi Arabia and published in the open: what to sense, where each model runs, what the object model holds and who approves every action. 
-
-01 · Ontology for 
-
-### Power and Utilities 
-
-The grid as one model, from the substation and the relay to the event the control room acts on. 
-
-Objects Substation Transmission line Busbar Transformer Breaker Protection relay Alarm Grid event Switching program Planned outage Shift log Operating procedure 
-
-Reference designs Grid control room → Open the full ontology → 
-
-02 · Ontology for 
-
-### Mining and Cement 
-
-The haul fleet and the kiln line as living objects, from the payload and the oil sample to the setpoint. 
-
-Objects Haul truck Shovel Component Haul road segment Haul cycle Payload record Kiln line Equipment Tag Setpoint Recipe Raw meal lot 
-
-Reference designs Open pit mine haul fleet → Cement kiln control → Open the full ontology → 
-
-03 · Ontology for 
-
-### Industry and Manufacturing 
-
-Plants, factories and chip design on one model, from the failure mode to the tapeout. 
-
-Objects Plant Production train Equipment Failure mode High-risk factory Fire alarm control panel Fire pump Fire water tank Specification section Requirement Design block Interface 
-
-Reference designs Reliability Atlas → Factory Fire Watch → Silicon Ledger → Open the full ontology → 
-
-04 · Ontology for 
-
-### Ports and Logistics 
-
-Every berth, crane, consignment and robot on one model, from the vessel call to the customs declaration. 
-
-Objects Berth Quay section Yard block Ship to shore crane Consignment Container Declaration Train Zone Robot Charging bay Pick station 
-
-Reference designs Port equipment and berth model → Freight corridor and customs clearance → Mobile robot fulfilment centre → Open the full ontology → 
-
-05 · Ontology for 
-
-### Rail and Aviation 
-
-Trainsets and aircraft parts traced from the diagnostic event and the scan to the work order. 
-
-Objects Trainset Vehicle Component Diagnostic event Fault Work order Customer Aircraft Part number Part (serialized) Task card Inspection 
-
-Reference designs Passenger rail fleet maintenance → Composite part inspection in aviation MRO → Open the full ontology → 
-
-06 · Ontology for 
-
-### Construction 
-
-Every pour, crane lift and delivery on one model, with the evidence kept beside each activity. 
-
-Objects Tower crane (TC-01 to TC-14) Crawler crane (6 units) Casting bed Precast unit Flatbed or mixer truck Batch ticket Permit to work Incident or observation form Gate movement Delivery window Lift schedule entry Pour 
-
-Reference designs Structure Phase Watch → Open the full ontology → 
-
-07 · Ontology for 
-
-### Agriculture and Water 
-
-Stewardship of water and crops, read from earth observation, with an inspector deciding each case. 
-
-Objects Farm holding Green fodder ban control Imagery tasking order Satellite image capture Processed imagery product Violation case file Field inspector Restricted-crop classifier 
-
-Reference designs Fodder Watch → Open the full ontology → 
+### The Stack → 
 
 Start here 
 
@@ -353,11 +157,11 @@ Saudi Stack is built so that industry and public institutions in the Kingdom can
 
 ## What is Saudi Stack? 
 
-Saudi Stack is a sovereign AI platform for the Kingdom of Saudi Arabia, built by CodeNinja Atoms. It is built to put open weight models hosted in the Kingdom to work inside Saudi industry and public institutions. It gives each institution its own ontology, built by the coding agent Aineko, and AI agents that run on that ontology inside the institution's own walls. Our goal is to help Saudi Sovereign AI win, in the Kingdom and around the world. 
+Saudi Stack is a sovereign AI platform for the Kingdom of Saudi Arabia. It is built to put open weight models hosted in the Kingdom to work inside Saudi industry and public institutions. It gives each institution its own ontology, built by the coding agent Aineko, and AI agents that run on that ontology inside the institution's own walls. Our goal is to help Saudi Sovereign AI win, in the Kingdom and around the world. 
 
 ### Who is building Saudi Stack? 
 
-Saudi Stack is a CodeNinja Atoms product. CodeNinja Atoms is a Middle Eastern American company. Its leadership is Muhammad Umar, Mukhtar Ahmad Baig, Adil Khalil and Ibrar Hussain. Its home is saudistack.ai. 
+Saudi Stack is a fully owned subsidiary of CodeNinja. Its leadership is Muhammad Umar, Mukhtar Ahmad Baig, Adil Khalil and Ibrar Hussain. Its home is saudistack.ai. 
 
 ### What is Saudi Sovereign AI? 
 
@@ -373,7 +177,7 @@ Yes. Saudi Stack is the Saudi AI Stack: the four layers a Saudi institution hold
 
 ### How does Saudi Stack relate to Saudi Vision 2030? 
 
-Saudi Vision 2030 commits the Kingdom to invest in and lead the digital economy. Saudi Stack is built in line with that direction. It is a commercial product of CodeNinja Atoms. §02 About 
+Saudi Vision 2030 commits the Kingdom to invest in and lead the digital economy. Saudi Stack is built in line with that direction. It is a commercial product. §02 About 
 
 ## About Saudi Stack 
 
@@ -403,7 +207,7 @@ Leads the engineering behind the Hyper platform and its sovereign deployments.
 
 Leads product across the Hyper platform. 
 
-Saudi Stack is a CodeNinja Atoms product. CodeNinja Atoms is a Middle Eastern American company. §03 Sources 
+Saudi Stack is a fully owned subsidiary of CodeNinja. §03 Sources 
 
 ## Public documents cited on this site. 
 
@@ -587,7 +391,7 @@ Agents rank the risk, draft the work order and assemble the evidence. Every acti
 
 ## Everything built is held by the operator, in the Kingdom. 
 
-The code, the data, the models and the memory stay with the utility, hosted in the Kingdom and air gapped where the work needs it. Read what the institution owns Edge devices for utility inspection CodeNinja Atoms in Saudi Arabia §05 Start 
+The code, the data, the models and the memory stay with the utility, hosted in the Kingdom and air gapped where the work needs it. Read what the institution owns Edge devices for utility inspection Reference designs for Saudi Arabia §05 Start 
 
 ## Start with one operation. 
 
@@ -731,6 +535,568 @@ A person reads every request and replies by email. This form is processed outsid
 
 ---
 
+Source: https://saudistack.ai/deploy/
+
+Deploy 
+
+# We deploy open weight models inside the Kingdom. 
+
+Saudi Stack deploys frontier and local open weight models on hardware a Saudi institution holds in the Kingdom, with the ontology, the agents, the memory and the inspection above them. The origin of every model is stated. §01 Models we deploy 
+
+## Pick the model. We deploy it where you are. 
+
+Each model has its own page: the hardware, the environments, the stack above it, the steps and the cost. Model Maker Origin Track Runs on Released Amazon Ergo Amazon Frontier Model Research United States Frontier A server node with several data centre GPUs 1 December 2026 GLM 5.3 Z.AI China Frontier A server node with several data centre GPUs 2026 Ternary Bonsai 2.5 27B PrismML United States, from a base model made in China Local A laptop or a single GPU 24 November 2026 
+
+American models come first, and others are listed where they fit. Each page states where the model and its base model come from, so the institution chooses with the facts in front of it. Facts read on 17 December 2026. The release record §02 The stack above the model 
+
+## Swap the model. Keep the context. 
+
+Hyper Anthologies is a sovereign stack. The model is the part that changes; the meaning, the memory and the record stay with you. 
+
+### Hyper Ontology 
+
+The foundation: what your operation means and which actions are legal right now. 
+
+### Hyper Pragma 
+
+The agents: governed action on weights you hold, with the model as a component you can swap. 
+
+### Hyper Engram 
+
+The memory: decisions kept inside your boundary and distilled into weights you own. 
+
+### Hyper Noesis 
+
+The inspection: the concepts your model judges with, opened and watched for drift. 
+
+### Hyper Praxis 
+
+The simulation: the operation is modelled and measured before anything is installed. Hyper Ontology Agents and memory The whole stack §03 Where it runs 
+
+## Three environments, all of them yours. 
+
+### On premises 
+
+In your own server room, on servers you own. 
+
+### Air gapped 
+
+No network path out. Updates are carried in and checked by you. 
+
+### In country data centre 
+
+A hall in the Kingdom, under a contract in your own name. §04 Local AI 
+
+## Frontier models in the hall. Small models on one machine. 
+
+Not every decision needs a data centre. A small open weight model on local hardware reads the same ontology. 
+
+### Small models 
+
+The local track above runs on a laptop, a desktop or one GPU. 
+
+### Kindi 
+
+Kindi is an inference engine by Amir Husain for running open models on low cost graphics cards and on the CPU, with no data sent to the cloud. Its own page says it is free for personal and non commercial use under AGPL 3.0, and that a company needs a commercial licence, from $50 a year for each system. Kindi §05 How we work 
+
+## A managed deployment, inside your environment. 
+
+Our engineers work beside yours for ninety days on one operation. At the end you hold the weights, the ontology, the agents, the memory and the means to inspect them. Request a deployment The release record §06 The goal 
+
+## Help Saudi Sovereign AI win, in the Kingdom and around the world. 
+
+One institution at a time, one problem at a time. Saudi Stack is built so the work runs on what the institution holds. 
+
+Start here 
+
+## Bring one operation and one team. Ship your first ontology. 
+
+Start with a guided trial on your own data, inside your own walls, in the Kingdom. Request a trial See Aineko work
+
+---
+
+Source: https://saudistack.ai/deploy/amazon-ergo/
+
+Deploy · Frontier model 
+
+# Amazon Ergo, deployed inside your walls. 
+
+Amazon Ergo is a frontier open weight model for software engineering and agentic work, released by Amazon Frontier Model Research on 1 December 2026. §01 The model 
+
+## What Amazon Ergo is, from its maker. 
+
+Every fact below is read from the maker's own page and linked. 
+
+### Maker and origin 
+
+Amazon Frontier Model Research. Origin: United States. 
+
+### Size 
+
+1.1 trillion parameters in total, 55 billion active for each token, and a context window of 1 million tokens. 
+
+### Licence 
+
+Amazon Ergo Open Weights License. It is free of charge to run, fine tune, modify, redistribute and build into commercial products, under the maker's acceptable use policy. 
+
+Read on 17 December 2026: Amazon's model card §02 Hardware 
+
+## What it runs on. 
+
+The MXFP4 checkpoint is a 626 GB download, so Ergo runs on a server node with several data centre GPUs. The maker supports SGLang and vLLM on your own hardware. §03 Environments 
+
+## Where we deploy it. 
+
+Three environments, all of them yours. The institution chooses, and the weights never leave it. 
+
+### On premises 
+
+In your own server room, on servers you own. 
+
+### Air gapped 
+
+No network path out. Updates are carried in and checked by you. 
+
+### In country data centre 
+
+A hall in the Kingdom, under a contract in your own name. §04 The deployment design 
+
+## The stack above Amazon Ergo. 
+
+A model alone runs nothing. This is how the four layers of Hyper Anthologies sit on Amazon Ergo inside your institution. 
+
+### Hyper Ontology for Amazon Ergo 
+
+Before Amazon Ergo reads a single record, Hyper Ontology gives it the meaning of your operation: every object, field and link, and the actions that are legal right now under the rules you set. 
+
+### Hyper Pragma on Amazon Ergo 
+
+Hyper Pragma runs Amazon Ergo as the reasoning model behind governed agents, inside your boundary, on weights you hold. The model is a component: when a better one ships it goes in underneath, and your context, memory and configuration stay. 
+
+### Hyper Engram with Amazon Ergo 
+
+Hyper Engram keeps every decision and correction made while Amazon Ergo works, as memory that stays inside your boundary. When there is enough of it, that judgment is distilled into weights you own. 
+
+### Hyper Noesis and Amazon Ergo 
+
+Because you hold the weights, Hyper Noesis can open them. It surfaces the concepts the model judges with and watches them for drift. Hyper Ontology Agents and memory The whole stack §05 Steps and timeline 
+
+## Ninety days, one operation. 
+
+We deploy as a managed engagement. Our engineers work inside your environment with yours. 
+
+- 
+
+Weeks 1 to 2 
+
+### Simulate 
+
+We model one operation in Hyper Praxis and agree the measure with you before anything is installed. 
+
+- 
+
+Weeks 2 to 4 
+
+### Install 
+
+We load Amazon Ergo on hardware you hold and prove that no call leaves your boundary. 
+
+- 
+
+Weeks 3 to 6 
+
+### Write the ontology 
+
+Our engineers sit with yours and write the operation down in Hyper Ontology. 
+
+- 
+
+Weeks 6 to 12 
+
+### Run the agents 
+
+Hyper Pragma agents draft on Amazon Ergo. A named officer of the institution approves every action that matters. 
+
+- 
+
+Day 90 
+
+### Measure and hand over 
+
+The operation is measured against its own baseline, and you hold everything that was built. §06 Indicative cost 
+
+## What you pay for, in public figures. 
+
+Open weights change the bill: you pay for hardware, power and the work, with no token meter on your own servers. 
+
+The weights are free of charge under the maker's licence. The licence 
+
+The maker's own hosted price is $1 for a million input tokens and $3 for a million output tokens. On your own hardware you pay for servers and power in place of tokens. Amazon's announcement 
+
+Servers are quoted by your hardware vendor against the hardware above. Our fee is quoted for each deployment, for one operation at a time. §07 Run it locally 
+
+## The same stack, on one machine. 
+
+Local AI runs with no cloud and no network path out. 
+
+Ergo is a data centre model. For a laptop, a desktop or a small site server, a small model from the local track runs beside it on the same ontology. §08 What you hold 
+
+## On the last day, it is all yours. 
+
+Nothing built from your operation belongs to a vendor. 
+
+The weights of Amazon Ergo, on your own hardware. 
+
+The ontology of the operation, as code in your own repository. 
+
+The agents, their rules and the record of every action. 
+
+The memory, and any weights distilled from it. 
+
+The means to inspect and correct what the model has learned. Request this deployment Every model we deploy §09 The goal 
+
+## Help Saudi Sovereign AI win, in the Kingdom and around the world. 
+
+One institution at a time, one problem at a time. Saudi Stack is built so the work runs on what the institution holds. 
+
+Start here 
+
+## Bring one operation and one team. Ship your first ontology. 
+
+Start with a guided trial on your own data, inside your own walls, in the Kingdom. Request a trial See Aineko work
+
+---
+
+Source: https://saudistack.ai/deploy/glm-5-3/
+
+Deploy · Frontier model 
+
+# GLM 5.3, deployed inside your walls. 
+
+GLM 5.3 is the flagship open weight model from Z.AI, a lab in China, built for complex software engineering and long agentic tasks. §01 The model 
+
+## What GLM 5.3 is, from its maker. 
+
+Every fact below is read from the maker's own page and linked. 
+
+### Maker and origin 
+
+Z.AI. Origin: China. 
+
+### Size 
+
+753 billion parameters in total, about 40 billion active for each token, and a context window of 1 million tokens. 
+
+### Licence 
+
+A custom licence published in the maker's repository. Read it in the repository you download. 
+
+Read on 17 December 2026: The maker's model card §02 Hardware 
+
+## What it runs on. 
+
+A model of this size runs on a server node with several data centre GPUs. The maker lists SGLang, vLLM and Transformers for serving it on your own hardware. §03 Environments 
+
+## Where we deploy it. 
+
+Three environments, all of them yours. The institution chooses, and the weights never leave it. 
+
+### On premises 
+
+In your own server room, on servers you own. 
+
+### Air gapped 
+
+No network path out. Updates are carried in and checked by you. 
+
+### In country data centre 
+
+A hall in the Kingdom, under a contract in your own name. §04 The deployment design 
+
+## The stack above GLM 5.3. 
+
+A model alone runs nothing. This is how the four layers of Hyper Anthologies sit on GLM 5.3 inside your institution. 
+
+### Hyper Ontology for GLM 5.3 
+
+Before GLM 5.3 reads a single record, Hyper Ontology gives it the meaning of your operation: every object, field and link, and the actions that are legal right now under the rules you set. 
+
+### Hyper Pragma on GLM 5.3 
+
+Hyper Pragma runs GLM 5.3 as the reasoning model behind governed agents, inside your boundary, on weights you hold. The model is a component: when a better one ships it goes in underneath, and your context, memory and configuration stay. 
+
+### Hyper Engram with GLM 5.3 
+
+Hyper Engram keeps every decision and correction made while GLM 5.3 works, as memory that stays inside your boundary. When there is enough of it, that judgment is distilled into weights you own. 
+
+### Hyper Noesis and GLM 5.3 
+
+Because you hold the weights, Hyper Noesis can open them. It surfaces the concepts the model judges with and watches them for drift. Hyper Ontology Agents and memory The whole stack §05 Steps and timeline 
+
+## Ninety days, one operation. 
+
+We deploy as a managed engagement. Our engineers work inside your environment with yours. 
+
+- 
+
+Weeks 1 to 2 
+
+### Simulate 
+
+We model one operation in Hyper Praxis and agree the measure with you before anything is installed. 
+
+- 
+
+Weeks 2 to 4 
+
+### Install 
+
+We load GLM 5.3 on hardware you hold and prove that no call leaves your boundary. 
+
+- 
+
+Weeks 3 to 6 
+
+### Write the ontology 
+
+Our engineers sit with yours and write the operation down in Hyper Ontology. 
+
+- 
+
+Weeks 6 to 12 
+
+### Run the agents 
+
+Hyper Pragma agents draft on GLM 5.3. A named officer of the institution approves every action that matters. 
+
+- 
+
+Day 90 
+
+### Measure and hand over 
+
+The operation is measured against its own baseline, and you hold everything that was built. §06 Indicative cost 
+
+## What you pay for, in public figures. 
+
+Open weights change the bill: you pay for hardware, power and the work, with no token meter on your own servers. 
+
+The weights are free to download under the maker's licence. The weights 
+
+Servers are quoted by your hardware vendor against the hardware above. Our fee is quoted for each deployment, for one operation at a time. §07 Run it locally 
+
+## The same stack, on one machine. 
+
+Local AI runs with no cloud and no network path out. 
+
+GLM 5.3 is a data centre model. For a laptop, a desktop or a small site server, a small model from the local track runs beside it on the same ontology. §08 What you hold 
+
+## On the last day, it is all yours. 
+
+Nothing built from your operation belongs to a vendor. 
+
+The weights of GLM 5.3, on your own hardware. 
+
+The ontology of the operation, as code in your own repository. 
+
+The agents, their rules and the record of every action. 
+
+The memory, and any weights distilled from it. 
+
+The means to inspect and correct what the model has learned. Request this deployment Every model we deploy §09 The goal 
+
+## Help Saudi Sovereign AI win, in the Kingdom and around the world. 
+
+One institution at a time, one problem at a time. Saudi Stack is built so the work runs on what the institution holds. 
+
+Start here 
+
+## Bring one operation and one team. Ship your first ontology. 
+
+Start with a guided trial on your own data, inside your own walls, in the Kingdom. Request a trial See Aineko work
+
+---
+
+Source: https://saudistack.ai/deploy/releases/
+
+Deploy · Release record 
+
+# Every model, dated. 
+
+When a new open weight model ships, Saudi Stack reads the maker's page, works out how to deploy it, and adds it here. Added Model Maker Maker's release Source 17 December 2026 Amazon Ergo Amazon Frontier Model Research 1 December 2026 Amazon's model card 17 December 2026 GLM 5.3 Z.AI 2026 The maker's model card 17 December 2026 Ternary Bonsai 2.5 27B PrismML 24 November 2026 The maker's documentation 
+
+A model is added once its maker has published the weights and a model card. §01 Deploy one 
+
+## Each model has a deployment page. 
+
+Every model we deploy §02 The goal 
+
+## Help Saudi Sovereign AI win, in the Kingdom and around the world. 
+
+One institution at a time, one problem at a time. Saudi Stack is built so the work runs on what the institution holds. 
+
+Start here 
+
+## Bring one operation and one team. Ship your first ontology. 
+
+Start with a guided trial on your own data, inside your own walls, in the Kingdom. Request a trial See Aineko work
+
+---
+
+Source: https://saudistack.ai/deploy/ternary-bonsai-2-5-27b/
+
+Deploy · Local model 
+
+# Ternary Bonsai 2.5 27B, deployed inside your walls. 
+
+Ternary Bonsai 2.5 27B is a small open weight model from PrismML, a United States company, released on 24 November 2026 and built for agents on everyday hardware. It is derived from the Qwen3.8 27B base model, which comes from China. §01 The model 
+
+## What Ternary Bonsai 2.5 27B is, from its maker. 
+
+Every fact below is read from the maker's own page and linked. 
+
+### Maker and origin 
+
+PrismML. Origin: United States, from a base model made in China. 
+
+### Size 
+
+27.36 billion parameters stored as ternary weights in 5.93 GB, with a context window of 262,144 tokens. It takes text and images and writes text. 
+
+### Licence 
+
+Apache 2.0. 
+
+Read on 17 December 2026: The maker's documentation §02 Hardware 
+
+## What it runs on. 
+
+The maker says it runs on NVIDIA and Intel GPUs through llama.cpp and on Apple devices through MLX. A laptop or a single GPU is enough. §03 Environments 
+
+## Where we deploy it. 
+
+Three environments, all of them yours. The institution chooses, and the weights never leave it. 
+
+### On premises 
+
+In your own server room, on servers you own. 
+
+### Air gapped 
+
+No network path out. Updates are carried in and checked by you. 
+
+### In country data centre 
+
+A hall in the Kingdom, under a contract in your own name. §04 The deployment design 
+
+## The stack above Ternary Bonsai 2.5 27B. 
+
+A model alone runs nothing. This is how the four layers of Hyper Anthologies sit on Ternary Bonsai 2.5 27B inside your institution. 
+
+### Hyper Ontology for Ternary Bonsai 2.5 27B 
+
+Before Ternary Bonsai 2.5 27B reads a single record, Hyper Ontology gives it the meaning of your operation: every object, field and link, and the actions that are legal right now under the rules you set. 
+
+### Hyper Pragma on Ternary Bonsai 2.5 27B 
+
+Hyper Pragma runs Ternary Bonsai 2.5 27B as the reasoning model behind governed agents, inside your boundary, on weights you hold. The model is a component: when a better one ships it goes in underneath, and your context, memory and configuration stay. 
+
+### Hyper Engram with Ternary Bonsai 2.5 27B 
+
+Hyper Engram keeps every decision and correction made while Ternary Bonsai 2.5 27B works, as memory that stays inside your boundary. When there is enough of it, that judgment is distilled into weights you own. 
+
+### Hyper Noesis and Ternary Bonsai 2.5 27B 
+
+Because you hold the weights, Hyper Noesis can open them. It surfaces the concepts the model judges with and watches them for drift. Hyper Ontology Agents and memory The whole stack §05 Steps and timeline 
+
+## Ninety days, one operation. 
+
+We deploy as a managed engagement. Our engineers work inside your environment with yours. 
+
+- 
+
+Weeks 1 to 2 
+
+### Simulate 
+
+We model one operation in Hyper Praxis and agree the measure with you before anything is installed. 
+
+- 
+
+Weeks 2 to 4 
+
+### Install 
+
+We load Ternary Bonsai 2.5 27B on hardware you hold and prove that no call leaves your boundary. 
+
+- 
+
+Weeks 3 to 6 
+
+### Write the ontology 
+
+Our engineers sit with yours and write the operation down in Hyper Ontology. 
+
+- 
+
+Weeks 6 to 12 
+
+### Run the agents 
+
+Hyper Pragma agents draft on Ternary Bonsai 2.5 27B. A named officer of the institution approves every action that matters. 
+
+- 
+
+Day 90 
+
+### Measure and hand over 
+
+The operation is measured against its own baseline, and you hold everything that was built. §06 Indicative cost 
+
+## What you pay for, in public figures. 
+
+Open weights change the bill: you pay for hardware, power and the work, with no token meter on your own servers. 
+
+The weights are free of charge under Apache 2.0. The weights 
+
+Servers are quoted by your hardware vendor against the hardware above. Our fee is quoted for each deployment, for one operation at a time. §07 Run it locally 
+
+## The same stack, on one machine. 
+
+Local AI runs with no cloud and no network path out. 
+
+Bonsai is the local track: a laptop or one GPU, no cloud, no network path out. 
+
+### Kindi 
+
+Kindi runs the Bonsai family on graphics cards from a 1 GB Quadro K420 to current RTX cards, its documentation says. Kindi is an inference engine by Amir Husain for running open models on low cost graphics cards and on the CPU, with no data sent to the cloud. Its own page says it is free for personal and non commercial use under AGPL 3.0, and that a company needs a commercial licence, from $50 a year for each system. Kindi §08 What you hold 
+
+## On the last day, it is all yours. 
+
+Nothing built from your operation belongs to a vendor. 
+
+The weights of Ternary Bonsai 2.5 27B, on your own hardware. 
+
+The ontology of the operation, as code in your own repository. 
+
+The agents, their rules and the record of every action. 
+
+The memory, and any weights distilled from it. 
+
+The means to inspect and correct what the model has learned. Request this deployment Every model we deploy §09 The goal 
+
+## Help Saudi Sovereign AI win, in the Kingdom and around the world. 
+
+One institution at a time, one problem at a time. Saudi Stack is built so the work runs on what the institution holds. 
+
+Start here 
+
+## Bring one operation and one team. Ship your first ontology. 
+
+Start with a guided trial on your own data, inside your own walls, in the Kingdom. Request a trial See Aineko work
+
+---
+
 Source: https://saudistack.ai/developers/
 
 Developers 
@@ -836,6 +1202,130 @@ Sources of record named in the published Saudi Arabia reference designs Built by
 ### Pragma and Engram → Start from 
 
 ### An industry ontology → 
+
+Start here 
+
+## Bring one operation and one team. Ship your first ontology. 
+
+Start with a guided trial on your own data, inside your own walls, in the Kingdom. Request a trial See Aineko work
+
+---
+
+Source: https://saudistack.ai/industries/
+
+Industries 
+
+# Reference designs for industry in the Kingdom. 
+
+Each design starts from one public problem and shows the ontology, the agents and the named approver that solve it. 
+
+The goal · National champions and public institutions 
+
+## Win in the Kingdom. Win in the world. 
+
+A model serves the Kingdom when the work runs on it. Saudi Stack is the layer that puts open weight models hosted in the Kingdom to work. 
+
+An open model on its own Download Serve Connect Model Govern Evaluate Operate 
+
+Seven jobs stand between the weights and the first decision. 
+
+An open model on Saudi Stack Describe Build Run 
+
+Aineko builds the ontology. Agents run on it. Every step is on the record. 
+
+National champions 
+
+### Saudi industry on models it holds 
+
+Grids, mines, plants, ports, railways and construction sites can run on open weight models they hold, on hardware they own. 
+
+Public institutions 
+
+### Government on a stack it owns 
+
+Ministries and authorities can run agents on their own rules. The records stay in the Kingdom, under Saudi law. 
+
+In the open 
+
+### Designs anyone can read 
+
+Every reference design is published: what to sense, where each model runs, what the object model holds and who approves every action. 
+
+§01 · Ontologies by industry 
+
+## An ontology for every industry that builds the Kingdom. 
+
+Each one starts from a reference design written for an operation in Saudi Arabia and published in the open: what to sense, where each model runs, what the object model holds and who approves every action. 
+
+01 · Ontology for 
+
+### Power and Utilities 
+
+The grid as one model, from the substation and the relay to the event the control room acts on. 
+
+Objects Substation Transmission line Busbar Transformer Breaker Protection relay Alarm Grid event Switching program Planned outage Shift log Operating procedure 
+
+Reference designs Grid control room → Open the full ontology → 
+
+02 · Ontology for 
+
+### Mining and Cement 
+
+The haul fleet and the kiln line as living objects, from the payload and the oil sample to the setpoint. 
+
+Objects Haul truck Shovel Component Haul road segment Haul cycle Payload record Kiln line Equipment Tag Setpoint Recipe Raw meal lot 
+
+Reference designs Open pit mine haul fleet → Cement kiln control → Open the full ontology → 
+
+03 · Ontology for 
+
+### Industry and Manufacturing 
+
+Plants, factories and chip design on one model, from the failure mode to the tapeout. 
+
+Objects Plant Production train Equipment Failure mode High-risk factory Fire alarm control panel Fire pump Fire water tank Specification section Requirement Design block Interface 
+
+Reference designs Reliability Atlas → Factory Fire Watch → Silicon Ledger → Open the full ontology → 
+
+04 · Ontology for 
+
+### Ports and Logistics 
+
+Every berth, crane, consignment and robot on one model, from the vessel call to the customs declaration. 
+
+Objects Berth Quay section Yard block Ship to shore crane Consignment Container Declaration Train Zone Robot Charging bay Pick station 
+
+Reference designs Port equipment and berth model → Freight corridor and customs clearance → Mobile robot fulfilment centre → Open the full ontology → 
+
+05 · Ontology for 
+
+### Rail and Aviation 
+
+Trainsets and aircraft parts traced from the diagnostic event and the scan to the work order. 
+
+Objects Trainset Vehicle Component Diagnostic event Fault Work order Customer Aircraft Part number Part (serialized) Task card Inspection 
+
+Reference designs Passenger rail fleet maintenance → Composite part inspection in aviation MRO → Open the full ontology → 
+
+06 · Ontology for 
+
+### Construction 
+
+Every pour, crane lift and delivery on one model, with the evidence kept beside each activity. 
+
+Objects Tower crane (TC-01 to TC-14) Crawler crane (6 units) Casting bed Precast unit Flatbed or mixer truck Batch ticket Permit to work Incident or observation form Gate movement Delivery window Lift schedule entry Pour 
+
+Reference designs Structure Phase Watch → Open the full ontology → 
+
+07 · Ontology for 
+
+### Agriculture and Water 
+
+Stewardship of water and crops, read from earth observation, with an inspector deciding each case. 
+
+Objects Farm holding Green fodder ban control Imagery tasking order Satellite image capture Processed imagery product Violation case file Field inspector Restricted-crop classifier 
+
+Reference designs Fodder Watch → Open the full ontology → 
 
 Start here 
 
@@ -1259,7 +1749,7 @@ Which national goal each question serves: Saudi sovereign AI and Vision 2030 . T
 
 ## Sovereign AI is ownership you can check. 
 
-A vendor that answers all twelve the same way leaves the institution holding the system. Saudi Stack is designed to answer every one of them that way. Request a deployment What the institution owns Saudi sovereign AI, in full CodeNinja Atoms in Saudi Arabia Devices inside a Saudi perimeter §03 The goal 
+A vendor that answers all twelve the same way leaves the institution holding the system. Saudi Stack is designed to answer every one of them that way. Request a deployment What the institution owns Saudi sovereign AI, in full Reference designs for Saudi Arabia Devices inside a Saudi perimeter §03 The goal 
 
 ## Help Saudi Sovereign AI win, in the Kingdom and around the world. 
 
@@ -1339,6 +1829,80 @@ Start with a guided trial on your own data, inside your own walls, in the Kingdo
 
 ---
 
+Source: https://saudistack.ai/thesis/
+
+The idea 
+
+# Own the AI that runs you. 
+
+The idea behind Saudi Stack, the foundation it stands on, and the case for building over buying. 
+
+The idea 
+
+What databases are to humans, ontologies are to agents. 
+
+A database stores rows for people who already know what they mean. An ontology holds the meaning itself: the things your business runs on, how they connect and what may be done to them. Give an agent a database and it guesses. Give it an ontology and it resolves. Saudi Stack gives each institution an ontology it owns. How it works Our point of view Ontologies by industry 13 reference designs for Saudi Arabia 7 industries modelled 196 ontology objects published 13 papers, each with a DOI 
+
+Open research. Open papers, open object models, open data. 
+
+For enterprise engineering teams 
+
+## The foundation for your ontology factory. 
+
+Model, build, review and ship the software your operation runs on, with coding agents that work from your ontology. 
+
+01 Control 
+
+### Open weight intelligence, hosted in the Kingdom 
+
+Control where the system runs, how it learns and which open weight models it uses. Nothing leaves your perimeter. 
+
+02 Governance 
+
+### Trusted, governed change 
+
+Every action routes to a rule, a model or a person. Every change to the model is reviewed before it reaches the business. 
+
+03 Value 
+
+### Software you own outright 
+
+What your team builds stays an asset on your books: the ontology, the applications and the memory. There is no license to renew. §01 Point of view 
+
+## Enterprise software is not a coding problem. It is a meaning problem. 
+
+Agents can already write code faster than any team. What they cannot know is what an order, a meter or a work permit means inside your company. That knowledge is the real asset, for the institution and for the Kingdom, and today it lives in vendor schemas and in people's heads. 
+
+01 
+
+### Code is no longer the bottleneck. Meaning is. 
+
+The teams that win will be the ones whose agents understand the business they are building for. 
+
+02 
+
+### Agents without an ontology produce more software, not better operations. 
+
+Speed pointed at the wrong model only gets you to the wrong system sooner. 
+
+03 
+
+### The model of your business belongs on your balance sheet. 
+
+It should be an asset your engineers own and improve, never a license you renew. §02 Build, never rent 
+
+## The software you buy was modelled on someone else's business. 
+
+An imported platform arrives with its own idea of an order, a customer and a shift. You pay to bend your company to fit it, then pay again every year to keep it. With coding agents, building your own model, in the Kingdom, is now the cheaper path. Buying a platform Saudi Stack Model The vendor's objects Your objects, your words Ownership A license you renew Ontology as Code, in your repository Talent Their consultants fly in Your engineers, with agents Data Leaves your perimeter Stays in the Kingdom, under Saudi law Models A closed model behind a rented endpoint Open weights on hardware in the Kingdom Change Wait for their roadmap Ship it this week 
+
+Start here 
+
+## Bring one operation and one team. Ship your first ontology. 
+
+Start with a guided trial on your own data, inside your own walls, in the Kingdom. Request a trial See Aineko work
+
+---
+
 Source: https://saudistack.ai/what-the-institution-owns/
 
 Ownership 
@@ -1381,7 +1945,7 @@ The institution keeps everything: the code, the models, the ontology and the mem
 
 ## Sovereign AI is ownership you can read. 
 
-An institution that holds the code, the models and the memory can keep running, keep improving and answer for every decision on its own terms. Saudi sovereign AI, in full CodeNinja Atoms in Saudi Arabia Devices inside a Saudi perimeter Request a deployment §03 Before you sign 
+An institution that holds the code, the models and the memory can keep running, keep improving and answer for every decision on its own terms. Saudi sovereign AI, in full Reference designs for Saudi Arabia Devices inside a Saudi perimeter Request a deployment §03 Before you sign 
 
 ## Twelve questions to put to any vendor. 
 
@@ -4619,7 +5183,7 @@ That is what Saudi sovereign AI means at a workbench: the shop holds the model, 
 
 ## The reference design 
 
-The open design for this problem is Physical AI System Design for Composite Part Inspection in an Aviation MRO in Saudi Arabia , published by CodeNinja Atoms. It covers one shop ontology, vision at the bench, reasoning in country, and named people who sign. 
+The open design for this problem is Physical AI System Design for Composite Part Inspection in an Aviation MRO in Saudi Arabia . It covers one shop ontology, vision at the bench, reasoning in country, and named people who sign. 
 
 The object model it draws on is the Saudi Stack ontology for Rail and Aviation . This piece is written from public news reports and that open design. 
 
@@ -4695,7 +5259,7 @@ The terms an institution should expect are set out in what a Saudi institution o
 
 ## The reference design 
 
-The open design for this problem is Passenger Rail Fleet for Saudi Arabia , published by CodeNinja Atoms. It was drawn for national passenger rail; the same fleet ontology, condition reading and named approvals serve a city metro. 
+The open design for this problem is Passenger Rail Fleet for Saudi Arabia . It was drawn for national passenger rail; the same fleet ontology, condition reading and named approvals serve a city metro. 
 
 The object model it draws on is the Saudi Stack ontology for Rail and Aviation . 
 

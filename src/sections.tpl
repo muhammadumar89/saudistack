@@ -38,7 +38,7 @@
 <!-- HERO -->
 <section class="film hero graph">
   <div class="plate" aria-hidden="true"></div>
-  <canvas class="cg" role="img" aria-label="A three dimensional graph of every published ontology object for industry in Saudi Arabia, grouped by industry"></canvas>
+  <video class="hv" autoplay muted loop playsinline preload="metadata" poster="/assets/home.jpg" aria-label="Towers and a main road in Riyadh in daylight"><source src="/assets/home.mp4" type="video/mp4"></video>
   <div class="inner">
     <p class="mono kick">Saudi Stack</p>
     <h1 data-type>Helping Saudi Sovereign AI win, in the Kingdom and around the world.</h1>
@@ -46,10 +46,9 @@
     <p class="mono tagline" data-after>Hosted in the Kingdom. Owned by the institution.</p>
     <div class="cta center" data-after>
       <a class="btn white" href="/contact/">Request a trial</a>
-      <a class="btn line" href="#aineko">See Aineko work</a>
+      <a class="btn line" href="/deploy/">See what we deploy</a>
     </div>
   </div>
-  <p class="hint mono" id="cghint">Hover the graph · every point is an ontology object</p>
   <a class="scroll mono" href="#sovereignty">Scroll to explore<span>↓</span></a>
 </section>
 
@@ -182,7 +181,7 @@ return order.update(
     <div><b data-count="{{N_OBJ}}">{{N_OBJ}}</b><span class="mono">ontology objects published</span></div>
     <div><b data-count="{{N_DESIGNS}}">{{N_DESIGNS}}</b><span class="mono">papers, each with a DOI</span></div>
   </div>
-  <p class="mono foot-note" data-after>Open research by CodeNinja Atoms. Open papers, open object models, open data.</p>
+  <p class="mono foot-note" data-after>Open research. Open papers, open object models, open data.</p>
 </section>
 
 <!-- FOUNDATION -->
@@ -477,7 +476,7 @@ return order.update(
         <div><h3>Ibrar Hussain</h3><span>Cofounder and Chief Product Officer</span><p>Leads product across the Hyper platform.</p></div>
       </div>
     </div>
-    <p class="mono foot-note" data-after>Saudi Stack is a CodeNinja Atoms product. CodeNinja Atoms is a Middle Eastern American company.</p>
+    <p class="mono foot-note" data-after>Saudi Stack is a fully owned subsidiary of CodeNinja.</p>
   </div>
 </section>
 
@@ -506,9 +505,9 @@ return order.update(
     <div><p class="mono">Platform</p><a href="#aineko">Aineko</a><a href="#hyper">Hyper Ontology</a><a href="#agents">Hyper Pragma</a><a href="#agents">Hyper Engram</a><a href="#developers">Developers</a><a href="#sovereign">Sovereign by design</a></div>
     <div><p class="mono">Ontology for</p></div>
     <div><p class="mono">The Stack</p><a href="#idea">The idea</a><a href="#pov">Point of view</a><a href="#vision">The four layers</a></div>
-    <div><p class="mono">Company</p><a href="#about">About</a><a href="/contact/">Contact</a><a href="https://codeatoms.ai">CodeNinja Atoms</a></div>
+    <div><p class="mono">Company</p><a href="#about">About</a><a href="/contact/">Contact</a></div>
   </div>
-  <p class="mono legal">Saudi Stack is a CodeNinja Atoms product</p>
+  <p class="mono legal">© 2026 Saudi Stack</p>
 </footer>
 
 <script src="graph-data.js"></script>

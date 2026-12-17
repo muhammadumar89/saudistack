@@ -62,7 +62,7 @@ Which national goal each question serves: Saudi sovereign AI and Vision 2030 . T
 
 ## Sovereign AI is ownership you can check. 
 
-A vendor that answers all twelve the same way leaves the institution holding the system. Saudi Stack is designed to answer every one of them that way. Request a deployment What the institution owns Saudi sovereign AI, in full CodeNinja Atoms in Saudi Arabia Devices inside a Saudi perimeter §03 The goal 
+A vendor that answers all twelve the same way leaves the institution holding the system. Saudi Stack is designed to answer every one of them that way. Request a deployment What the institution owns Saudi sovereign AI, in full Reference designs for Saudi Arabia Devices inside a Saudi perimeter §03 The goal 
 
 ## Help Saudi Sovereign AI win, in the Kingdom and around the world. 
 

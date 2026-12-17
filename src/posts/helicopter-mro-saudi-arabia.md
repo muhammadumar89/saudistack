@@ -77,7 +77,7 @@ A better model goes in underneath, and nothing the shop has learned is lost.
 
 ## The reference design
 
-The open design for this problem is [Physical AI System Design for Composite Part Inspection in an Aviation MRO in Saudi Arabia](https://codeatoms.ai/composite-part-inspection-mro-saudi-arabia/), published by CodeNinja Atoms.
+The open design for this problem is [Physical AI System Design for Composite Part Inspection in an Aviation MRO in Saudi Arabia](https://codeatoms.ai/composite-part-inspection-mro-saudi-arabia/).
 It covers one shop ontology, vision at the bench, reasoning in country, and named people who sign.
 
 The object model it draws on is the [Saudi Stack ontology for Rail and Aviation](/ontology/rail-and-aviation/).
