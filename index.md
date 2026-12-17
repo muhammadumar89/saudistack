@@ -10,19 +10,19 @@ Hosted in the Kingdom. Owned by the institution. Request a trial See what we dep
 
 Deploy 
 
-### Open weight models, deployed inside the Kingdom 
+### Deploying Open Weight Models Inside the Kingdom ↗ 
 
-Frontier model 
+Frontier Model 
 
-### Amazon Ergo, on hardware the institution holds 
+### Amazon Ergo on Hardware the Institution Holds ↗ 
 
 Sovereignty 
 
-### Saudi sovereign AI, layer by layer 
+### Saudi Sovereign AI, Layer by Layer ↗ 
 
 Industries 
 
-### Reference designs for industry in the Kingdom 
+### Reference Designs for Industry in the Kingdom ↗ 
 
 Sovereignty · What it means for the Kingdom 
 
