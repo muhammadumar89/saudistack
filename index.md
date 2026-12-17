@@ -82,21 +82,33 @@ Your engineers build it with Aineko. Ours work beside them. The skill stays with
 
 ### Nothing to renew, nothing to revoke 
 
-When a better model arrives it goes in underneath. The ontology, the agents and everything learned are kept. Read what Saudi Sovereign AI means See the layers §01 The platform 
+When a better model arrives it goes in underneath. The ontology, the agents and everything learned are kept. Read what Saudi Sovereign AI means See the layers 
 
-## One agent, one ontology, and everything built on it. 
+Hyper Anthologies · The platform Saudi institutions hold 
 
-Each part has its own page. Start with Aineko to watch an ontology being built. The coding agent 
+- 
 
-### Aineko → The ontology 
+### Hyper Pragma 
 
-### Hyper Ontology → Agents and memory 
+Run open weight models as governed agents, on hardware held in the Kingdom /0.1 
 
-### Pragma and Engram → For your engineers 
+- 
 
-### Developers → The four layers 
+### Hyper Ontology 
 
-### The Stack → 
+Write the institution down once, in meaning and rules every model reads /0.2 
+
+- 
+
+### Hyper Engram 
+
+Keep the institution's decisions in the Kingdom, and distill them into weights it owns /0.3 
+
+- 
+
+### Hyper Noesis 
+
+Inspect the model the institution holds, and watch its concepts for drift /0.4 
 
 Start here 
 
