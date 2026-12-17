@@ -845,6 +845,36 @@ Start with a guided trial on your own data, inside your own walls, in the Kingdo
 
 ---
 
+Source: https://saudistack.ai/saudi-sovereign-ai-for-integrators/
+
+For integrators 
+
+# What you hand over, layer by layer. 
+
+Deployments in the Kingdom are delivered by integrators. This register sets out what the institution must hold on the last day for the deployment to count as Saudi sovereign AI. Attach it to your bid as your handover annex. §01 Current state 
+
+## Every bid says sovereign. The handover proves it. 
+
+A committee reads what is promised. The institution lives with what is handed over. The register below makes the handover the measure, one layer at a time. Layer The integrator delivers The institution holds on the last day The evidence Compute The servers and accelerators installed, or the hall contract in the institution's name The hardware, or a contract in its own name with a data centre operator in the Kingdom Asset register and site address inside the Kingdom Ask about compute Models Open weight models loaded inside the Kingdom, with the weights handed over A copy of every weight file it runs, and the right to inspect and swap them Weight files, checksums and licences in the institution's store Ask about models Data Pipelines that read the operation's records where they rest Every record, resting and processed under Saudi law inside its perimeter Data location map and a test showing no call leaves the Kingdom Ask about data Ontology The institution written down as code: objects, rules and meaning The ontology in its own repository, changeable by its own engineers Repository access and one change made by an institution engineer Ask about ontology Agents Agents that draft and act on the institution's rules The rules, the approval path and the record of every action, with officers approving by role The action record, with one approved and one rejected draft Ask about agents Memory The store of what the system learns from runs, outcomes and corrections All memory, never reused by the integrator elsewhere Memory location and a written undertaking of no reuse Ask about memory Talent Training and pairing for the institution's engineers through the build Engineers in the Kingdom who can read and change every layer Named roles and one layer changed without the integrator Ask about talent 
+
+Seven layers, from compute at the base to talent at the top. A layer with no evidence is not handed over. §02 Use it 
+
+## Print it as your handover annex. 
+
+Fill in the evidence column with your own deliverables and attach it to the proposal. The institution checks each row on the last day. Request a deployment The layers, one by one Compare vendor proposals Saudi sovereign AI, in full §03 The goal 
+
+## Help Saudi Sovereign AI win, in the Kingdom and around the world. 
+
+One institution at a time, one problem at a time. Saudi Stack is built so the work runs on what the institution holds. 
+
+Start here 
+
+## Bring one operation and one team. Ship your first ontology. 
+
+Start with a guided trial on your own data, inside your own walls, in the Kingdom. Request a trial See Aineko work
+
+---
+
 Source: https://saudistack.ai/saudi-sovereign-ai-layers/
 
 The layers 
@@ -935,7 +965,7 @@ Answers checklist question 12 · Layer: Talent §02 How to read the answers
 
 ## A sovereign proposal names the institution every time. 
 
-When the answer to every section is the institution, inside the Kingdom, the proposal keeps the system sovereign. Saudi Stack is designed to answer every section that way. Download the PDF The procurement checklist The layers, one by one The readiness assessment Compare vendor proposals Request a deployment §03 The goal 
+When the answer to every section is the institution, inside the Kingdom, the proposal keeps the system sovereign. Saudi Stack is designed to answer every section that way. Download the PDF The procurement checklist The layers, one by one The readiness assessment Compare vendor proposals The handover register for integrators Request a deployment §03 The goal 
 
 ## Help Saudi Sovereign AI win, in the Kingdom and around the world. 
 
@@ -991,7 +1021,7 @@ This assessment needs JavaScript. The same twelve questions are on the sovereign
 
 ## Take the result into the room. 
 
-Print the result for procurement and security, or send the failing layers with a request. The outline says what every vendor proposal must state. Saudi sovereign AI, in full The procurement checklist The proposal outline Compare vendor proposals §03 The goal 
+Print the result for procurement and security, or send the failing layers with a request. The outline says what every vendor proposal must state. Saudi sovereign AI, in full The procurement checklist The proposal outline Compare vendor proposals The handover register for integrators §03 The goal 
 
 ## Help Saudi Sovereign AI win, in the Kingdom and around the world. 
 
@@ -1023,7 +1053,7 @@ The comparison needs JavaScript. The same twelve questions are on the sovereign 
 
 ## Take the sheet into the room. 
 
-Print the sheet for the committee. Send the outline to every vendor so the next round of proposals answers each question in writing. Saudi sovereign AI, in full The proposal outline The readiness assessment §03 The goal 
+Print the sheet for the committee. Send the outline to every vendor so the next round of proposals answers each question in writing. Saudi sovereign AI, in full The proposal outline The readiness assessment The handover register for integrators §03 The goal 
 
 ## Help Saudi Sovereign AI win, in the Kingdom and around the world. 
 
@@ -1077,7 +1107,7 @@ Saudi Stack is built for institutions that choose to hold every part: the model,
 
 ## The Kingdom has set the direction. Saudi Stack is built in line with it. 
 
-Saudi Vision 2030 commits the Kingdom to invest in and lead the digital economy. The National Strategy for Data and AI , developed by SDAIA, sets the 2030 ambition to compete internationally as a leading economy utilizing and exporting data and AI. Saudi sovereign AI and Vision 2030, goal by goal The layers of Saudi sovereign AI The technical proposal outline Score your own AI: the readiness assessment Compare vendor proposals §03 Models and compute 
+Saudi Vision 2030 commits the Kingdom to invest in and lead the digital economy. The National Strategy for Data and AI , developed by SDAIA, sets the 2030 ambition to compete internationally as a leading economy utilizing and exporting data and AI. Saudi sovereign AI and Vision 2030, goal by goal The layers of Saudi sovereign AI The technical proposal outline Score your own AI: the readiness assessment Compare vendor proposals The handover register for integrators §03 Models and compute 
 
 ## Open weight models, hosted in the Kingdom. On hardware the Kingdom owns. 
 

@@ -60,7 +60,7 @@ Answers checklist question 12 · Layer: Talent §02 How to read the answers
 
 ## A sovereign proposal names the institution every time. 
 
-When the answer to every section is the institution, inside the Kingdom, the proposal keeps the system sovereign. Saudi Stack is designed to answer every section that way. Download the PDF The procurement checklist The layers, one by one The readiness assessment Compare vendor proposals Request a deployment §03 The goal 
+When the answer to every section is the institution, inside the Kingdom, the proposal keeps the system sovereign. Saudi Stack is designed to answer every section that way. Download the PDF The procurement checklist The layers, one by one The readiness assessment Compare vendor proposals The handover register for integrators Request a deployment §03 The goal 
 
 ## Help Saudi Sovereign AI win, in the Kingdom and around the world. 
 

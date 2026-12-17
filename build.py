@@ -696,7 +696,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
               sec("The direction", "The Kingdom has set the direction. <em>Saudi Stack is built in line with it.</em>",
                   f'<a href="{V2030}">Saudi Vision 2030</a> commits the Kingdom to invest in and lead the digital economy. '
                   f'The <a href="{NSDAI}">National Strategy for Data and AI</a>, developed by SDAIA, sets the 2030 ambition to compete internationally as a leading economy utilizing and exporting data and AI.', cls="tint",
-                  extra='<div class="cta" data-after><a class="btn out" href="/saudi-sovereign-ai-vision-2030/">Saudi sovereign AI and Vision 2030, goal by goal</a><a class="btn out" href="/saudi-sovereign-ai-layers/">The layers of Saudi sovereign AI</a><a class="btn out" href="/saudi-sovereign-ai-proposal-outline/">The technical proposal outline</a><a class="btn out" href="/saudi-sovereign-ai-readiness/">Score your own AI: the readiness assessment</a><a class="btn out" href="/saudi-sovereign-ai-vendor-comparison/">Compare vendor proposals</a></div>'),
+                  extra='<div class="cta" data-after><a class="btn out" href="/saudi-sovereign-ai-vision-2030/">Saudi sovereign AI and Vision 2030, goal by goal</a><a class="btn out" href="/saudi-sovereign-ai-layers/">The layers of Saudi sovereign AI</a><a class="btn out" href="/saudi-sovereign-ai-proposal-outline/">The technical proposal outline</a><a class="btn out" href="/saudi-sovereign-ai-readiness/">Score your own AI: the readiness assessment</a><a class="btn out" href="/saudi-sovereign-ai-vendor-comparison/">Compare vendor proposals</a><a class="btn out" href="/saudi-sovereign-ai-for-integrators/">The handover register for integrators</a></div>'),
               sec("Models and compute", "Open weight models, hosted in the Kingdom. <em>On hardware the Kingdom owns.</em>",
                   "The institution holds the weights, runs them on its own servers and can inspect them. "
                   "It depends on no rented endpoint that can be switched off, repriced or changed. Where the work requires it, the whole stack can run air gapped."),
@@ -864,6 +864,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
     readiness(CHECK, cta, goal)
     outline(cta, goal)
     comparison(CHECK, cta, goal)
+    integrators(cta, goal)
     print("built home and 9 pages")
     ps = blog(cta)
     sitemap(ps)
@@ -966,7 +967,7 @@ def readiness(check, cta, goal):
                   "For each question, choose who holds that part of your system now. Answer for one system at a time.", extra=form + noscript + js),
               sec("Next", "Take the result <em>into the room.</em>",
                   "Print the result for procurement and security, or send the failing layers with a request. The outline says what every vendor proposal must state.", cls="tint",
-                  extra='<div class="cta" data-after><a class="btn dark" href="/saudi-sovereign-ai/">Saudi sovereign AI, in full</a><a class="btn out" href="/sovereign-ai-procurement-checklist-saudi-arabia/">The procurement checklist</a><a class="btn out" href="/saudi-sovereign-ai-proposal-outline/">The proposal outline</a><a class="btn out" href="/saudi-sovereign-ai-vendor-comparison/">Compare vendor proposals</a></div>'),
+                  extra='<div class="cta" data-after><a class="btn dark" href="/saudi-sovereign-ai/">Saudi sovereign AI, in full</a><a class="btn out" href="/sovereign-ai-procurement-checklist-saudi-arabia/">The procurement checklist</a><a class="btn out" href="/saudi-sovereign-ai-proposal-outline/">The proposal outline</a><a class="btn out" href="/saudi-sovereign-ai-vendor-comparison/">Compare vendor proposals</a><a class="btn out" href="/saudi-sovereign-ai-for-integrators/">The handover register for integrators</a></div>'),
               goal, cta])), head=art)
 
 
@@ -1020,7 +1021,7 @@ def comparison(check, cta, goal):
               form + noscript + js,
               sec("Next", "Take the sheet <em>into the room.</em>",
                   "Print the sheet for the committee. Send the outline to every vendor so the next round of proposals answers each question in writing.", cls="tint",
-                  extra='<div class="cta" data-after><a class="btn dark" href="/saudi-sovereign-ai/">Saudi sovereign AI, in full</a><a class="btn out" href="/saudi-sovereign-ai-proposal-outline/">The proposal outline</a><a class="btn out" href="/saudi-sovereign-ai-readiness/">The readiness assessment</a></div>'),
+                  extra='<div class="cta" data-after><a class="btn dark" href="/saudi-sovereign-ai/">Saudi sovereign AI, in full</a><a class="btn out" href="/saudi-sovereign-ai-proposal-outline/">The proposal outline</a><a class="btn out" href="/saudi-sovereign-ai-readiness/">The readiness assessment</a><a class="btn out" href="/saudi-sovereign-ai-for-integrators/">The handover register for integrators</a></div>'),
               goal, cta])), head=art + style)
 
 
@@ -1105,8 +1106,40 @@ def outline(cta, goal):
                   extra=f'<div class="faq checklist" data-after>{secs}</div>', sid="sections"),
               sec("How to read the answers", "A sovereign proposal <em>names the institution every time.</em>",
                   "When the answer to every section is the institution, inside the Kingdom, the proposal keeps the system sovereign. Saudi Stack is designed to answer every section that way.", cls="tint",
-                  extra=f'<div class="cta" data-after><a class="btn dark" href="{OUTLINE_PDF}">Download the PDF</a><a class="btn out" href="/sovereign-ai-procurement-checklist-saudi-arabia/">The procurement checklist</a><a class="btn out" href="/saudi-sovereign-ai-layers/">The layers, one by one</a><a class="btn out" href="/saudi-sovereign-ai-readiness/">The readiness assessment</a><a class="btn out" href="/saudi-sovereign-ai-vendor-comparison/">Compare vendor proposals</a><a class="btn out" href="/contact/?start=' + urllib.parse.quote("Proposal outline review") + '">Request a deployment</a></div>'),
+                  extra=f'<div class="cta" data-after><a class="btn dark" href="{OUTLINE_PDF}">Download the PDF</a><a class="btn out" href="/sovereign-ai-procurement-checklist-saudi-arabia/">The procurement checklist</a><a class="btn out" href="/saudi-sovereign-ai-layers/">The layers, one by one</a><a class="btn out" href="/saudi-sovereign-ai-readiness/">The readiness assessment</a><a class="btn out" href="/saudi-sovereign-ai-vendor-comparison/">Compare vendor proposals</a><a class="btn out" href="/saudi-sovereign-ai-for-integrators/">The handover register for integrators</a><a class="btn out" href="/contact/?start=' + urllib.parse.quote("Proposal outline review") + '">Request a deployment</a></div>'),
               goal, cta])), head=art)
+
+
+HANDOVER = {  # move 27 (17 Dec 2026): what an integrator delivers per layer, what the institution holds on the last day, and the evidence; kinds only, no named company
+    "Compute": ("The servers and accelerators installed, or the hall contract in the institution's name", "The hardware, or a contract in its own name with a data centre operator in the Kingdom", "Asset register and site address inside the Kingdom"),
+    "Models": ("Open weight models loaded inside the Kingdom, with the weights handed over", "A copy of every weight file it runs, and the right to inspect and swap them", "Weight files, checksums and licences in the institution's store"),
+    "Data": ("Pipelines that read the operation's records where they rest", "Every record, resting and processed under Saudi law inside its perimeter", "Data location map and a test showing no call leaves the Kingdom"),
+    "Ontology": ("The institution written down as code: objects, rules and meaning", "The ontology in its own repository, changeable by its own engineers", "Repository access and one change made by an institution engineer"),
+    "Agents": ("Agents that draft and act on the institution's rules", "The rules, the approval path and the record of every action, with officers approving by role", "The action record, with one approved and one rejected draft"),
+    "Memory": ("The store of what the system learns from runs, outcomes and corrections", "All memory, never reused by the integrator elsewhere", "Memory location and a written undertaking of no reuse"),
+    "Talent": ("Training and pairing for the institution's engineers through the build", "Engineers in the Kingdom who can read and change every layer", "Named roles and one layer changed without the integrator"),
+}
+
+
+def integrators(cta, goal):
+    """Move 27 (17 Dec 2026): the handover register an integrator attaches to a bid, printable, with a prefilled deployment request."""
+    rows = "".join(f'<tr><td><b>{e(n)}</b></td><td>{e(HANDOVER[n][0])}</td><td>{e(HANDOVER[n][1])}</td><td>{e(HANDOVER[n][2])}</td>'
+                   f'<td><a href="/contact/?start={urllib.parse.quote("Integrator handover: " + n)}">Ask about {e(n.lower())}</a></td></tr>' for n, _, _, _ in LAYERS)
+    table = ('<section class="wide"><div class="reg" data-after><table><thead><tr><th>Layer</th><th>The integrator delivers</th><th>The institution holds on the last day</th><th>The evidence</th><th></th></tr></thead><tbody>'
+             + rows + '</tbody></table><p class="mono">Seven layers, from compute at the base to talent at the top. A layer with no evidence is not handed over.</p></div></section>')
+    js = ("<script>(function(){var b=document.getElementById('ho-print');if(b)b.addEventListener('click',function(){try{if(window.gtag)gtag('event','handover_printed',{})}catch(x){}window.print()})})();</script>")
+    write("/saudi-sovereign-ai-for-integrators/", "Saudi Sovereign AI Handover for Integrators | Saudi Stack",
+          "For systems integrators in the Kingdom: the seven layer handover register to attach to a bid, so a deployment counts as Saudi sovereign AI on the last day.",
+          ("", "\n\n".join([
+              hero("For integrators", "What you hand over, layer by layer.",
+                   "Deployments in the Kingdom are delivered by integrators. This register sets out what the institution must hold on the last day for the deployment to count as Saudi sovereign AI. Attach it to your bid as your handover annex.", cta=False),
+              sec("Current state", "Every bid says sovereign. <em>The handover proves it.</em>",
+                  "A committee reads what is promised. The institution lives with what is handed over. The register below makes the handover the measure, one layer at a time."),
+              table,
+              sec("Use it", "Print it as your <em>handover annex.</em>",
+                  "Fill in the evidence column with your own deliverables and attach it to the proposal. The institution checks each row on the last day.",
+                  extra='<div class="cta" data-after><button class="btn dark" type="button" id="ho-print">Print the handover annex</button><a class="btn out" href="/contact/?start=' + urllib.parse.quote("Integrator handover: all seven layers") + '">Request a deployment</a><a class="btn out" href="/saudi-sovereign-ai-layers/">The layers, one by one</a><a class="btn out" href="/saudi-sovereign-ai-vendor-comparison/">Compare vendor proposals</a><a class="btn out" href="/saudi-sovereign-ai/">Saudi sovereign AI, in full</a></div>' + js, cls="tint"),
+              goal, cta])))
 
 
 def nice_date(iso):

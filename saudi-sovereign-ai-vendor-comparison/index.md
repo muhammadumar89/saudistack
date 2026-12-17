@@ -16,7 +16,7 @@ The comparison needs JavaScript. The same twelve questions are on the sovereign 
 
 ## Take the sheet into the room. 
 
-Print the sheet for the committee. Send the outline to every vendor so the next round of proposals answers each question in writing. Saudi sovereign AI, in full The proposal outline The readiness assessment §03 The goal 
+Print the sheet for the committee. Send the outline to every vendor so the next round of proposals answers each question in writing. Saudi sovereign AI, in full The proposal outline The readiness assessment The handover register for integrators §03 The goal 
 
 ## Help Saudi Sovereign AI win, in the Kingdom and around the world. 
 
