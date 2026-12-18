@@ -710,7 +710,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
               sec("The direction", "The Kingdom has set the direction. <em>Saudi Stack is built in line with it.</em>",
                   f'<a href="{V2030}">Saudi Vision 2030</a> commits the Kingdom to invest in and lead the digital economy. '
                   f'The <a href="{NSDAI}">National Strategy for Data and AI</a>, developed by SDAIA, sets the 2030 ambition to compete internationally as a leading economy utilizing and exporting data and AI.', cls="tint",
-                  extra='<div class="cta" data-after><a class="btn out" href="/saudi-sovereign-ai-vision-2030/">Saudi sovereign AI and Vision 2030, goal by goal</a><a class="btn out" href="/saudi-sovereign-ai-layers/">The layers of Saudi sovereign AI</a><a class="btn out" href="/saudi-sovereign-ai-proposal-outline/">The technical proposal outline</a><a class="btn out" href="/saudi-sovereign-ai-readiness/">Score your own AI: the readiness assessment</a><a class="btn out" href="/saudi-sovereign-ai-vendor-comparison/">Compare vendor proposals</a><a class="btn out" href="/saudi-sovereign-ai-for-integrators/">The handover register for integrators</a></div>'),
+                  extra='<div class="cta" data-after><a class="btn out" href="/saudi-sovereign-ai-vision-2030/">Saudi sovereign AI and Vision 2030, goal by goal</a><a class="btn out" href="/saudi-sovereign-ai-layers/">The layers of Saudi sovereign AI</a><a class="btn out" href="/saudi-sovereign-ai-proposal-outline/">The technical proposal outline</a><a class="btn out" href="/saudi-sovereign-ai-readiness/">Score your own AI: the readiness assessment</a><a class="btn out" href="/saudi-sovereign-ai-vendor-comparison/">Compare vendor proposals</a><a class="btn out" href="/saudi-sovereign-ai-for-integrators/">The handover register for integrators</a><a class="btn out" href="/saudi-sovereign-ai-for-portfolio-holders/">For portfolio holders</a></div>'),
               sec("Models and compute", "Open weight models, hosted in the Kingdom. <em>On hardware the Kingdom owns.</em>",
                   "The institution holds the weights, runs them on its own servers and can inspect them. "
                   "It depends on no rented endpoint that can be switched off, repriced or changed. Where the work requires it, the whole stack can run air gapped."),
@@ -879,6 +879,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
     outline(cta, goal)
     comparison(CHECK, cta, goal)
     integrators(cta, goal)
+    portfolio(cta, goal)
     deploy_pages(cta, goal)
     platform_pages(cta, goal)
     print("built home and 9 pages")
@@ -983,7 +984,7 @@ def readiness(check, cta, goal):
                   "For each question, choose who holds that part of your system now. Answer for one system at a time.", extra=form + noscript + js),
               sec("Next", "Take the result <em>into the room.</em>",
                   "Print the result for procurement and security, or send the failing layers with a request. The outline says what every vendor proposal must state.", cls="tint",
-                  extra='<div class="cta" data-after><a class="btn dark" href="/saudi-sovereign-ai/">Saudi sovereign AI, in full</a><a class="btn out" href="/sovereign-ai-procurement-checklist-saudi-arabia/">The procurement checklist</a><a class="btn out" href="/saudi-sovereign-ai-proposal-outline/">The proposal outline</a><a class="btn out" href="/saudi-sovereign-ai-vendor-comparison/">Compare vendor proposals</a><a class="btn out" href="/saudi-sovereign-ai-for-integrators/">The handover register for integrators</a></div>'),
+                  extra='<div class="cta" data-after><a class="btn dark" href="/saudi-sovereign-ai/">Saudi sovereign AI, in full</a><a class="btn out" href="/sovereign-ai-procurement-checklist-saudi-arabia/">The procurement checklist</a><a class="btn out" href="/saudi-sovereign-ai-proposal-outline/">The proposal outline</a><a class="btn out" href="/saudi-sovereign-ai-vendor-comparison/">Compare vendor proposals</a><a class="btn out" href="/saudi-sovereign-ai-for-integrators/">The handover register for integrators</a><a class="btn out" href="/saudi-sovereign-ai-for-portfolio-holders/">For portfolio holders</a></div>'),
               goal, cta])), head=art)
 
 
@@ -1135,6 +1136,41 @@ HANDOVER = {  # move 27 (17 Dec 2026): what an integrator delivers per layer, wh
     "Memory": ("The store of what the system learns from runs, outcomes and corrections", "All memory, never reused by the integrator elsewhere", "Memory location and a written undertaking of no reuse"),
     "Talent": ("Training and pairing for the institution's engineers through the build", "Engineers in the Kingdom who can read and change every layer", "Named roles and one layer changed without the integrator"),
 }
+
+
+def portfolio(cta, goal):
+    """Move 30 (18 Dec 2026): a portfolio register for holders in the Kingdom that own many operating companies; every layer of every company, in the browser."""
+    names = [n for n, _, _, _ in LAYERS]
+    head = '<tr><th>Company</th>' + "".join(f'<th>{e(n)}</th>' for n in names) + '</tr>'
+    form = ('<section class="wide"><div class="reg cmp" data-after><table><thead>' + head + '</thead><tbody id="pf-rows"></tbody></table>'
+            '<div class="cta"><button class="btn out" type="button" id="pf-add">Add a company</button></div>'
+            '<div id="pf-out" aria-live="polite"></div>'
+            '<div class="cta"><button class="btn dark" type="button" id="pf-print">Print the portfolio view</button><a class="btn out" id="pf-req" href="/contact/">Request a deployment</a></div>'
+            '<p class="mono">Label each company however your team does. Nothing you enter is sent anywhere; the view is worked out in your browser.</p></div></section>')
+    noscript = '<noscript><p>The register needs JavaScript. The layers it asks about, one per column: ' + e(", ".join(names)) + '. For each company, each layer is held in the Kingdom, held abroad, or unknown.</p></noscript>'
+    js = ("<script>(function(){var L=" + json.dumps(names) + ",C=[['in','Held in the Kingdom'],['abroad','Held abroad'],['unknown','Unknown']],n=0;"
+          "function g(i){return document.getElementById(i)}var tb=g('pf-rows'),out=g('pf-out'),q=g('pf-req');"
+          "function add(){n++;var tr=document.createElement('tr');var td=document.createElement('td');var inp=document.createElement('input');inp.className='vn';inp.maxLength=24;inp.value='Company '+n;inp.setAttribute('aria-label','Name for company '+n);td.appendChild(inp);tr.appendChild(td);"
+          "L.forEach(function(l){var c=document.createElement('td'),s=document.createElement('select');s.setAttribute('aria-label',l+', company '+n);C.slice().reverse().forEach(function(o){var x=document.createElement('option');x.value=o[0];x.textContent=o[1];s.appendChild(x)});s.addEventListener('change',show);c.appendChild(s);tr.appendChild(c)});"
+          "inp.addEventListener('input',show);tb.appendChild(tr);show()}"
+          "function show(){var rs=[].slice.call(tb.rows),ab=0,un=0,full=0;rs.forEach(function(r){var s=[].slice.call(r.querySelectorAll('select'));var a=s.filter(function(x){return x.value==='abroad'}).length,u=s.filter(function(x){return x.value==='unknown'}).length;ab+=a;un+=u;if(!a&&!u)full++});"
+          "out.innerHTML='<p class=\"big\"><b>'+full+' of '+rs.length+'</b> companies hold every layer in the Kingdom.</p><p class=\"mono\">'+ab+' layers held abroad, '+un+' unknown, across '+rs.length+' companies and '+L.length+' layers each.</p>';"
+          "q.href='/contact/?start='+encodeURIComponent('Portfolio review: '+rs.length+' companies')}"
+          "g('pf-add').addEventListener('click',add);"
+          "g('pf-print').addEventListener('click',function(){try{if(window.gtag)gtag('event','portfolio_printed',{companies:tb.rows.length})}catch(x){}window.print()});"
+          "q.addEventListener('click',function(){try{if(window.gtag)gtag('event','portfolio_request',{companies:tb.rows.length})}catch(x){}});add();add();add()})();</script>")
+    write("/saudi-sovereign-ai-for-portfolio-holders/", "Saudi Sovereign AI Across a Portfolio | Saudi Stack",
+          "A register for holders in the Kingdom that own many operating companies: every layer of every company, held in the Kingdom, held abroad or unknown.",
+          ("", "\n\n".join([
+              hero("For portfolio holders", "Saudi sovereign AI, across every company you hold.",
+                   "Written for investment holders in the Kingdom that own many operating companies. One row per company, one column per layer, and one view of where each company's AI is held.", cta=False),
+              sec("The register", "Every company. <em>Every layer.</em>",
+                  "For each company, choose where each layer is held today. A layer nobody can answer for stays Unknown."),
+              form + noscript + js,
+              sec("Next", "From the portfolio view <em>to one company.</em>",
+                  "Start with the company that holds the fewest layers in the Kingdom. The layers page shows what each one is, and the integrators register shows what a handover delivers.", cls="tint",
+                  extra='<div class="cta" data-after><a class="btn dark" href="/saudi-sovereign-ai-layers/">The layers of Saudi sovereign AI</a><a class="btn out" href="/saudi-sovereign-ai-for-integrators/">The handover register for integrators</a><a class="btn out" href="/saudi-sovereign-ai-vendor-comparison/">Compare vendor proposals</a></div>'),
+              goal, cta])))
 
 
 def integrators(cta, goal):

@@ -40,7 +40,7 @@ This assessment needs JavaScript. The same twelve questions are on the sovereign
 
 ## Take the result into the room. 
 
-Print the result for procurement and security, or send the failing layers with a request. The outline says what every vendor proposal must state. Saudi sovereign AI, in full The procurement checklist The proposal outline Compare vendor proposals The handover register for integrators §03 The goal 
+Print the result for procurement and security, or send the failing layers with a request. The outline says what every vendor proposal must state. Saudi sovereign AI, in full The procurement checklist The proposal outline Compare vendor proposals The handover register for integrators For portfolio holders §03 The goal 
 
 ## Help Saudi Sovereign AI win, in the Kingdom and around the world. 
 

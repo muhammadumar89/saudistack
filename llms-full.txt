@@ -2119,6 +2119,38 @@ Start with a guided trial on your own data, inside your own walls, in the Kingdo
 
 ---
 
+Source: https://saudistack.ai/saudi-sovereign-ai-for-portfolio-holders/
+
+For portfolio holders 
+
+# Saudi sovereign AI, across every company you hold. 
+
+Written for investment holders in the Kingdom that own many operating companies. One row per company, one column per layer, and one view of where each company's AI is held. §01 The register 
+
+## Every company. Every layer. 
+
+For each company, choose where each layer is held today. A layer nobody can answer for stays Unknown. Company Compute Models Data Ontology Agents Memory Talent Request a deployment 
+
+Label each company however your team does. Nothing you enter is sent anywhere; the view is worked out in your browser. 
+
+The register needs JavaScript. The layers it asks about, one per column: Compute, Models, Data, Ontology, Agents, Memory, Talent. For each company, each layer is held in the Kingdom, held abroad, or unknown. §02 Next 
+
+## From the portfolio view to one company. 
+
+Start with the company that holds the fewest layers in the Kingdom. The layers page shows what each one is, and the integrators register shows what a handover delivers. The layers of Saudi sovereign AI The handover register for integrators Compare vendor proposals §03 The goal 
+
+## Help Saudi Sovereign AI win, in the Kingdom and around the world. 
+
+One institution at a time, one problem at a time. Saudi Stack is built so the work runs on what the institution holds. 
+
+Start here 
+
+## Bring one operation and one team. Ship your first ontology. 
+
+Start with a guided trial on your own data, inside your own walls, in the Kingdom. Request a trial See Aineko work
+
+---
+
 Source: https://saudistack.ai/saudi-sovereign-ai-layers/
 
 The layers 
@@ -2265,7 +2297,7 @@ This assessment needs JavaScript. The same twelve questions are on the sovereign
 
 ## Take the result into the room. 
 
-Print the result for procurement and security, or send the failing layers with a request. The outline says what every vendor proposal must state. Saudi sovereign AI, in full The procurement checklist The proposal outline Compare vendor proposals The handover register for integrators §03 The goal 
+Print the result for procurement and security, or send the failing layers with a request. The outline says what every vendor proposal must state. Saudi sovereign AI, in full The procurement checklist The proposal outline Compare vendor proposals The handover register for integrators For portfolio holders §03 The goal 
 
 ## Help Saudi Sovereign AI win, in the Kingdom and around the world. 
 
@@ -2351,7 +2383,7 @@ Saudi Stack is built for institutions that choose to hold every part: the model,
 
 ## The Kingdom has set the direction. Saudi Stack is built in line with it. 
 
-Saudi Vision 2030 commits the Kingdom to invest in and lead the digital economy. The National Strategy for Data and AI , developed by SDAIA, sets the 2030 ambition to compete internationally as a leading economy utilizing and exporting data and AI. Saudi sovereign AI and Vision 2030, goal by goal The layers of Saudi sovereign AI The technical proposal outline Score your own AI: the readiness assessment Compare vendor proposals The handover register for integrators §03 Models and compute 
+Saudi Vision 2030 commits the Kingdom to invest in and lead the digital economy. The National Strategy for Data and AI , developed by SDAIA, sets the 2030 ambition to compete internationally as a leading economy utilizing and exporting data and AI. Saudi sovereign AI and Vision 2030, goal by goal The layers of Saudi sovereign AI The technical proposal outline Score your own AI: the readiness assessment Compare vendor proposals The handover register for integrators For portfolio holders §03 Models and compute 
 
 ## Open weight models, hosted in the Kingdom. On hardware the Kingdom owns. 
 
