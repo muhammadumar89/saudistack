@@ -12,7 +12,7 @@ The questions are from the sovereign AI procurement checklist . A vendor is meas
 
 ## Measure every vendor against every layer. 
 
-Ask who holds each layer today, and who holds it when the contract ends. A deployment is sovereign when every answer is the institution, inside the Kingdom. Saudi sovereign AI, in full The procurement checklist Vision 2030, goal by goal The proposal outline Request a deployment §02 The goal 
+Ask who holds each layer today, and who holds it when the contract ends. A deployment is sovereign when every answer is the institution, inside the Kingdom. Saudi sovereign AI, in full The procurement checklist Vision 2030, goal by goal The proposal outline The layers at a water operation Request a deployment §02 The goal 
 
 ## Help Saudi Sovereign AI win, in the Kingdom and around the world. 
 

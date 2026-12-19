@@ -72,7 +72,9 @@ Code, data, models, intellectual property, hosting in the Kingdom, approvals and
 
 ### National champions → In utilities 
 
-### Grid and utilities → In public service 
+### Grid and utilities → In water 
+
+### Water operations → In public service 
 
 ### Government → In transport 
 

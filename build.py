@@ -740,6 +740,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
                   extra='<div class="cta" data-after><a class="btn dark" href="/what-the-institution-owns/">Read what the institution owns</a></div>', cls="tint"),
               cards([("/ai-for-national-champions/", "In industry", "National champions"),
                      ("/ai-for-saudi-utilities/", "In utilities", "Grid and utilities"),
+                     ("/saudi-sovereign-ai-for-water/", "In water", "Water operations"),
                      ("/ai-for-government/", "In public service", "Government"),
                      ("/blog/metro-fleet-reliability-saudi-arabia/", "In transport", "Metro fleets"),
                      ("/stack/", "Deployed as", "Four layers"), ("/aineko/", "Built by", "Aineko"),
@@ -875,6 +876,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
               goal, cta])), head=howto)
     vision(cta, goal)
     layers(cta, goal)
+    water(cta, goal)
     readiness(CHECK, cta, goal)
     outline(cta, goal)
     comparison(CHECK, cta, goal)
@@ -1086,8 +1088,46 @@ def layers(cta, goal):
               table,
               sec("How to use it", "Measure every vendor <em>against every layer.</em>",
                   "Ask who holds each layer today, and who holds it when the contract ends. A deployment is sovereign when every answer is the institution, inside the Kingdom.", cls="tint",
-                  extra='<div class="cta" data-after><a class="btn dark" href="/saudi-sovereign-ai/">Saudi sovereign AI, in full</a><a class="btn out" href="/sovereign-ai-procurement-checklist-saudi-arabia/">The procurement checklist</a><a class="btn out" href="/saudi-sovereign-ai-vision-2030/">Vision 2030, goal by goal</a><a class="btn out" href="/saudi-sovereign-ai-proposal-outline/">The proposal outline</a><a class="btn out" href="/contact/?start=' + urllib.parse.quote("Layer review") + '">Request a deployment</a></div>'),
+                  extra='<div class="cta" data-after><a class="btn dark" href="/saudi-sovereign-ai/">Saudi sovereign AI, in full</a><a class="btn out" href="/sovereign-ai-procurement-checklist-saudi-arabia/">The procurement checklist</a><a class="btn out" href="/saudi-sovereign-ai-vision-2030/">Vision 2030, goal by goal</a><a class="btn out" href="/saudi-sovereign-ai-proposal-outline/">The proposal outline</a><a class="btn out" href="/saudi-sovereign-ai-for-water/">The layers at a water operation</a><a class="btn out" href="/contact/?start=' + urllib.parse.quote("Layer review") + '">Request a deployment</a></div>'),
               goal, cta])), head=art)
+
+
+WATER_AN = "https://www.arabnews.com/node/2647115"
+WATER_AN2 = "https://www.arabnews.pk/node/2648883/business-economy"
+WATER_LAYERS = {  # move 33 (19 Dec 2026): each layer applied to a water operation; kinds of holder only
+    "Compute": "Servers in the operator's own hall at the plant or a data centre in the Kingdom, running with no connection out where the work requires it.",
+    "Models": "Open weight models whose weights the water operator holds, loaded inside the Kingdom, swapped when a better one ships.",
+    "Data": "Plant readings, pump and valve states, transmission flows and meter records, resting and processed inside the operator's perimeter.",
+    "Ontology": "Every plant, membrane train, pumping station, pipeline section and district meter written down as code, with the rules that link them.",
+    "Agents": "Agents rank the membranes and pumps most at risk, draft the maintenance order and the transfer plan; the shift engineer approves each one.",
+    "Memory": "Every draft, approval and correction is kept, and what the operation learns improves only the operator's own models.",
+    "Talent": "The operator's own engineers in the Kingdom read and change every layer, with coding agents beside them.",
+}
+
+
+def water(cta, goal):
+    """Move 33 (19 Dec 2026): Saudi sovereign AI for water production and distribution, the seven layers applied to a water operation."""
+    rows = "".join(f'<tr><td><b>{e(n)}</b></td><td>{e(WATER_LAYERS[n])}</td><td>{e(by)}</td></tr>' for n, w, by, q in LAYERS)
+    table = ('<section class="wide"><div class="reg" data-after><table><thead><tr><th>Layer</th><th>At a water operation</th><th>Who holds it</th></tr></thead><tbody>'
+             + rows + '</tbody></table><p class="mono">The seven layers are those of <a href="/saudi-sovereign-ai-layers/">Saudi sovereign AI, layer by layer</a>. This is a deployment design, written for a water operation in the Kingdom.</p></div></section>')
+    start = urllib.parse.quote("Water: ")
+    write("/saudi-sovereign-ai-for-water/", "Saudi Sovereign AI for Water Operations | Saudi Stack",
+          "Saudi sovereign AI for water production and distribution in the Kingdom: the seven layers applied to desalination, transmission and distribution.",
+          ("", "\n\n".join([
+              hero("Water", "Saudi Sovereign AI for water.",
+                   "Written for the engineers who run desalination, transmission and distribution in the Kingdom. The seven layers of Saudi sovereign AI, applied to a water operation, and who holds each one.", cta=False),
+              sec("The current state", "The Kingdom produces more desalinated water <em>than any other country.</em>",
+                  f'Desalinated water production capacity in the Kingdom passed 16 million cubic meters a day by the end of 2025, up from 4.6 million in 2016, according to the National Transformation Program\'s 2025 annual report, <a href="{WATER_AN}">Arab News reported</a> on 14 June 2026. '
+                  f'The minister cited the same 16 million cubic meters a day at the first Saudi Water Week in Jeddah, <a href="{WATER_AN2}">Arab News reported</a>.'),
+              sec("Why it matters", "Water is the operation <em>the Kingdom cannot pause.</em>",
+                  "A plant, a transmission line and a city network run as one system every hour of the day. The AI that helps run it should be held by the operator, inside the Kingdom, with an engineer deciding.", cls="tint"),
+              sec("How", "Seven layers, <em>applied to water.</em>",
+                  "Each layer is held by someone. At a sovereign water operation, every holder is the operator, inside the Kingdom."),
+              table,
+              sec("The value", "The operator holds the model of its network <em>and the decision.</em>",
+                  "Open weight models on hardware in the Kingdom, the water network written down as an ontology the operator owns, and a named engineer approving every action.",
+                  extra='<div class="cta" data-after><a class="btn dark" href="/contact/?start=' + start + '">Request a deployment</a><a class="btn out" href="/saudi-sovereign-ai/">Saudi sovereign AI, in full</a><a class="btn out" href="/saudi-sovereign-ai-layers/">The seven layers</a><a class="btn out" href="/ai-for-saudi-utilities/">Grid and utilities</a></div>', cls="tint"),
+              goal, cta])))
 
 
 OUTLINE = [  # move 18 (14 Dec 2026): what every vendor's technical proposal must state; (title, what the vendor states, checklist question, layer)
