@@ -22,11 +22,11 @@ Z.AI. Origin: China.
 
 A custom licence published in the maker's repository. Read it in the repository you download. 
 
-Read on 17 December 2026: The maker's model card §02 Hardware 
+Read on 20 December 2026: The maker's model card §02 Hardware 
 
 ## What it runs on. 
 
-A model of this size runs on a server node with several data centre GPUs. The maker lists SGLang, vLLM and Transformers for serving it on your own hardware. §03 Environments 
+A model of this size runs on a server node with several data centre GPUs. The maker lists SGLang, vLLM, TokenSpeed, Transformers, KTransformers and Unsloth for serving it on your own hardware, and vLLM Ascend, xLLM and SGLang on Ascend NPUs. Its thinking budget is set per request at low, high or max. §03 Environments 
 
 ## Where we deploy it. 
 
