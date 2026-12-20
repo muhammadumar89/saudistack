@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saudi Sovereign AI Compute Sizing | Saudi Stack</title>
+<meta name="description" content="Size an in Kingdom deployment of an open weight model: GPUs to hold the weights, GPU power and the facility power to plan for, in a printable note.">
+<link rel="canonical" href="https://saudistack.ai/saudi-sovereign-ai-compute-sizing/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Saudi Stack">
+<meta property="og:title" content="Saudi Sovereign AI Compute Sizing">
+<meta property="og:description" content="Size an in Kingdom deployment of an open weight model: GPUs to hold the weights, GPU power and the facility power to plan for, in a printable note.">
+<meta property="og:url" content="https://saudistack.ai/saudi-sovereign-ai-compute-sizing/">
+<meta property="og:image" content="https://saudistack.ai/brand/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Saudi Stack", "item": "https://saudistack.ai/"}, {"@type": "ListItem", "position": 2, "name": "Saudi Sovereign AI Compute Sizing", "item": "https://saudistack.ai/saudi-sovereign-ai-compute-sizing/"}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3PED39RE5K"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-3PED39RE5K')</script>
+<script>document.documentElement.className='js'</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500&family=Geist+Mono:wght@400&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body class="sub">
+<header class="nav" id="nav">
+  <a class="logo" href="/" aria-label="Saudi Stack"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 17.5 12 22l9-4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 12.5 12 17l9-4.5" fill="none" stroke="#3CC489" stroke-width="1.5"/><path d="M12 2 3 6.5 12 11l9-4.5z" fill="#D9B95C"/></svg><span>SAUDI <b>Stack</b></span><small>(a project of CodeNinja)</small></a>
+  <nav class="links" id="links">
+    <a href="/aineko/">Aineko</a>
+    <a href="/hyper-ontology/">Hyper Ontology</a>
+    <a href="/agents/">Agents</a>
+    <div class="drop">
+      <button type="button" aria-expanded="false">Industries <i>▾</i></button>
+      <div class="menu"><p class="mono">Ontology for</p><a href="/ontology/power-and-utilities/">Power and Utilities</a><a href="/ontology/mining-and-cement/">Mining and Cement</a><a href="/ontology/industry-and-manufacturing/">Industry and Manufacturing</a><a href="/ontology/ports-and-logistics/">Ports and Logistics</a><a href="/ontology/rail-and-aviation/">Rail and Aviation</a><a href="/ontology/construction/">Construction</a><a href="/ontology/agriculture-and-water/">Agriculture and Water</a></div>
+    </div>
+    <a href="/developers/">Developers</a>
+    <a href="/stack/">The Stack</a>
+    <a href="/deploy/">Deploy</a>
+    <a href="/blog/">Blog</a>
+    <a href="/about/">About</a>
+    <a class="m-only" href="/contact/">Talk to us</a>
+  </nav>
+  <a class="btn white" href="/contact/">Talk to us</a>
+  <button class="burger" type="button" aria-label="Menu" aria-controls="links"><i></i><i></i></button>
+</header>
+<main id="top">
+<section class="film short pagehero">
+  <div class="plate" aria-hidden="true"></div>
+  <div class="inner">
+    <p class="mono">Compute sizing</p>
+    <h1 data-type>What a sovereign deployment takes in the hall.</h1>
+    <p class="filmlead" data-after>Written for the people who plan compute for a Saudi institution. Pick a model we deploy, pick a GPU class, and see the floor of GPUs and power to hold it inside the Kingdom.</p>
+    
+  </div>
+</section>
+
+<section class="sec ">
+  <div class="lab mono"><b>§01</b> The compute layer <i></i></div>
+  <div class="body">
+    <h2 class="h" data-type>The first layer <em>the Kingdom holds.</em></h2>
+    <p class="lead" data-after>Compute is the first of the seven layers of Saudi sovereign AI. Before a model runs on hardware the institution holds, someone has to say how much hardware, and how much power the hall must carry.</p>
+    <div class="cta" data-after><a class="btn out" href="/saudi-sovereign-ai-layers/">The seven layers</a><a class="btn out" href="/deploy/">Every model we deploy</a></div>
+  </div>
+</section>
+
+<section class="sec tint">
+  <div class="lab mono"><b>§02</b> The sizing <i></i></div>
+  <div class="body">
+    <h2 class="h" data-type>Your model, <em>your hall.</em></h2>
+    <p class="lead" data-after>Everything runs in your browser and nothing is sent. GPU memory and board power are from <a href="https://www.nvidia.com/en-us/data-center/h100/">NVIDIA's H100 page</a>, read on 20 December 2026; each model's hardware line is from its maker's page. The facility range of 1.5 to 2 times the GPU draw is our planning rule for cooling, networking and servers around the GPUs.</p>
+    <div class="builder" data-after><p><label for="sz-m"><b>The model</b></label><br><select id="sz-m"><option value="0">Amazon Ergo</option><option value="1">GLM 5.3</option><option value="2">Ternary Bonsai 2.5 27B</option></select></p><p id="sz-hw" class="mono"></p><p><label for="sz-gb"><b>Size of the weights you will load, in GB</b></label><br><input id="sz-gb" type="number" min="0" step="0.01" inputmode="decimal"></p><p><label for="sz-g"><b>GPU class</b></label><br><select id="sz-g"><option value="0">NVIDIA H100 SXM, 80 GB, up to 700 W</option><option value="1">NVIDIA H100 NVL, 94 GB, 350 to 400 W</option></select></p><p><label for="sz-u"><b>People who will use it</b></label><br><input id="sz-u" type="number" min="1" step="1" inputmode="numeric" value="200"></p><div id="sz-out" class="sz-paper" aria-live="polite"></div><div class="cta"><button class="btn dark" id="sz-print" type="button">Print the sizing note</button><a class="btn out" id="sz-req" href="/contact/">Request a deployment with this sizing</a></div></div><noscript><p>The sizing needs JavaScript. On paper: divide the size of the weights by the memory of one GPU, add a fifth for working room and round up; multiply the GPUs by their board power, then by 1.5 to 2 for the facility.</p></noscript><script>(function(){var M=[{"slug": "amazon-ergo", "name": "Amazon Ergo", "origin": "United States", "hw": "The MXFP4 checkpoint is a 626 GB download, so Ergo runs on a server node with several data centre GPUs. The maker supports SGLang and vLLM on your own hardware.", "gb": 626, "src": "https://huggingface.co/Amazon-FMR/Ergo"}, {"slug": "glm-5-3", "name": "GLM 5.3", "origin": "China", "hw": "A model of this size runs on a server node with several data centre GPUs. The maker lists SGLang, vLLM and Transformers for serving it on your own hardware.", "gb": 0, "src": "https://huggingface.co/zai-org/GLM-5.3"}, {"slug": "ternary-bonsai-2-5-27b", "name": "Ternary Bonsai 2.5 27B", "origin": "United States, from a base model made in China", "hw": "The maker says it runs on NVIDIA and Intel GPUs through llama.cpp and on Apple devices through MLX. A laptop or a single GPU is enough.", "gb": 5.93, "src": "https://docs.prismml.com/models/bonsai-2-5-27b"}],G=[["NVIDIA H100 SXM, 80 GB, up to 700 W", 80, 700], ["NVIDIA H100 NVL, 94 GB, 350 to 400 W", 94, 400]];function g(i){return document.getElementById(i)}var m=g('sz-m'),gb=g('sz-gb'),gc=g('sz-g'),u=g('sz-u'),hw=g('sz-hw'),out=g('sz-out'),q=g('sz-req');function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}function pick(){var r=M[+m.value];gb.value=r.gb||'';hw.innerHTML=esc(r.hw)+' Origin: '+esc(r.origin)+'. <a href="'+r.src+'">The maker's page</a>.';show()}function show(){var r=M[+m.value],c=G[+gc.value],w=Math.max(0,+gb.value||0),n=w?Math.max(1,Math.ceil(w*1.2/c[1])):0,kw=n*c[2]/1000,p=Math.max(1,+u.value||1);var h='<p class="mono">Sizing note, in the Kingdom</p><h3>'+esc(r.name)+' on '+esc(c[0])+'</h3>';if(!w){h+='<p>Enter the size of the weights from the maker's page to size this model.</p>'}else{h+='<ul><li><b>GPUs to hold the weights:</b> '+n+' ('+w+' GB of weights plus a fifth for working room, at '+c[1]+' GB each)</li>'+'<li><b>GPU power:</b> '+kw.toFixed(1)+' kW at full board power</li>'+'<li><b>Facility power to plan for:</b> '+(kw*1.5).toFixed(1)+' to '+(kw*2).toFixed(1)+' kW, at 1.5 to 2 times the GPU draw for cooling, networking and servers</li>'+'<li><b>Users:</b> '+p+'. How many requests run at once sets any GPUs beyond this floor; we size that with you in week one.</li></ul>'}h+='<p>A planning floor, not a quotation. Prices are on each vendor's own page. Prepared with saudistack.ai/saudi-sovereign-ai-compute-sizing/</p>';out.innerHTML=h;q.href='/contact/?start='+encodeURIComponent('Sizing: '+r.name+', '+p+' users'+(n?', '+n+' GPUs, '+(kw*1.5).toFixed(0)+' to '+(kw*2).toFixed(0)+' kW':''))}m.addEventListener('change',pick);[gb,gc,u].forEach(function(x){x.addEventListener('input',show);x.addEventListener('change',show)});g('sz-print').addEventListener('click',function(){try{if(window.gtag)gtag('event','sizing_printed')}catch(x){}window.print()});q.addEventListener('click',function(){try{if(window.gtag)gtag('event','deploy_request',{kind:'sizing'})}catch(x){}});pick()})();</script>
+  </div>
+</section>
+
+<section class="sec ">
+  <div class="lab mono"><b>§03</b> After the note <i></i></div>
+  <div class="body">
+    <h2 class="h" data-type>From a floor <em>to a deployment.</em></h2>
+    <p class="lead" data-after>In week one we size concurrency with your own users, choose the hall with you, on premises or in a data centre in the Kingdom under a contract in your name, and load the model on hardware you hold.</p>
+    <div class="cta" data-after><a class="btn dark" href="/contact/?start=Sizing%3A%20">Request a deployment</a><a class="btn out" href="/saudi-sovereign-ai/">Saudi sovereign AI, in full</a><a class="btn out" href="/deploy/">Deploy</a></div>
+  </div>
+</section>
+
+<section class="sec tint">
+  <div class="lab mono"><b>§04</b> The goal <i></i></div>
+  <div class="body">
+    <h2 class="h" data-type>Help Saudi Sovereign AI win, <em>in the Kingdom and around the world.</em></h2>
+    <p class="lead" data-after>One institution at a time, one problem at a time. Saudi Stack is built so the work runs on what the institution holds.</p>
+    
+  </div>
+</section>
+
+<section class="film short end" id="start">
+  <div class="plate" aria-hidden="true"></div>
+  <div class="inner">
+    <p class="mono">Start here</p>
+    <h2 data-type>Bring one operation and one team. Ship your first ontology.</h2>
+    <p class="filmlead" data-after>Start with a guided trial on your own data, inside your own walls, in the Kingdom.</p>
+    <div class="cta" data-after>
+      <a class="btn white" href="/contact/">Request a trial</a>
+      <a class="btn line" href="/aineko/">See Aineko work</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <div class="brand">
+      <a class="logo" href="/"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 17.5 12 22l9-4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 12.5 12 17l9-4.5" fill="none" stroke="#3CC489" stroke-width="1.5"/><path d="M12 2 3 6.5 12 11l9-4.5z" fill="#D9B95C"/></svg><span>SAUDI <b>Stack</b></span></a>
+      <p>Sovereign AI for the Kingdom. AI coding agents for enterprise ontologies.</p>
+    </div>
+    <div><p class="mono">Platform</p><a href="/aineko/">Aineko</a><a href="/hyper-ontology/">Hyper Ontology</a><a href="/agents/#pragma">Hyper Pragma</a><a href="/agents/#engram">Hyper Engram</a><a href="/developers/">Developers</a><a href="/stack/#sovereign">Sovereign by design</a></div>
+    <div><p class="mono">Ontology for</p><a href="/ontology/power-and-utilities/">Power and Utilities</a><a href="/ontology/mining-and-cement/">Mining and Cement</a><a href="/ontology/industry-and-manufacturing/">Industry and Manufacturing</a><a href="/ontology/ports-and-logistics/">Ports and Logistics</a><a href="/ontology/rail-and-aviation/">Rail and Aviation</a><a href="/ontology/construction/">Construction</a><a href="/ontology/agriculture-and-water/">Agriculture and Water</a></div>
+    <div><p class="mono">The Stack</p><a href="/saudi-sovereign-ai/">Saudi Sovereign AI</a><a href="/ai-for-national-champions/">AI for national champions</a><a href="/ai-for-government/">AI for government</a><a href="/thesis/#idea">The idea</a><a href="/thesis/#pov">Point of view</a><a href="/stack/">The four layers</a></div>
+    <div><p class="mono">Company</p><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a></div>
+  </div>
+  <p class="mono legal">© 2026 Saudi Stack</p>
+</footer>
+<script src="/site.js"></script>
+</body>
+</html>

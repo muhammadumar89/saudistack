@@ -877,6 +877,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
     vision(cta, goal)
     layers(cta, goal)
     water(cta, goal)
+    sizing(cta, goal)
     readiness(CHECK, cta, goal)
     outline(cta, goal)
     comparison(CHECK, cta, goal)
@@ -1088,7 +1089,7 @@ def layers(cta, goal):
               table,
               sec("How to use it", "Measure every vendor <em>against every layer.</em>",
                   "Ask who holds each layer today, and who holds it when the contract ends. A deployment is sovereign when every answer is the institution, inside the Kingdom.", cls="tint",
-                  extra='<div class="cta" data-after><a class="btn dark" href="/saudi-sovereign-ai/">Saudi sovereign AI, in full</a><a class="btn out" href="/sovereign-ai-procurement-checklist-saudi-arabia/">The procurement checklist</a><a class="btn out" href="/saudi-sovereign-ai-vision-2030/">Vision 2030, goal by goal</a><a class="btn out" href="/saudi-sovereign-ai-proposal-outline/">The proposal outline</a><a class="btn out" href="/saudi-sovereign-ai-for-water/">The layers at a water operation</a><a class="btn out" href="/contact/?start=' + urllib.parse.quote("Layer review") + '">Request a deployment</a></div>'),
+                  extra='<div class="cta" data-after><a class="btn dark" href="/saudi-sovereign-ai/">Saudi sovereign AI, in full</a><a class="btn out" href="/saudi-sovereign-ai-compute-sizing/">Size the compute layer</a><a class="btn out" href="/sovereign-ai-procurement-checklist-saudi-arabia/">The procurement checklist</a><a class="btn out" href="/saudi-sovereign-ai-vision-2030/">Vision 2030, goal by goal</a><a class="btn out" href="/saudi-sovereign-ai-proposal-outline/">The proposal outline</a><a class="btn out" href="/saudi-sovereign-ai-for-water/">The layers at a water operation</a><a class="btn out" href="/contact/?start=' + urllib.parse.quote("Layer review") + '">Request a deployment</a></div>'),
               goal, cta])), head=art)
 
 
@@ -1514,7 +1515,7 @@ def deploy_pages(cta, goal):
               sec("Where it runs", "Three environments, <em>all of them yours.</em>", "", extra=envs),
               sec("Local AI", "Frontier models in the hall. <em>Small models on one machine.</em>", "Not every decision needs a data centre. A small open weight model on local hardware reads the same ontology.", extra=localsec, cls="tint"),
               sec("How we work", "A managed deployment, <em>inside your environment.</em>", "Our engineers work beside yours for ninety days on one operation. At the end you hold the weights, the ontology, the agents, the memory and the means to inspect them.",
-                  extra='<div class="cta" data-after><a class="btn dark" href="/contact/?start=' + urllib.parse.quote("Deploy: help us choose a model") + '">Request a deployment</a><a class="btn out" href="/deploy/releases/">The release record</a></div>'),
+                  extra='<div class="cta" data-after><a class="btn dark" href="/contact/?start=' + urllib.parse.quote("Deploy: help us choose a model") + '">Request a deployment</a><a class="btn out" href="/deploy/releases/">The release record</a><a class="btn out" href="/saudi-sovereign-ai-compute-sizing/">Size the compute</a></div>'),
               goal, cta])), active="deploy", head=items)
 
     rrows = "".join(f'<tr><td class="mono">{DEPLOY_DAY}</td><td><b><a href="/deploy/{m["slug"]}/">{e(m["name"])}</a></b></td><td>{e(m["maker"])}</td><td class="mono">{e(m["released"])}</td><td><a href="{e(m["src"])}">{e(m["src_label"])}</a></td></tr>' for m in DEPLOY)
@@ -1740,6 +1741,62 @@ def main():
         total += 1
     print(f"built {total} industry pages")
     site()
+
+
+
+H100 = "https://www.nvidia.com/en-us/data-center/h100/"
+SIZE_GPUS = [  # move 38 (20 Dec 2026): read on NVIDIA's H100 page, 20 December 2026. (label, memory GB, max board power W)
+    ("NVIDIA H100 SXM, 80 GB, up to 700 W", 80, 700),
+    ("NVIDIA H100 NVL, 94 GB, 350 to 400 W", 94, 400),
+]
+SIZE_GB = {"amazon-ergo": 626, "ternary-bonsai-2-5-27b": 5.93}  # checkpoint sizes stated on each maker's page
+
+
+def sizing(cta, goal):
+    """Move 38 (20 Dec 2026): size an in Kingdom deployment for a model on /deploy/; GPU class from NVIDIA's page, facility power at 1.5 to 2 times GPU draw; no prices."""
+    models = [{"slug": m["slug"], "name": m["name"], "origin": m["origin"], "hw": m["hardware"], "gb": SIZE_GB.get(m["slug"], 0), "src": m["src"]} for m in DEPLOY]
+    mopts = "".join(f'<option value="{i}">{e(m["name"])}</option>' for i, m in enumerate(models))
+    gopts = "".join(f'<option value="{i}">{e(l)}</option>' for i, (l, _, _) in enumerate(SIZE_GPUS))
+    box = ('<div class="builder" data-after>'
+           '<p><label for="sz-m"><b>The model</b></label><br><select id="sz-m">' + mopts + '</select></p>'
+           '<p id="sz-hw" class="mono"></p>'
+           '<p><label for="sz-gb"><b>Size of the weights you will load, in GB</b></label><br><input id="sz-gb" type="number" min="0" step="0.01" inputmode="decimal"></p>'
+           '<p><label for="sz-g"><b>GPU class</b></label><br><select id="sz-g">' + gopts + '</select></p>'
+           '<p><label for="sz-u"><b>People who will use it</b></label><br><input id="sz-u" type="number" min="1" step="1" inputmode="numeric" value="200"></p>'
+           '<div id="sz-out" class="sz-paper" aria-live="polite"></div>'
+           '<div class="cta"><button class="btn dark" id="sz-print" type="button">Print the sizing note</button><a class="btn out" id="sz-req" href="/contact/">Request a deployment with this sizing</a></div></div>')
+    noscript = "<noscript><p>The sizing needs JavaScript. On paper: divide the size of the weights by the memory of one GPU, add a fifth for working room and round up; multiply the GPUs by their board power, then by 1.5 to 2 for the facility.</p></noscript>"
+    js = ("<script>(function(){var M=" + json.dumps(models) + ",G=" + json.dumps([[l, m, w] for l, m, w in SIZE_GPUS]) + ";"
+          "function g(i){return document.getElementById(i)}var m=g('sz-m'),gb=g('sz-gb'),gc=g('sz-g'),u=g('sz-u'),hw=g('sz-hw'),out=g('sz-out'),q=g('sz-req');"
+          "function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}"
+          "function pick(){var r=M[+m.value];gb.value=r.gb||'';hw.innerHTML=esc(r.hw)+' Origin: '+esc(r.origin)+'. <a href=\"'+r.src+'\">The maker\'s page</a>.';show()}"
+          "function show(){var r=M[+m.value],c=G[+gc.value],w=Math.max(0,+gb.value||0),n=w?Math.max(1,Math.ceil(w*1.2/c[1])):0,kw=n*c[2]/1000,p=Math.max(1,+u.value||1);"
+          "var h='<p class=\"mono\">Sizing note, in the Kingdom</p><h3>'+esc(r.name)+' on '+esc(c[0])+'</h3>';"
+          "if(!w){h+='<p>Enter the size of the weights from the maker\'s page to size this model.</p>'}"
+          "else{h+='<ul><li><b>GPUs to hold the weights:</b> '+n+' ('+w+' GB of weights plus a fifth for working room, at '+c[1]+' GB each)</li>'"
+          "+'<li><b>GPU power:</b> '+kw.toFixed(1)+' kW at full board power</li>'"
+          "+'<li><b>Facility power to plan for:</b> '+(kw*1.5).toFixed(1)+' to '+(kw*2).toFixed(1)+' kW, at 1.5 to 2 times the GPU draw for cooling, networking and servers</li>'"
+          "+'<li><b>Users:</b> '+p+'. How many requests run at once sets any GPUs beyond this floor; we size that with you in week one.</li></ul>'}"
+          "h+='<p>A planning floor, not a quotation. Prices are on each vendor\'s own page. Prepared with saudistack.ai/saudi-sovereign-ai-compute-sizing/</p>';out.innerHTML=h;"
+          "q.href='/contact/?start='+encodeURIComponent('Sizing: '+r.name+', '+p+' users'+(n?', '+n+' GPUs, '+(kw*1.5).toFixed(0)+' to '+(kw*2).toFixed(0)+' kW':''))}"
+          "m.addEventListener('change',pick);[gb,gc,u].forEach(function(x){x.addEventListener('input',show);x.addEventListener('change',show)});"
+          "g('sz-print').addEventListener('click',function(){try{if(window.gtag)gtag('event','sizing_printed')}catch(x){}window.print()});"
+          "q.addEventListener('click',function(){try{if(window.gtag)gtag('event','deploy_request',{kind:'sizing'})}catch(x){}});pick()})();</script>")
+    write("/saudi-sovereign-ai-compute-sizing/", "Saudi Sovereign AI Compute Sizing | Saudi Stack",
+          "Size an in Kingdom deployment of an open weight model: GPUs to hold the weights, GPU power and the facility power to plan for, in a printable note.",
+          ("", "\n\n".join([
+              hero("Compute sizing", "What a sovereign deployment takes in the hall.",
+                   "Written for the people who plan compute for a Saudi institution. Pick a model we deploy, pick a GPU class, and see the floor of GPUs and power to hold it inside the Kingdom.", cta=False),
+              sec("The compute layer", "The first layer <em>the Kingdom holds.</em>",
+                  "Compute is the first of the seven layers of Saudi sovereign AI. Before a model runs on hardware the institution holds, someone has to say how much hardware, and how much power the hall must carry.",
+                  extra='<div class="cta" data-after><a class="btn out" href="/saudi-sovereign-ai-layers/">The seven layers</a><a class="btn out" href="/deploy/">Every model we deploy</a></div>'),
+              sec("The sizing", "Your model, <em>your hall.</em>",
+                  f'Everything runs in your browser and nothing is sent. GPU memory and board power are from <a href="{H100}">NVIDIA\'s H100 page</a>, read on 20 December 2026; each model\'s hardware line is from its maker\'s page. The facility range of 1.5 to 2 times the GPU draw is our planning rule for cooling, networking and servers around the GPUs.',
+                  extra=box + noscript + js, cls="tint"),
+              sec("After the note", "From a floor <em>to a deployment.</em>",
+                  "In week one we size concurrency with your own users, choose the hall with you, on premises or in a data centre in the Kingdom under a contract in your name, and load the model on hardware you hold.",
+                  extra='<div class="cta" data-after><a class="btn dark" href="/contact/?start=' + urllib.parse.quote("Sizing: ") + '">Request a deployment</a><a class="btn out" href="/saudi-sovereign-ai/">Saudi sovereign AI, in full</a><a class="btn out" href="/deploy/">Deploy</a></div>'),
+              goal, cta])))
 
 
 if __name__ == "__main__":

@@ -64,7 +64,7 @@ Kindi is an inference engine by Amir Husain for running open models on low cost 
 
 ## A managed deployment, inside your environment. 
 
-Our engineers work beside yours for ninety days on one operation. At the end you hold the weights, the ontology, the agents, the memory and the means to inspect them. Request a deployment The release record §06 The goal 
+Our engineers work beside yours for ninety days on one operation. At the end you hold the weights, the ontology, the agents, the memory and the means to inspect them. Request a deployment The release record Size the compute §06 The goal 
 
 ## Help Saudi Sovereign AI win, in the Kingdom and around the world. 
 
