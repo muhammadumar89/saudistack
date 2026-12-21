@@ -741,6 +741,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
               cards([("/ai-for-national-champions/", "In industry", "National champions"),
                      ("/ai-for-saudi-utilities/", "In utilities", "Grid and utilities"),
                      ("/saudi-sovereign-ai-for-water/", "In water", "Water operations"),
+                     ("/saudi-sovereign-ai-in-numbers/", "The targets", "Saudi sovereign AI in numbers"),
                      ("/ai-for-government/", "In public service", "Government"),
                      ("/blog/metro-fleet-reliability-saudi-arabia/", "In transport", "Metro fleets"),
                      ("/stack/", "Deployed as", "Four layers"), ("/aineko/", "Built by", "Aineko"),
@@ -878,6 +879,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
     layers(cta, goal)
     water(cta, goal)
     sizing(cta, goal)
+    numbers(cta, goal)
     readiness(CHECK, cta, goal)
     outline(cta, goal)
     comparison(CHECK, cta, goal)
@@ -1797,6 +1799,47 @@ def sizing(cta, goal):
                   "In week one we size concurrency with your own users, choose the hall with you, on premises or in a data centre in the Kingdom under a contract in your name, and load the model on hardware you hold.",
                   extra='<div class="cta" data-after><a class="btn dark" href="/contact/?start=' + urllib.parse.quote("Sizing: ") + '">Request a deployment</a><a class="btn out" href="/saudi-sovereign-ai/">Saudi sovereign AI, in full</a><a class="btn out" href="/deploy/">Deploy</a></div>'),
               goal, cta])))
+
+
+NUMBERS_SRC = "https://sdaia.gov.sa/en/SDAIA/SdaiaStrategies/Pages/NationalStrategyForDataAndAI.aspx"
+NUMBERS = [  # move 43 (21 Dec 2026): figures read on SDAIA's National Strategy for Data and AI page on 21 Dec 2026. (figure, what it measures, date or horizon)
+    ("17 July 2020", "The National Strategy for Data and AI is approved", "2020"),
+    ("National Enabler", "First stage: address the Kingdom's urgent needs along the national priorities of Vision 2030", "2021"),
+    ("Specialist", "Second stage: build the foundations for competitive advantage in key niche domains", "2025"),
+    ("Industry Leader", "Third stage: compete on the international scene as a leading economy utilizing and exporting data and AI", "2030"),
+    ("Top 15", "Target rank among countries in AI", "2030"),
+    ("More than 20,000", "Data and AI specialists and experts, a skills target", "2030"),
+    ("Top 10", "Target rank among countries in open data", "2030"),
+    ("About SAR 75 billion", "Investment in data and AI the strategy aims to attract", "2030"),
+    ("Top 20", "Target rank among countries in scientific contribution", "2030"),
+    ("More than 300", "Data and AI startups the strategy aims to create", "2030"),
+    ("5", "Priority sectors: education, government, healthcare, energy and mobility", "2020"),
+]
+
+
+def numbers(cta, goal):
+    """Move 43 (21 Dec 2026): Saudi sovereign AI in numbers; a dated register of the public targets of the National Strategy for Data and AI, read on SDAIA's page that run; Dataset JSON-LD; no company named."""
+    rows = "".join(f'<tr><td><b>{e(f)}</b></td><td>{e(w)}</td><td class="mono">{e(d)}</td><td><a href="{NUMBERS_SRC}">SDAIA</a></td></tr>' for f, w, d in NUMBERS)
+    table = ('<section class="wide" data-after><div class="reg"><table><thead><tr><th>Figure</th><th>What it measures</th><th>Year</th><th>Source</th></tr></thead><tbody>'
+             + rows + '</tbody></table><p class="mono">Read on the Saudi Data and AI Authority page for the National Strategy for Data and AI on 21 December 2026. A new figure adds a row with its date and source.</p></div></section>')
+    head = ld({"@context": "https://schema.org", "@type": "Dataset", "name": "Saudi Sovereign AI in Numbers",
+               "description": "Dated public targets of the Kingdom's National Strategy for Data and AI, one row per figure, each with its source.",
+               "url": ORIGIN + "/saudi-sovereign-ai-in-numbers/", "dateModified": "2026-12-21", "isAccessibleForFree": True,
+               "creator": {"@type": "Organization", "name": "Saudi Stack", "url": ORIGIN}, "citation": NUMBERS_SRC,
+               "variableMeasured": [w for f, w, d in NUMBERS]})
+    write("/saudi-sovereign-ai-in-numbers/", "Saudi Sovereign AI in Numbers | Saudi Stack",
+          "Saudi sovereign AI in numbers: the dated public targets of the Kingdom's National Strategy for Data and AI, one row per figure, each with its source.",
+          ("", "\n\n".join([
+              hero("In numbers", "Saudi sovereign AI in numbers.",
+                   "The Kingdom set its data and AI targets in public. Each figure below is one row, with what it measures, its year and the government page it was read on.", cta=False),
+              sec("The register", "Eleven figures, <em>each with its source.</em>",
+                  "Every row was read on the Saudi Data and AI Authority page that publishes the National Strategy for Data and AI. No company is named; the targets are the Kingdom's own."),
+              table,
+              sec("What the figures ask of an institution", "Targets are met <em>inside institutions.</em>",
+                  "A rank in AI, twenty thousand specialists and five priority sectors are reached one operation at a time, in a ministry, a utility or a hospital. "
+                  "Saudi Stack deploys open weight models inside the institution, on hardware in the Kingdom, with the institution's own engineers holding every layer.", cls="tint",
+                  extra='<div class="cta" data-after><a class="btn dark" href="/saudi-sovereign-ai/">Saudi sovereign AI, in full</a><a class="btn out" href="/saudi-sovereign-ai-vision-2030/">Vision 2030, goal by goal</a><a class="btn out" href="/saudi-sovereign-ai-compute-sizing/">Size the compute layer</a><a class="btn out" href="/deploy/">Deploy</a><a class="btn out" href="/contact/?start=' + urllib.parse.quote("Deploy: a first operation toward the national targets") + '">Request a deployment</a></div>'),
+              goal, cta])), head=head)
 
 
 if __name__ == "__main__":
