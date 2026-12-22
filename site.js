@@ -56,3 +56,6 @@ if(log&&tabs.length){
  else play();
 }
 })();
+
+/* reg-stack-labels (22 Dec 2026): on phones every .reg table stacks as labelled cards; labels come from the table head */
+(function(){document.querySelectorAll('.reg table').forEach(function(t){var h=[].map.call(t.querySelectorAll('thead th'),function(x){return x.textContent});if(!h.length)return;t.parentNode.classList.add('stack');t.querySelectorAll('tbody tr').forEach(function(r){[].forEach.call(r.children,function(c,i){if(!c.getAttribute('data-label')&&h[i])c.setAttribute('data-label',h[i])})})})})();
