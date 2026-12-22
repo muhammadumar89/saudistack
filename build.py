@@ -741,6 +741,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
               cards([("/ai-for-national-champions/", "In industry", "National champions"),
                      ("/ai-for-saudi-utilities/", "In utilities", "Grid and utilities"),
                      ("/saudi-sovereign-ai-for-water/", "In water", "Water operations"),
+                     ("/saudi-sovereign-ai-for-airports/", "In aviation", "Airport operations"),
                      ("/saudi-sovereign-ai-in-numbers/", "The targets", "Saudi sovereign AI in numbers"),
                      ("/ai-for-government/", "In public service", "Government"),
                      ("/blog/metro-fleet-reliability-saudi-arabia/", "In transport", "Metro fleets"),
@@ -878,6 +879,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
     vision(cta, goal)
     layers(cta, goal)
     water(cta, goal)
+    airports(cta, goal)
     sizing(cta, goal)
     numbers(cta, goal)
     readiness(CHECK, cta, goal)
@@ -1130,6 +1132,65 @@ def water(cta, goal):
               sec("The value", "The operator holds the model of its network <em>and the decision.</em>",
                   "Open weight models on hardware in the Kingdom, the water network written down as an ontology the operator owns, and a named engineer approving every action.",
                   extra='<div class="cta" data-after><a class="btn dark" href="/contact/?start=' + start + '">Request a deployment</a><a class="btn out" href="/saudi-sovereign-ai/">Saudi sovereign AI, in full</a><a class="btn out" href="/saudi-sovereign-ai-layers/">The seven layers</a><a class="btn out" href="/ai-for-saudi-utilities/">Grid and utilities</a></div>', cls="tint"),
+              goal, cta])))
+
+
+AIR_SPA = "https://www.spa.gov.sa/en/N2500712"
+AIR_SPA2 = "https://www.spa.gov.sa/fr/N2588698"
+AIR_OPS = ["Stand and gate allocation", "Aircraft turnaround", "Baggage flow", "Disruption recovery"]
+AIR_LAYERS = {  # move 48 (22 Dec 2026): each layer applied to an airport operation; kinds of holder only
+    "Compute": "Servers in the airport operator's own hall or a data centre in the Kingdom, kept running when the outside link is down.",
+    "Models": "Open weight models whose weights the airport operator holds, loaded inside the Kingdom, swapped when a better one ships.",
+    "Data": "Flight schedules, stand and gate plans, turnaround milestones and baggage events, resting and processed inside the operator's perimeter.",
+    "Ontology": "Every stand, gate, belt, flight, turnaround task and ground crew written down as code, with the rules that link them.",
+    "Agents": "Agents draft the stand plan, flag the turnaround that will run late and the bag that will miss its connection; the duty manager approves each change.",
+    "Memory": "Every plan, delay, approval and correction is kept, so the next season and the next model start from the airport's own record.",
+    "Talent": "The operator's own engineers in the Kingdom read and change every layer, with coding agents beside them.",
+}
+
+
+def airports(cta, goal):
+    """Move 48 (22 Dec 2026): Saudi sovereign AI for airport operations; the seven layers applied to stands, gates, baggage and turnaround, with a turnaround delay box run in the browser."""
+    rows = "".join(f'<tr><td><b>{e(n)}</b></td><td>{e(AIR_LAYERS[n])}</td><td>{e(by)}</td></tr>' for n, w, by, q in LAYERS)
+    table = ('<section class="wide"><div class="reg" data-after><table><thead><tr><th>Layer</th><th>At an airport operation</th><th>Who holds it</th></tr></thead><tbody>'
+             + rows + '</tbody></table><p class="mono">The seven layers are those of <a href="/saudi-sovereign-ai-layers/">Saudi sovereign AI, layer by layer</a>. This is a deployment design, written for an airport operation in the Kingdom.</p></div></section>')
+    ops = "".join(f"<option>{e(o)}</option>" for o in AIR_OPS)
+    box = ('<div class="builder" data-after>'
+           '<p><label for="ap-op"><b>The operation you would start with</b></label><br><select id="ap-op">' + ops + '</select></p>'
+           '<p><label for="ap-n"><b>Departures delayed today by ground handling</b></label><br><input id="ap-n" type="number" min="0" step="1" inputmode="numeric" value="40"></p>'
+           '<p><label for="ap-m"><b>Average minutes late each</b></label><br><input id="ap-m" type="number" min="0" step="1" inputmode="numeric" value="18"></p>'
+           '<p><label for="ap-c"><b>Your own cost of one minute of delay, SAR</b></label><br><input id="ap-c" type="number" min="0" step="10" inputmode="numeric" value="0"></p>'
+           '<div id="ap-out" class="sh-paper" aria-live="polite"></div>'
+           '<div class="cta"><a class="btn dark" id="ap-req" href="/contact/">Request a deployment for this airport operation</a></div></div>')
+    noscript = "<noscript><p>The box needs JavaScript. By hand: delayed departures times average minutes late gives the delay minutes of the day; times your own cost per minute gives the cost.</p></noscript>"
+    js = ("<script>(function(){function g(i){return document.getElementById(i)}var op=g('ap-op'),n=g('ap-n'),m=g('ap-m'),c=g('ap-c'),out=g('ap-out'),q=g('ap-req');"
+          "function f(x){return Math.round(x).toLocaleString('en-US')}"
+          "function show(){var a=Math.max(0,+n.value||0),b=Math.max(0,+m.value||0),k=Math.max(0,+c.value||0),t=a*b;"
+          "var h='<p class=\"mono\">Turnaround delay, drafted for the duty manager</p><h3>'+f(t)+' delay minutes today</h3><ul><li>About '+f(t/60)+' aircraft hours on the ground beyond plan</li><li>Over a year at this rate: '+f(t*365)+' minutes</li>';"
+          "if(k>0)h+='<li>At your own cost per minute: <b>SAR '+f(t*k)+' today</b>, about SAR '+f(t*k*365)+' a year</li>';else h+='<li>Enter your own cost per minute to see the cost; no figure is assumed here</li>';"
+          "h+='</ul><p>In a deployment the agent names the task that made each turnaround late, the duty manager approves the change, and the record stays in the Kingdom.</p><p class=\"mono\">Prepared with saudistack.ai/saudi-sovereign-ai-for-airports/</p>';out.innerHTML=h;"
+          "q.href='/contact/?start='+encodeURIComponent('Airport: '+op.value+'. '+a+' delayed departures, '+b+' minutes each')}"
+          "[op,n,m,c].forEach(function(x){x.addEventListener('input',show);x.addEventListener('change',show)});"
+          "q.addEventListener('click',function(){try{if(window.gtag)gtag('event','airport_request',{operation:op.value})}catch(x){}});show()})();</script>")
+    write("/saudi-sovereign-ai-for-airports/", "Saudi Sovereign AI for Airports | Saudi Stack",
+          "Saudi sovereign AI for airport operations in the Kingdom: the seven layers applied to stands, gates, baggage and turnaround, with a delay box in the browser.",
+          ("", "\n\n".join([
+              hero("Airports", "Saudi Sovereign AI for airports.",
+                   "Written for the people who run stands, gates, baggage and turnaround at airports in the Kingdom. The seven layers of Saudi sovereign AI, applied to an airport operation, and who holds each one.", cta=False),
+              sec("The current state", "Record traffic <em>through the Kingdom's airports.</em>",
+                  f'The Kingdom\'s airports handled about 140.9 million passengers in 2025, up 9.6 percent, with flights up 8.3 percent to about 980,400, the <a href="{AIR_SPA}">Saudi Press Agency reported</a> on 29 January 2026. '
+                  f'The General Authority for Statistics confirmed 140.9 million passengers and 979,800 flights in its 2025 air transport bulletin, <a href="{AIR_SPA2}">the Saudi Press Agency reported</a> on 18 May 2026.'),
+              sec("Why it matters", "Every minute on the stand <em>is capacity.</em>",
+                  "When traffic grows faster than terminals, the turnaround is where capacity is won or lost. The AI that plans it should be held by the airport operator, inside the Kingdom, with a duty manager deciding.", cls="tint"),
+              sec("How", "Seven layers, <em>applied to an airport.</em>",
+                  "Each layer is held by someone. At a sovereign airport operation, every holder is the operator, inside the Kingdom."),
+              table,
+              sec("Your airport, your numbers", "Today's turnaround delay, <em>in your own numbers.</em>",
+                  "Everything runs in your browser and nothing is sent. The defaults are illustrative; change them to your own day. When you ask for a deployment, the request arrives with your operation already written.",
+                  extra=box + noscript + js, cls="tint"),
+              sec("The value", "The operator holds the model of its airport <em>and the decision.</em>",
+                  "Open weight models on hardware in the Kingdom, the airport written down as an ontology the operator owns, and a named duty manager approving every change.",
+                  extra='<div class="cta" data-after><a class="btn dark" href="/contact/?start=' + urllib.parse.quote("Airport: ") + '">Request a deployment</a><a class="btn out" href="/saudi-sovereign-ai/">Saudi sovereign AI, in full</a><a class="btn out" href="/saudi-sovereign-ai-layers/">The seven layers</a><a class="btn out" href="/saudi-sovereign-ai-for-water/">The layers at a water operation</a></div>'),
               goal, cta])))
 
 

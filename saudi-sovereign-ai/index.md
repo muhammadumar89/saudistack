@@ -74,7 +74,9 @@ Code, data, models, intellectual property, hosting in the Kingdom, approvals and
 
 ### Grid and utilities → In water 
 
-### Water operations → The targets 
+### Water operations → In aviation 
+
+### Airport operations → The targets 
 
 ### Saudi sovereign AI in numbers → In public service 
 
