@@ -220,7 +220,7 @@ pre i{color:#6a6d68;font-style:normal}pre b{color:#9fe0bf;font-weight:400}
 
 /* footer */
 .foot{background:var(--night);color:#d9dade;padding:72px var(--gutter) 28px}
-.foot-in{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:1.6fr repeat(4,1fr);gap:32px}
+.foot-in{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:1.6fr repeat(5,1fr);gap:28px}
 .foot .brand p{color:var(--muted-d);margin-top:14px;max-width:24ch;font-size:15.5px}
 .foot .mono{color:var(--muted-d);margin-bottom:14px}
 .foot-in a:not(.logo){display:block;font-size:15px;padding:4px 0;color:#d9dade}.foot-in a:not(.logo):hover{color:var(--accent-b)}

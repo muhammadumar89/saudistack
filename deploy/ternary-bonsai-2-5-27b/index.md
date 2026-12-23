@@ -114,7 +114,13 @@ Open weights change the bill: you pay for hardware, power and the work, with no 
 
 The weights are free of charge under Apache 2.0. The weights 
 
-Servers are quoted by your hardware vendor against the hardware above. Our fee is quoted for each deployment, for one operation at a time. §07 Run it locally 
+Servers are quoted by your hardware vendor against the hardware above. Our fee is quoted for each deployment, for one operation at a time. §07 At the edge 
+
+## Events from the site, decisions in the hall. 
+
+Cameras, relays and wearables at the site run their own models on the device and send events, not footage. Ternary Bonsai 2.5 27B is small enough to work on those events on one machine at the site itself, with no network path out. 
+
+Edge devices built for this, with their own pages: Site Camera for yards, gates and sites, Fleet Vision Unit for the cab and the road, Solar Relay for sites with no network, and every device for the Kingdom from Arab American Instruments in Riyadh. §08 Run it locally 
 
 ## The same stack, on one machine. 
 
@@ -124,7 +130,7 @@ Bonsai is the local track: a laptop or one GPU, no cloud, no network path out.
 
 ### Kindi 
 
-Kindi runs the Bonsai family on graphics cards from a 1 GB Quadro K420 to current RTX cards, its documentation says. Kindi is an inference engine by Amir Husain for running open models on low cost graphics cards and on the CPU, with no data sent to the cloud. Its own page says it is free for personal and non commercial use under AGPL 3.0, and that a company needs a commercial licence, from $50 a year for each system. Kindi §08 What you hold 
+Kindi runs the Bonsai family on graphics cards from a 1 GB Quadro K420 to current RTX cards, its documentation says. Kindi is an inference engine by Amir Husain for running open models on low cost graphics cards and on the CPU, with no data sent to the cloud. Its own page says it is free for personal and non commercial use under AGPL 3.0, and that a company needs a commercial licence, from $50 a year for each system. Kindi §09 What you hold 
 
 ## On the last day, it is all yours. 
 
@@ -138,7 +144,7 @@ The agents, their rules and the record of every action.
 
 The memory, and any weights distilled from it. 
 
-The means to inspect and correct what the model has learned. Request this deployment Every model we deploy §09 The goal 
+The means to inspect and correct what the model has learned. Request this deployment Every model we deploy §10 The goal 
 
 ## Help Saudi Sovereign AI win, in the Kingdom and around the world. 
 

@@ -114,6 +114,7 @@ def footer(active=""):
     <div><p class="mono">Ontology for</p>{inds}</div>
     <div><p class="mono">The Stack</p><a href="/saudi-sovereign-ai/">Saudi Sovereign AI</a><a href="/ai-for-national-champions/">AI for national champions</a><a href="/ai-for-government/">AI for government</a><a href="/thesis/#idea">The idea</a><a href="/thesis/#pov">Point of view</a><a href="/stack/">The four layers</a></div>
     <div><p class="mono">Company</p><a href="/about/">About</a>{'<a href="/blog/">Blog</a>' if HAS_POSTS else ''}<a href="/contact/">Contact</a></div>
+    <div><p class="mono">At the edge</p><a href="https://arabamerican.ai/saudi-arabia/">Edge AI devices in the Kingdom</a><a href="https://arabamerican.ai/hardware/">Every device</a></div>
   </div>
   <p class="mono legal">© 2026 Saudi Stack</p>
 </footer>'''
@@ -1503,6 +1504,20 @@ KINDI = ("Kindi is an inference engine by Amir Husain for running open models on
 KINDI_URL = "https://amirhusain.com/software/kindi/"
 
 
+# move 58 (23 Dec 2026): join the deploy pages to the edge devices on arabamerican.ai (Riyadh). The devices run their own models on the device;
+# the model on each page works on their events. Revert: git revert the commit that adds this.
+AAI = "https://arabamerican.ai"
+EDGE_LEAD = {
+    "_": "Cameras, relays and wearables at the site run their own models on the device and send events, not footage. {n} works on those events inside your perimeter, beside the ontology that holds the site.",
+    "ternary-bonsai-2-5-27b": "Cameras, relays and wearables at the site run their own models on the device and send events, not footage. {n} is small enough to work on those events on one machine at the site itself, with no network path out.",
+}
+EDGE_LINKS = ('<div class="faq" data-after><p>Edge devices built for this, with their own pages: '
+              f'<a href="{AAI}/hardware/site-camera/">Site Camera</a> for yards, gates and sites, '
+              f'<a href="{AAI}/hardware/fleet-vision-unit/">Fleet Vision Unit</a> for the cab and the road, '
+              f'<a href="{AAI}/hardware/solar-relay/">Solar Relay</a> for sites with no network, '
+              f'and <a href="{AAI}/saudi-arabia/">every device for the Kingdom</a> from Arab American Instruments in Riyadh.</p></div>')
+
+
 def deploy_pages(cta, goal):
     """Goal two: /deploy/ hub, one page per model in a fixed format, and the release record."""
     S = DEPLOY_SITE
@@ -1553,6 +1568,7 @@ def deploy_pages(cta, goal):
                   sec("The deployment design", f"The stack above <em>{e(n)}.</em>", f"A model alone runs nothing. This is how the four layers of Hyper Anthologies sit on {e(n)} inside your {e(who)}.", extra=layers(n), cls="tint"),
                   sec("Steps and timeline", "Ninety days, <em>one operation.</em>", "We deploy as a managed engagement. Our engineers work inside your environment with yours.", extra=steps(n)),
                   sec("Indicative cost", "What you pay for, <em>in public figures.</em>", "Open weights change the bill: you pay for hardware, power and the work, with no token meter on your own servers.", extra=cost, cls="tint"),
+                  sec("At the edge", "Events from the site, <em>decisions in the hall.</em>", EDGE_LEAD.get(m["slug"], EDGE_LEAD["_"]).format(n=e(n)), extra=EDGE_LINKS),
                   sec("Run it locally", "The same stack, <em>on one machine.</em>", "Local AI runs with no cloud and no network path out.", extra=local),
                   sec("What you hold", "On the last day, <em>it is all yours.</em>", f"Nothing built from your operation belongs to a vendor.", extra=holds, cls="tint"),
                   goal, cta])), active="deploy")

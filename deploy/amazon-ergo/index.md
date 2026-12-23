@@ -116,13 +116,19 @@ The weights are free of charge under the maker's licence. The licence
 
 The maker's own hosted price is $1 for a million input tokens and $3 for a million output tokens. On your own hardware you pay for servers and power in place of tokens. Amazon's announcement 
 
-Servers are quoted by your hardware vendor against the hardware above. Our fee is quoted for each deployment, for one operation at a time. §07 Run it locally 
+Servers are quoted by your hardware vendor against the hardware above. Our fee is quoted for each deployment, for one operation at a time. §07 At the edge 
+
+## Events from the site, decisions in the hall. 
+
+Cameras, relays and wearables at the site run their own models on the device and send events, not footage. Amazon Ergo works on those events inside your perimeter, beside the ontology that holds the site. 
+
+Edge devices built for this, with their own pages: Site Camera for yards, gates and sites, Fleet Vision Unit for the cab and the road, Solar Relay for sites with no network, and every device for the Kingdom from Arab American Instruments in Riyadh. §08 Run it locally 
 
 ## The same stack, on one machine. 
 
 Local AI runs with no cloud and no network path out. 
 
-Ergo is a data centre model. For a laptop, a desktop or a small site server, a small model from the local track runs beside it on the same ontology. §08 What you hold 
+Ergo is a data centre model. For a laptop, a desktop or a small site server, a small model from the local track runs beside it on the same ontology. §09 What you hold 
 
 ## On the last day, it is all yours. 
 
@@ -136,7 +142,7 @@ The agents, their rules and the record of every action.
 
 The memory, and any weights distilled from it. 
 
-The means to inspect and correct what the model has learned. Request this deployment Every model we deploy §09 The goal 
+The means to inspect and correct what the model has learned. Request this deployment Every model we deploy §10 The goal 
 
 ## Help Saudi Sovereign AI win, in the Kingdom and around the world. 
 
