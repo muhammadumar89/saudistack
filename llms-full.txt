@@ -981,7 +981,7 @@ PrismML. Origin: United States, from a base model made in China.
 
 Apache 2.0. 
 
-Read on 17 December 2026: The maker's documentation §02 Hardware 
+Read on 24 December 2026: The maker's documentation §02 Hardware 
 
 ## What it runs on. 
 
