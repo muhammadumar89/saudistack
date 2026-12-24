@@ -489,6 +489,50 @@ def hero(kicker, title, lead, cta=True):
 </section>"""
 
 
+ZAW_OX = "https://www.zawya.com/en/projects/industry/humain-datavolt-expand-partnership-for-100mw-ai-data-centre-at-neom-in-saudi-arabia-473083"
+EME_LEAP = "https://economymiddleeast.com/news/leap-2026-saudi-arabia-deepens-ai-investment-across-data-centers-cloud-and-autonomous-vehicles-plans-6-9-gw-capacity-by-2034/"
+SA_COMPUTE = [  # move 63 (24 Dec 2026): AI compute builds announced inside the Kingdom, capacity as stated by the source, each read 24 Dec 2026
+    {"build": "AI data centre campus, Oxagon", "operator": "DataVolt", "place": "Oxagon, NEOM", "capacity_stated": "1.5 GW planned; first phase 360 MW", "status": "planned, first phase under construction", "announced": "2026-08-31", "source_url": ZAW_OX},
+    {"build": "AI ready data centre inside the Oxagon campus", "operator": "HUMAIN with DataVolt", "place": "Oxagon, NEOM", "capacity_stated": "100 MW, part of the 360 MW first phase; first capacity expected in 2028", "status": "under construction", "announced": "2026-08-31", "source_url": ZAW_OX},
+    {"build": "Expansion of HUMAIN's data centre", "operator": "HUMAIN; contract awarded to Al Moammar Information Systems", "place": "Saudi Arabia (site not stated)", "capacity_stated": "from 50 MW to 250 MW", "status": "contract awarded", "announced": "2026-08-31", "source_url": ZAW_OX},
+    {"build": "New AI data centre", "operator": "HUMAIN", "place": "Saudi Arabia (site not stated)", "capacity_stated": "capable of reaching 250 MW; 55 MW of AI computing capacity to be provided", "status": "announced", "announced": "2026-09-04", "source_url": EME_LEAP},
+    {"build": "AI compute joint venture, latest phase", "operator": "HUMAIN joint venture", "place": "Saudi Arabia (site not stated)", "capacity_stated": "starts at 25 MW deployed; targets 250 MW over two to three years", "status": "in service, expanding", "announced": "2026-09-04", "source_url": EME_LEAP},
+    {"build": "National data centre capacity, operational", "operator": "All operators in the Kingdom", "place": "Saudi Arabia", "capacity_stated": "467 MW operational; national plan 3 GW by 2030 and 6.9 GW by 2034", "status": "operational and planned", "announced": "2026-09-04", "source_url": EME_LEAP},
+]
+
+
+def sa_compute():
+    """Move 63 (24 Dec 2026): a dated register of AI compute announced inside the Kingdom, as /data/saudi-ai-compute.csv and .json and a table on /saudi-sovereign-ai/.
+    Revert: git revert the commit."""
+    import csv
+    os.makedirs(os.path.join(HERE, "data"), exist_ok=True)
+    keys = ["build", "operator", "place", "capacity_stated", "status", "announced", "source_url"]
+    with open(os.path.join(HERE, "data", "saudi-ai-compute.csv"), "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=keys); w.writeheader(); w.writerows(SA_COMPUTE)
+    meta = {"name": "Sovereign AI compute in Saudi Arabia, announced builds", "url": ORIGIN + "/data/saudi-ai-compute.json",
+            "page": ORIGIN + "/saudi-sovereign-ai/#compute", "as_of": "2026-12-24", "read": "2026-12-24",
+            "notes": "Capacity as stated by the source on the date given. Planned capacity is a plan, not operating capacity. Only builds inside the Kingdom are listed.",
+            "license": "CC BY 4.0", "publisher": "Saudi Stack", "builds": SA_COMPUTE}
+    with open(os.path.join(HERE, "data", "saudi-ai-compute.json"), "w") as fh:
+        json.dump(meta, fh, indent=1, ensure_ascii=False)
+    rows = "".join(f'<tr><td>{e(r["build"])}</td><td>{e(r["operator"])}</td><td>{e(r["place"])}</td><td>{e(r["capacity_stated"])}</td>'
+                   f'<td class="mono">{e(r["announced"])}</td><td><a href="{r["source_url"]}">Source</a></td></tr>' for r in SA_COMPUTE)
+    block = ('<section class="wide" id="compute"><div class="reg" data-after>'
+             '<p class="mono">The data</p><h2>Sovereign AI compute in the Kingdom, <em>dated.</em></h2>'
+             '<p>Every AI compute build announced inside Saudi Arabia that we could read at its source, with the operator, the place and the capacity as the source states it. Planned capacity is a plan; the operational line is the national figure.</p>'
+             '<table><thead><tr><th>Build</th><th>Operator</th><th>Place</th><th>Capacity, as stated</th><th>Announced</th><th>Source</th></tr></thead><tbody>' + rows + '</tbody></table>'
+             '<p class="mono">Download the register: <a href="/data/saudi-ai-compute.csv">CSV</a> · <a href="/data/saudi-ai-compute.json">JSON</a>. Read 24 December 2026. '
+             'Free to reuse under CC BY 4.0. Cite as: Saudi Stack, Sovereign AI compute in Saudi Arabia, saudistack.ai.</p>'
+             '</div></section>')
+    dataset = ld({"@context": "https://schema.org", "@type": "Dataset", "name": meta["name"],
+                  "description": "AI compute builds announced inside Saudi Arabia, with operator, place, capacity as stated, date and source.",
+                  "url": meta["page"], "dateModified": "2026-12-24", "spatialCoverage": "Saudi Arabia", "isAccessibleForFree": True,
+                  "creator": {"@type": "Organization", "name": "Saudi Stack", "url": ORIGIN}, "license": "https://creativecommons.org/licenses/by/4.0/",
+                  "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": ORIGIN + "/data/saudi-ai-compute.csv"},
+                                   {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": ORIGIN + "/data/saudi-ai-compute.json"}]})
+    return block, dataset
+
+
 def sec(label, title, lead, extra="", cls="", sid=""):
     i = f' id="{sid}"' if sid else ""
     return f"""<section class="sec {cls}"{i}>
@@ -700,6 +744,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
                     "It is built so the records never leave and what the system learns stays with you.")
     goal = sec("The goal", "Help Saudi Sovereign AI win, <em>in the Kingdom and around the world.</em>",
                "One institution at a time, one problem at a time. Saudi Stack is built so the work runs on what the institution holds.", cls="tint")
+    SA_COMP = sa_compute()
     write("/saudi-sovereign-ai/", "Saudi Sovereign AI: Sovereign AI in Saudi Arabia | Saudi Stack",
           "Sovereign AI in Saudi Arabia: Saudi Sovereign AI is AI the Kingdom holds, understands and improves, from the models and compute to the learning and talent.",
           ("", "\n\n".join([
@@ -715,6 +760,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
               sec("Models and compute", "Open weight models, hosted in the Kingdom. <em>On hardware the Kingdom owns.</em>",
                   "The institution holds the weights, runs them on its own servers and can inspect them. "
                   "It depends on no rented endpoint that can be switched off, repriced or changed. Where the work requires it, the whole stack can run air gapped."),
+              SA_COMP[0],
               sec("Data", "The records stay in the Kingdom, <em>under Saudi law.</em>",
                   f'The <a href="{PDPL}">Personal Data Protection Law</a> applies to the processing of personal data of individuals in the Kingdom, and it sets conditions on any transfer outside the Kingdom. '
                   f'The National Cybersecurity Authority\'s <a href="{ECC}">Essential Cybersecurity Controls</a> apply to government agencies and to private entities that own, operate or host critical national infrastructure. '
@@ -748,7 +794,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
                      ("/blog/metro-fleet-reliability-saudi-arabia/", "In transport", "Metro fleets"),
                      ("/stack/", "Deployed as", "Four layers"), ("/aineko/", "Built by", "Aineko"),
                      ("/#industries", "Start from", "A reference design")]),
-              goal, sources(), cta])), head=sov_head())
+              goal, sources(), cta])), head=sov_head() + SA_COMP[1])
     write("/ai-for-national-champions/", "AI for National Champions in Saudi Arabia | Saudi Stack",
           "AI for the Kingdom's national champions: an ontology and agents inside each grid, mine, plant, port and railway, on open weight models hosted in the Kingdom.",
           ("", "\n\n".join([
@@ -1800,6 +1846,7 @@ def llms():
             with open(os.path.join(HERE, p.strip("/"), "index.md"), "w") as f:
                 f.write(f"Canonical: {ORIGIN}{p}\n\n{body}\n")
         full += ["", "---", "", f"Source: {ORIGIN}{p}", "", body]
+    lines += ["", "## Data", "", "- [Sovereign AI compute in Saudi Arabia, announced builds (CSV)](https://saudistack.ai/data/saudi-ai-compute.csv): operator, place, capacity as stated, date and source", "- [The same register (JSON)](https://saudistack.ai/data/saudi-ai-compute.json)"]
     lines += ["", "## Contact", "", "- [Talk to us](https://saudistack.ai/contact/)", ""]
     with open(os.path.join(HERE, "llms.txt"), "w") as f:
         f.write("\n".join(lines))

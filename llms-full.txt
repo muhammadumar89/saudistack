@@ -2567,7 +2567,15 @@ Saudi Vision 2030 commits the Kingdom to invest in and lead the digital economy.
 
 ## Open weight models, hosted in the Kingdom. On hardware the Kingdom owns. 
 
-The institution holds the weights, runs them on its own servers and can inspect them. It depends on no rented endpoint that can be switched off, repriced or changed. Where the work requires it, the whole stack can run air gapped. §04 Data 
+The institution holds the weights, runs them on its own servers and can inspect them. It depends on no rented endpoint that can be switched off, repriced or changed. Where the work requires it, the whole stack can run air gapped. 
+
+The data 
+
+## Sovereign AI compute in the Kingdom, dated. 
+
+Every AI compute build announced inside Saudi Arabia that we could read at its source, with the operator, the place and the capacity as the source states it. Planned capacity is a plan; the operational line is the national figure. Build Operator Place Capacity, as stated Announced Source AI data centre campus, Oxagon DataVolt Oxagon, NEOM 1.5 GW planned; first phase 360 MW 2026-08-31 Source AI ready data centre inside the Oxagon campus HUMAIN with DataVolt Oxagon, NEOM 100 MW, part of the 360 MW first phase; first capacity expected in 2028 2026-08-31 Source Expansion of HUMAIN's data centre HUMAIN; contract awarded to Al Moammar Information Systems Saudi Arabia (site not stated) from 50 MW to 250 MW 2026-08-31 Source New AI data centre HUMAIN Saudi Arabia (site not stated) capable of reaching 250 MW; 55 MW of AI computing capacity to be provided 2026-09-04 Source AI compute joint venture, latest phase HUMAIN joint venture Saudi Arabia (site not stated) starts at 25 MW deployed; targets 250 MW over two to three years 2026-09-04 Source National data centre capacity, operational All operators in the Kingdom Saudi Arabia 467 MW operational; national plan 3 GW by 2030 and 6.9 GW by 2034 2026-09-04 Source 
+
+Download the register: CSV · JSON . Read 24 December 2026. Free to reuse under CC BY 4.0. Cite as: Saudi Stack, Sovereign AI compute in Saudi Arabia, saudistack.ai. §04 Data 
 
 ## The records stay in the Kingdom, under Saudi law. 
 

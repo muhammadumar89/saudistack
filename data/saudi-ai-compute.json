@@ -1,0 +1,66 @@
+{
+ "name": "Sovereign AI compute in Saudi Arabia, announced builds",
+ "url": "https://saudistack.ai/data/saudi-ai-compute.json",
+ "page": "https://saudistack.ai/saudi-sovereign-ai/#compute",
+ "as_of": "2026-12-24",
+ "read": "2026-12-24",
+ "notes": "Capacity as stated by the source on the date given. Planned capacity is a plan, not operating capacity. Only builds inside the Kingdom are listed.",
+ "license": "CC BY 4.0",
+ "publisher": "Saudi Stack",
+ "builds": [
+  {
+   "build": "AI data centre campus, Oxagon",
+   "operator": "DataVolt",
+   "place": "Oxagon, NEOM",
+   "capacity_stated": "1.5 GW planned; first phase 360 MW",
+   "status": "planned, first phase under construction",
+   "announced": "2026-08-31",
+   "source_url": "https://www.zawya.com/en/projects/industry/humain-datavolt-expand-partnership-for-100mw-ai-data-centre-at-neom-in-saudi-arabia-473083"
+  },
+  {
+   "build": "AI ready data centre inside the Oxagon campus",
+   "operator": "HUMAIN with DataVolt",
+   "place": "Oxagon, NEOM",
+   "capacity_stated": "100 MW, part of the 360 MW first phase; first capacity expected in 2028",
+   "status": "under construction",
+   "announced": "2026-08-31",
+   "source_url": "https://www.zawya.com/en/projects/industry/humain-datavolt-expand-partnership-for-100mw-ai-data-centre-at-neom-in-saudi-arabia-473083"
+  },
+  {
+   "build": "Expansion of HUMAIN's data centre",
+   "operator": "HUMAIN; contract awarded to Al Moammar Information Systems",
+   "place": "Saudi Arabia (site not stated)",
+   "capacity_stated": "from 50 MW to 250 MW",
+   "status": "contract awarded",
+   "announced": "2026-08-31",
+   "source_url": "https://www.zawya.com/en/projects/industry/humain-datavolt-expand-partnership-for-100mw-ai-data-centre-at-neom-in-saudi-arabia-473083"
+  },
+  {
+   "build": "New AI data centre",
+   "operator": "HUMAIN",
+   "place": "Saudi Arabia (site not stated)",
+   "capacity_stated": "capable of reaching 250 MW; 55 MW of AI computing capacity to be provided",
+   "status": "announced",
+   "announced": "2026-09-04",
+   "source_url": "https://economymiddleeast.com/news/leap-2026-saudi-arabia-deepens-ai-investment-across-data-centers-cloud-and-autonomous-vehicles-plans-6-9-gw-capacity-by-2034/"
+  },
+  {
+   "build": "AI compute joint venture, latest phase",
+   "operator": "HUMAIN joint venture",
+   "place": "Saudi Arabia (site not stated)",
+   "capacity_stated": "starts at 25 MW deployed; targets 250 MW over two to three years",
+   "status": "in service, expanding",
+   "announced": "2026-09-04",
+   "source_url": "https://economymiddleeast.com/news/leap-2026-saudi-arabia-deepens-ai-investment-across-data-centers-cloud-and-autonomous-vehicles-plans-6-9-gw-capacity-by-2034/"
+  },
+  {
+   "build": "National data centre capacity, operational",
+   "operator": "All operators in the Kingdom",
+   "place": "Saudi Arabia",
+   "capacity_stated": "467 MW operational; national plan 3 GW by 2030 and 6.9 GW by 2034",
+   "status": "operational and planned",
+   "announced": "2026-09-04",
+   "source_url": "https://economymiddleeast.com/news/leap-2026-saudi-arabia-deepens-ai-investment-across-data-centers-cloud-and-autonomous-vehicles-plans-6-9-gw-capacity-by-2034/"
+  }
+ ]
+}

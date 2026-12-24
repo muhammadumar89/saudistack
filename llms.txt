@@ -74,6 +74,11 @@ Saudi Vision 2030 commits the Kingdom to invest in and lead the digital economy.
 - [AI for Helicopter Maintenance in Saudi Arabia](https://saudistack.ai/blog/helicopter-mro-saudi-arabia/index.md): Saudi registered helicopters gained a new maintenance approval on 19 November. Sovereign AI lets the shop read every composite part before the engineer signs.
 - [AI for Metro Fleet Reliability in Saudi Arabia](https://saudistack.ai/blog/metro-fleet-reliability-saudi-arabia/index.md): Riyadh public transport carries over five million riders a week. An operator that owns its AI finds the weak part before it stops a train.
 
+## Data
+
+- [Sovereign AI compute in Saudi Arabia, announced builds (CSV)](https://saudistack.ai/data/saudi-ai-compute.csv): operator, place, capacity as stated, date and source
+- [The same register (JSON)](https://saudistack.ai/data/saudi-ai-compute.json)
+
 ## Contact
 
 - [Talk to us](https://saudistack.ai/contact/)
